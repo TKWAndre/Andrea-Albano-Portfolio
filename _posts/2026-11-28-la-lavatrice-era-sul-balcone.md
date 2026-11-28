@@ -23,6 +23,8 @@ La seconda è la tavoletta del water riscaldata. Ne avevo sentito parlare come t
 
 Fuori di casa le sorprese sono continuate. Ci siamo innamorati dell'omurice, un piatto che si vede soprattutto negli anime per bambini e che non pensavo esistesse davvero così, uguale. Mia moglie ha assaggiato l'anguilla per la prima volta nella vita e le è piaciuta moltissimo. Nostra figlia ha ricevuto un sacco di giochini, e tra questi c'è Anpanman, un eroe locale carinissimo che qui conoscono tutti i bambini. Le ho preso anche un libricino con cui può giocare.
 
+{% include clip.html src="/assets/img/blog/giappone/locale-omurice.mp4" poster="/assets/img/blog/giappone/locale-omurice.webp" alt="Un omurice giallo con il ketchup accanto, su un piatto a fiori, e un toast gratinato" didascalia="L'omurice, uguale a quello degli anime" %}
+
 Abbiamo comprato tante cose. Io, nello specifico, ne ho comprate due che non avrei mai immaginato di portarmi a casa dal Giappone. Non una spada, non un modellino, non un gadget.
 
 Due pigiami. Uno grigio e uno blu.

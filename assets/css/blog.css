@@ -270,5 +270,5 @@
   .prose .photo:not(.photo--full) figcaption, .prose .loopvid:not(.photo--full) figcaption { justify-content: center; text-align: center; }
   .prose .gallery { width: min(900px, 100vw - 2 * var(--gutter)); }
   .gallery__rows { --rowh: clamp(170px, 20vw, 260px); }
-  .gallery__item { max-height: min(calc(var(--rowh) * 1.5), 64svh); }
+  .gallery__item { max-height: min(calc(var(--rowh) * 2.3), 70svh); }
 }
