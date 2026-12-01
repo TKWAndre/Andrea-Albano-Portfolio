@@ -77,6 +77,8 @@ A fine novembre qui fa buio presto, e la città cambia faccia: le insegne si acc
 
 {% include galleria.html cartella="/assets/img/blog/giappone/" foto="sera-insegne.webp, sera-albero.webp" alt="Palazzi di Tokyo di sera coperti di insegne luminose, e un grande albero di Natale con luci e palline argento" didascalia="Le insegne accese, e l'albero di Natale" %}
 
+C'è anche un caffè dove ci hanno accolti come amici e ci hanno parlato in inglese: [Un piccolo caffè a Kinshicho]({{ '/blog/un-piccolo-caffe-a-kinshicho/' | relative_url }}).
+
 Poi si torna a casa, che qui è un monolocale con qualche sorpresa: l'ho descritto in [La lavatrice era sul balcone]({{ '/blog/la-lavatrice-era-sul-balcone/' | relative_url }}).
 
 Il viaggio continua. Aggiungo foto e righe man mano.
