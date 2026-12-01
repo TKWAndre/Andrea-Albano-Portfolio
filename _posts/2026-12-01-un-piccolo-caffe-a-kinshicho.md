@@ -31,8 +31,4 @@ Il posto è molto minimal. Legno, pareti chiare, poche cose scelte: su una menso
 
 {% include foto.html src="/assets/img/blog/giappone/caffe-en-mensola.webp" alt="Una mensola di legno con un piccolo robot giocattolo viola e nero in piedi accanto a dei libri di architettura appoggiati al muro" didascalia="La mensola: un robottino e i libri di architettura" %}
 
-Di sera, da fuori, si riconosce dalle vetrine accese all'angolo della strada.
-
-{% include foto.html src="/assets/img/blog/giappone/caffe-en-sera.webp" alt="Il caffè visto di sera dall'altro lato dell'incrocio: le vetrine illuminate nel buio, il bancone all'interno e i semafori pedonali" didascalia="Le vetrine accese, di sera" %}
-
-Su Instagram lo trovate come [_en_tokyo](https://www.instagram.com/_en_tokyo/). Se passate da Kinshicho, merita davvero una visita.
+Su Instagram lo trovate come [_en_tokyo](https://www.instagram.com/_en_tokyo/). Sul loro profilo ci sono le foto del locale, anche di sera con le vetrine accese. Se passate da Kinshicho, merita davvero una visita.
