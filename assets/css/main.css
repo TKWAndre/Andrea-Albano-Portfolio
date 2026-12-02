@@ -584,3 +584,6 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius
 /* Protezione delle immagini */
 img, video { -webkit-user-drag: none; user-drag: none; -webkit-touch-callout: none; }
 .footer__rights { font-size: .8em; opacity: .7; }
+
+/* Il suggerimento da tastiera non serve su telefono e tablet */
+@media (hover: none), (max-width: 760px) { .kbd-hint { display: none; } }

@@ -1,5 +1,5 @@
 {%- assign p = include.post -%}
-{%- assign mins = p.content | number_of_words | divided_by: 200 | at_least: 1 -%}
+{%- assign mins = p.content | strip_html | number_of_words | divided_by: 200 | at_least: 1 -%}
 <article class="card{% if include.big %} card--big{% endif %}" data-cat="{{ p.categoria }}">
   <a class="card__link" href="{{ p.url | relative_url }}">
     <div class="card__frame">
@@ -14,7 +14,8 @@
     <div class="card__slate">
       <span><time datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: '%d.%m.%Y' }}</time></span>
       <span>{{ site.categorie[p.categoria] | default: p.categoria }}</span>
-      <span>{{ mins }} min</span>
+      {%- comment -%} Dentro un post il contenuto degli altri post può non essere ancora elaborato e il conto verrebbe diverso: lì i minuti non si mostrano. {%- endcomment -%}
+      {%- unless include.senza_minuti -%}<span>{{ mins }} min</span>{%- endunless %}
     </div>
     <h3 class="card__title">{{ p.title }}</h3>
     <p class="card__excerpt">{{ p.descrizione | default: p.excerpt | strip_html | truncatewords: 28 }}</p>
