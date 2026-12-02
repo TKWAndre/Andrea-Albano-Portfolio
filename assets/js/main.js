@@ -575,3 +575,11 @@
     seek(pos, false);
   });
 })();
+
+/* Protezione delle immagini: niente menu del tasto destro né trascinamento su foto e video.
+   Non è una cassaforte (uno screenshot resta possibile), ma scoraggia il "salva con nome". */
+(function () {
+  function media(e) { return e.target && e.target.closest && e.target.closest('img, video, picture, figure, .lb'); }
+  document.addEventListener('contextmenu', function (e) { if (media(e)) e.preventDefault(); });
+  document.addEventListener('dragstart', function (e) { if (media(e)) e.preventDefault(); });
+})();

@@ -111,7 +111,8 @@ window.I18N_EN = {
   "topic.job": "Job offer",
 
   "footer.privacy": "Privacy",
-  "footer.top": "Back to top ↑"
+  "footer.top": "Back to top ↑",
+  "footer.rights": "Photos, videos and texts are mine. All rights reserved."
 };
 
 /* Testi usati solo dal JavaScript, in italiano */

@@ -40,6 +40,7 @@ categorie:
   social: Social media
 
 exclude:
+  - LICENSE.md
   - README.md
   - COME-SCRIVERE-UN-POST.md
   - Gemfile
