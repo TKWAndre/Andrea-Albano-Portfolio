@@ -45,7 +45,8 @@
       <a href="{{ '/' | relative_url }}#ruoli">Cosa faccio</a>
       <a href="{{ '/' | relative_url }}#lavori">Lavori</a>
       <a href="{{ '/' | relative_url }}#percorso">Percorso</a>
-      <a href="{{ '/blog/' | relative_url }}" class="is-active" aria-current="page">Blog</a>
+      <a href="{{ '/fotografia/' | relative_url }}"{% if page.sezione == 'foto' %} class="is-active" aria-current="page"{% endif %}>Foto</a>
+      <a href="{{ '/blog/' | relative_url }}"{% unless page.sezione == 'foto' %} class="is-active" aria-current="page"{% endunless %}>Blog</a>
       <a href="{{ '/' | relative_url }}#contatti" class="nav__cta">Scrivimi</a>
     </nav>
 
