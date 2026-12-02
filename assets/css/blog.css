@@ -216,7 +216,7 @@
 
 /* ---------- Sezione blog nella home ---------- */
 .homeblog .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.homeblog .card--big { grid-column: span 2; }
+.homeblog .card--big { grid-column: span 2; grid-row: span 2; }
 .homeblog .card--big .card__frame { aspect-ratio: 3 / 2; }
 .homeblog .card--big .card__title { font-size: clamp(28px, 3.4vw, 44px); }
 .homeblog .cards--one .card--big { grid-column: 1 / -1; }
@@ -235,7 +235,7 @@
 @media (max-width: 860px) {
   .bloghead { grid-template-columns: 1fr; }
   .homeblog .cards { grid-template-columns: 1fr 1fr; }
-  .homeblog .card--big { grid-column: 1 / -1; }
+  .homeblog .card--big { grid-column: 1 / -1; grid-row: auto; }
   .lb__prev, .lb__next { top: auto; bottom: 10px; translate: none; width: 44px; height: 44px; }
   .lb__prev { left: auto; right: 66px; }
   .lb__next { right: 12px; }

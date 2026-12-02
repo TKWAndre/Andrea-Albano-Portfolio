@@ -203,7 +203,7 @@ window.SITE_DATA = {
       track: "study", start: 2026.62, end: 2026.88,
       short: "SMM",
       title: { it: "Social Media Manager & Content Creator", en: "Social Media Manager & Content Creator" },
-      org: "Corso promosso da MAW S.p.A., Milano",
+      org: { it: "Corso promosso da MAW S.p.A., Milano", en: "Course promoted by MAW S.p.A., Milan" },
       when: { it: "concluso nov 2026, con attestato", en: "completed Nov 2026, with certificate" },
       text: {
         it: "Strategia social, piano editoriale, creazione di contenuti e analisi dei risultati.",

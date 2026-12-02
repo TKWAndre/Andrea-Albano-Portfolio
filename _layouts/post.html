@@ -1,7 +1,7 @@
 ---
 layout: blog-base
 ---
-{%- assign mins = content | number_of_words | divided_by: 200 | at_least: 1 -%}
+{%- assign mins = content | strip_html | number_of_words | divided_by: 200 | at_least: 1 -%}
 <article class="post{% if page.copertina %} post--photo{% endif %}" id="top">
   {%- if page.copertina %}
   <header class="post__head post__head--photo">
@@ -52,7 +52,7 @@ layout: blog-base
 <section class="more">
   <h2 class="more__title">Altri post</h2>
   <div class="cards cards--more">
-    {%- for p in others limit: 2 -%}{% include post-card.html post=p %}{%- endfor -%}
+    {%- for p in others limit: 2 -%}{% include post-card.html post=p senza_minuti=true %}{%- endfor -%}
   </div>
 </section>
 {%- endif -%}

@@ -26,7 +26,8 @@ window.I18N_EN = {
   "grade.amount": "Intensity",
 
   "roles.title": "Four roles, one head",
-  "roles.sub": "Hire me for one thing or for all four. Press 1, 2, 3 or 4 on your keyboard to jump between them.",
+  "roles.sub": "Hire me for one thing or for all four.",
+  "roles.kbd": "Press 1, 2, 3 or 4 on your keyboard to jump between them.",
   "roles.see": "See the work →",
   "roles.smm.text": "Editorial plans, copy, community and numbers. Customer care taught me how to answer people properly, even when they're angry.",
   "roles.smm.1": "Editorial plan and calendar",
@@ -72,6 +73,7 @@ window.I18N_EN = {
   "path.now": "today",
   "path.lang": "Languages",
   "path.native": "native",
+  "path.italian": "Italian",
   "path.written": "(written B1)",
   "path.tools": "Tools",
   "path.free": "Off the clock",
