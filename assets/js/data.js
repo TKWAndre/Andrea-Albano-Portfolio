@@ -32,14 +32,18 @@ window.SITE_DATA = {
         "assets/img/gaiacoords/cappellino-logo.webp"
       ],
       title: { it: "GaiaCoords", en: "GaiaCoords" },
-      kicker: { it: "Brand e-commerce · fondatore", en: "E-commerce brand · founder" },
+      kicker: { it: "Caso studio · un brand costruito da zero", en: "Case study · a brand built from scratch" },
       summary: {
-        it: "Ho fondato e gestisco un brand streetwear online: t-shirt, felpe, cappellini e accessori ispirati a mappe, luoghi e Giappone. Dal nome al sito, l'ho costruito da solo.",
-        en: "I founded and run an online streetwear brand: t-shirts, hoodies, caps and accessories inspired by maps, places and Japan. From the name to the website, I built it on my own."
+        it: "Nel 2026 ho costruito da solo un brand streetwear online: nome, identità, sito, SEO, social e campagne su Meta. Le vendite sono rimaste sotto le attese, e lo dico chiaramente. È il progetto che mi ha insegnato di più.",
+        en: "In 2026 I built an online streetwear brand on my own: name, identity, website, SEO, social media and Meta campaigns. Sales stayed below expectations, and I say so plainly. It is the project that taught me the most."
+      },
+      lesson: {
+        it: "<b>Cosa ho imparato.</b> Ho creato il brand senza prima fare una strategia e un'analisi di mercato, dando troppo spazio alla fantasia e all'entusiasmo. Anche le campagne Meta, per la maggior parte del tempo, erano impostate male. L'ho capito a mie spese, e poi con un corso: avevo sbagliato il metodo.",
+        en: "<b>What I learned.</b> I created the brand without a strategy or a market analysis first, and let imagination and enthusiasm lead too much. The Meta campaigns were also set up badly for most of the time. I found out the hard way, and then through a course: my method was wrong."
       },
       points: {
-        it: ["Brand identity e logo", "Sito creato da zero, con SEO", "Contenuti e gestione dei social", "Ordini, clienti e assistenza"],
-        en: ["Brand identity and logo", "Website built from scratch, with SEO", "Content and social media management", "Orders, customers and support"]
+        it: ["Brand identity e logo", "Sito creato da zero, con SEO", "Contenuti e gestione dei social", "Campagne Meta Ads", "Ordini, clienti e assistenza"],
+        en: ["Brand identity and logo", "Website built from scratch, with SEO", "Content and social media management", "Meta Ads campaigns", "Orders, customers and support"]
       },
       link: { href: "https://www.gaiacoords.com", it: "Visita il sito", en: "Visit the website" }
     },

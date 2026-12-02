@@ -300,6 +300,7 @@
         <h3 id="modalTitle">${tx(w.title)}</h3>
         <p>${tx(w.summary)}</p>
         <ul>${(tx(w.points) || []).map(p => `<li>${p}</li>`).join("")}</ul>
+        ${w.lesson ? `<p class="work__lesson">${tx(w.lesson)}</p>` : ""}
         ${link}
       </div>`);
     $$("[data-close]", modalBody).forEach(a => a.addEventListener("click", () => { if (a.getAttribute("href").startsWith("#")) closeModal(); }));
