@@ -15,7 +15,11 @@ Poi siamo entrati in un posto piccolissimo.
 
 Lo gestiva un signore molto anziano, da solo. Alle pareti c'erano scaffali pieni di manga, e tra quelli le prime edizioni di Dragon Ball, quelle che da ragazzino avrei guardato con la bocca aperta. Ci ha accolti come si accoglie qualcuno che si aspettava. Quando ci ha portato i piatti e i bicchieri tremava moltissimo, e li ha portati lo stesso, uno alla volta, fino al tavolo. Il cibo era buonissimo.
 
+{% include clip.html src="/assets/img/blog/giappone/locale-manga-scaffali.mp4" poster="/assets/img/blog/giappone/locale-manga-scaffali.webp" alt="L'interno del locale: il menù con le foto dei piatti appeso alla parete e Andrea che indica gli scaffali pieni di manga" didascalia="Il menù sulla parete, e gli scaffali" %}
+
 Lì il tablet non c'era. Il menù era sulla parete, fatto di immagini, e ho ordinato nel modo più antico che esista: indicando con il dito.
+
+{% include clip.html src="/assets/img/blog/giappone/locale-manga-pagine.mp4" poster="/assets/img/blog/giappone/locale-manga-pagine.webp" alt="Le mani di Andrea sfogliano un vecchio manga dalle pagine ingiallite" didascalia="Pagine ingiallite, sfogliate al tavolo" %}
 
 Ha funzionato. Quello che non ha funzionato è venuto dopo, a piatto finito. Avrei voluto dirgli che era tutto buonissimo. Che il suo locale era stata una scoperta assolutamente incredibile. Sono due frasi semplici, le direbbe un bambino, e io non le avevo.
 

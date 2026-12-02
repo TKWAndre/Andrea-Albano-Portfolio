@@ -19,6 +19,8 @@ Non so cosa significhi. Può essere diffidenza verso lo straniero. Può essere r
 
 Stamattina ne ho avuto la prova in piccolo. Ho ordinato due caramel macchiato caldi, in inglese, convinto di essermi spiegato bene. Me ne è arrivato uno solo, e d'avena: "hot" era diventato "oat". Abbiamo sistemato tutto ridendo, la ragazza al banco e io. Però se inciampo su un caffè, figuriamoci su tutto il resto.
 
+{% include foto.html src="/assets/img/blog/giappone/tokyo-caffe.webp" alt="Un bicchiere di caffè da asporto appoggiato su un tavolino" didascalia="Il caffè del mattino" %}
+
 Se mi chiedono il difetto vero di questo posto, uno solo, è questo: parlare con naturalezza con chi ci vive è difficile. Sono riservati, e io arrivo senza le parole. Da turista quasi non te ne accorgi, perché ti basta essere servito bene, e qui lo sei sempre. Viverci è un'altra faccenda. Si può stare anni in un paese educatissimo e restare seduti accanto a un posto vuoto.
 
 Non mi fa cambiare idea. Mi fa capire dove sta il lavoro da fare. Il rispetto qui lo trovi già pronto, appena scendi dall'aereo. La vicinanza no, quella te la devi guadagnare, e passa quasi tutta dalla lingua.

@@ -261,3 +261,14 @@
   .gallery__rows { --gap: 3px; --rowh: 150px; }
   .gallery__item { border-radius: 0; }
 }
+
+/* Su schermo grande le foto nel testo non superano l'altezza della finestra */
+@media (min-width: 761px) {
+  .prose .photo:not(.photo--full) img, .prose .loopvid:not(.photo--full) video, .prose p > img {
+    display: block; width: auto; max-width: 100%; max-height: min(70svh, 640px); margin-inline: auto;
+  }
+  .prose .photo:not(.photo--full) figcaption, .prose .loopvid:not(.photo--full) figcaption { justify-content: center; text-align: center; }
+  .prose .gallery { width: min(900px, 100vw - 2 * var(--gutter)); }
+  .gallery__rows { --rowh: clamp(170px, 20vw, 260px); }
+  .gallery__item { max-height: min(calc(var(--rowh) * 2.3), 70svh); }
+}
