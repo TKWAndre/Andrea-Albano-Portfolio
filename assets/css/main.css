@@ -587,3 +587,6 @@ img, video { -webkit-user-drag: none; user-drag: none; -webkit-touch-callout: no
 
 /* Il suggerimento da tastiera non serve su telefono e tablet */
 @media (hover: none), (max-width: 760px) { .kbd-hint { display: none; } }
+
+/* Caso studio: la lezione imparata, nella finestra del lavoro */
+.work__lesson { margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(128,128,128,.3); }
