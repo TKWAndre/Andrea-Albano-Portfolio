@@ -34,8 +34,8 @@ window.SITE_DATA = {
       title: { it: "GaiaCoords", en: "GaiaCoords" },
       kicker: { it: "Caso studio · un brand costruito da zero", en: "Case study · a brand built from scratch" },
       summary: {
-        it: "Nel 2026 ho costruito da solo un brand streetwear online: nome, identità, sito, SEO, social e campagne su Meta. Le vendite sono rimaste sotto le attese, e lo dico chiaramente. È il progetto che mi ha insegnato di più.",
-        en: "In 2026 I built an online streetwear brand on my own: name, identity, website, SEO, social media and Meta campaigns. Sales stayed below expectations, and I say so plainly. It is the project that taught me the most."
+        it: "Nel 2026 ho costruito da solo un brand streetwear online: nome, identità, sito, SEO, social e campagne su Meta. Le vendite sono rimaste sotto le attese, e lo dico chiaramente. In 9 mesi: 18.652 visite al sito e 29 ordini. Dai social sono arrivate 12.290 visite, ma solo 2 ordini. È il progetto che mi ha insegnato di più.",
+        en: "In 2026 I built an online streetwear brand on my own: name, identity, website, SEO, social media and Meta campaigns. Sales stayed below expectations, and I say so plainly. In 9 months: 18,652 website visits and 29 orders. Social media brought 12,290 visits, but only 2 orders. It is the project that taught me the most."
       },
       lesson: {
         it: "<b>Cosa ho imparato.</b> Ho creato il brand senza prima fare una strategia e un'analisi di mercato, dando troppo spazio alla fantasia e all'entusiasmo. Anche le campagne Meta, per la maggior parte del tempo, erano impostate male. L'ho capito a mie spese, e poi con un corso: avevo sbagliato il metodo.",
