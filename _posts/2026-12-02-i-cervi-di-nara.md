@@ -4,6 +4,7 @@ descrizione: "Al parco di Nara i cervi sono dappertutto, e quasi tutti dormono a
 date: 2026-12-02 12:00:00 +0900
 categoria: viaggi
 luogo: Parco di Nara
+attrezzatura: "Olympus OM-D E-M10 Mark IV"
 coordinate: "34.6851° N, 135.8430° E"
 copertina: /assets/img/blog/parco-di-nara/copertina.webp
 copertina_alt: "Un cervo accovacciato sui gradini di pietra di un tempio di Nara, con gli occhi chiusi al sole"
@@ -22,7 +23,9 @@ Sono dappertutto. Sdraiati tra le radici degli alberi, sull'asfalto in mezzo all
 
 {% include galleria.html cartella="/assets/img/blog/parco-di-nara/" foto="due-cervi.webp, cervo-luce.webp" alt="Due cervi accovacciati al sole con gli occhi socchiusi, e un cervo sdraiato sull'asfalto con strisce di luce sul collo" didascalia="A metà mattina quasi tutti dormono al sole" %}
 
-{% comment %} ANDREA: tua figlia come ha reagito ai cervi? Avete comprato i biscotti per loro? È la cosa che chi ha figli vuole sapere. {% endcomment %}
+Nostra figlia li ha guardati con sorpresa. I cervi, e poi i colori.
+
+{% comment %} ANDREA: avete comprato i biscotti per i cervi? Lei si è avvicinata o li guardava da lontano? {% endcomment %}
 
 Non stanno solo nel parco. Attraversano la strada sulle strisce, davanti ai furgoni, e camminano sul marciapiede insieme a chi va al lavoro.
 
@@ -66,11 +69,11 @@ A un certo punto, sopra gli alberi, spunta una colonna dorata fatta di anelli, a
 
 {% comment %} ANDREA: sai cos'è questa colonna e dove si trova di preciso? Io non voglio inventarlo. {% endcomment %}
 
-Più avanti, in fondo a un viale pieno di gente, c'è un grande edificio di legno rosso e bianco, con due corna dorate in cima al tetto.
+Più avanti, in fondo a un viale pieno di gente, c'è il Todai-ji, il tempio del Grande Buddha: legno rosso e bianco, e due corna dorate in cima al tetto.
 
-{% include foto.html src="/assets/img/blog/parco-di-nara/tempio.webp" alt="Un grande edificio di legno rosso e bianco con il tetto grigio e due ornamenti dorati a forma di corna in cima, tra i pini, sotto un cielo azzurro" didascalia="Le corna dorate sul tetto" larga=true %}
+{% include foto.html src="/assets/img/blog/parco-di-nara/tempio.webp" alt="Il tempio Todai-ji di Nara, un grande edificio di legno rosso e bianco con il tetto grigio e due ornamenti dorati a forma di corna in cima, tra i pini, sotto un cielo azzurro" didascalia="Il Todai-ji, con le corna dorate sul tetto" larga=true %}
 
-{% comment %} ANDREA: è il Todai-ji, quello del Grande Buddha? Siete entrati? Scrivimi il nome giusto e com'è stato, io non lo do per certo. {% endcomment %}
+{% comment %} ANDREA: siete entrati a vedere il Grande Buddha? Com'è stato? {% endcomment %}
 
 La foto che mi porto a casa, però, è un'altra. Sui gradini di pietra di un tempio, davanti alle tende bianche, c'era un cervo accovacciato. Dietro la staccionata passava la gente. Lui niente: occhi chiusi, muso al sole.
 
