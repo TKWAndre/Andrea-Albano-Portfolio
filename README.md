@@ -40,3 +40,7 @@ jekyll serve --baseurl /Andrea-Albano-Portfolio
 ```
 
 poi apri http://localhost:4000/Andrea-Albano-Portfolio/. Con `python3 -m http.server` non funziona più: la home ha bisogno di Jekyll per la sezione blog.
+
+## Diritti
+
+Foto, video e testi sono di Andrea Albano, tutti i diritti riservati. Vedi [LICENSE.md](LICENSE.md).

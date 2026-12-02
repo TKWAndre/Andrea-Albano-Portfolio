@@ -294,3 +294,9 @@
   .homefoto__item:first-child { grid-column: span 2; grid-row: auto; aspect-ratio: 4 / 3; }
 }
 
+
+/* Protezione delle immagini */
+img, video { -webkit-user-drag: none; user-drag: none; -webkit-touch-callout: none; }
+.footer__rights { font-size: .8em; opacity: .7; }
+.fotopage__rights { font-size: .85rem; opacity: .7; margin-top: .6rem; }
+.fotopage__rights a { color: inherit; }
