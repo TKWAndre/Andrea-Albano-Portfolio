@@ -11,6 +11,7 @@ window.I18N_EN = {
   "nav.works": "Work",
   "nav.path": "Journey",
   "nav.setup": "Setup",
+  "nav.photo": "Photos",
   "nav.blog": "Blog",
   "nav.contact": "Get in touch",
 
@@ -85,6 +86,9 @@ window.I18N_EN = {
   "setup.live": "Live",
   "setup.rec": "Record and edit",
 
+  "photo.title": "Photography",
+  "photo.sub": "Travel, animals and natural light. The latest are from Nara Park, Japan.",
+  "photo.all": "See all photos",
   "blog.title": "From the blog",
   "blog.sub": "Family travel, the editing behind the videos and what I learn on social media. Posts are in Italian.",
   "blog.all": "Read all posts",

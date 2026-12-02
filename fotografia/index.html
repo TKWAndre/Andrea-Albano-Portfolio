@@ -1,0 +1,23 @@
+---
+layout: blog-base
+title: Fotografia
+description: Le fotografie di Andrea Albano. Viaggi, animali, luce naturale.
+sezione: foto
+copertina: /assets/img/fotografia/01-nara-cervo-che-dorme.webp
+---
+{%- comment -%}
+  Portfolio fotografico. Per aggiungere una foto basta caricarla in assets/img/fotografia/:
+  compaiono tutte, in ordine di nome del file (01-..., 02-...). Le prime sono le migliori.
+{%- endcomment -%}
+<section class="bloghead" id="top">
+  <h1 class="bloghead__title">Foto</h1>
+  <p class="bloghead__lead">Viaggi, animali e luce naturale. Tocca una foto per vederla a schermo intero.</p>
+</section>
+
+<section class="fotopage">
+  <header class="fotopage__set">
+    <h2>Parco di Nara</h2>
+    <p>Giappone, dicembre 2026</p>
+  </header>
+  {% include galleria.html cartella="/assets/img/fotografia/" alt="Fotografia di Andrea Albano al parco di Nara" %}
+</section>

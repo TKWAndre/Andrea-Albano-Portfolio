@@ -67,6 +67,7 @@
       <a href="#lavori" data-i18n="nav.works">Lavori</a>
       <a href="#percorso" data-i18n="nav.path">Percorso</a>
       <a href="#setup" data-i18n="nav.setup">Setup</a>
+      <a href="fotografia/" data-i18n="nav.photo">Foto</a>
       <a href="blog/" data-i18n="nav.blog">Blog</a>
       <a href="#contatti" class="nav__cta" data-i18n="nav.contact">Scrivimi</a>
     </nav>
@@ -317,11 +318,27 @@
       </div>
     </section>
 
+    <!-- FOTOGRAFIA: le prime 5 foto di assets/img/fotografia/ -->
+    <section class="section homefoto" id="fotografia">
+      <header class="section__head reveal">
+        <span class="section__num">05</span>
+        <h2 data-i18n="photo.title">Fotografia</h2>
+        <p data-i18n="photo.sub">Viaggi, animali e luce naturale. Le ultime sono del parco di Nara, in Giappone.</p>
+      </header>
+      <div class="homefoto__grid reveal">
+        {%- assign fotos = site.static_files | where_exp: "f", "f.path contains '/assets/img/fotografia/'" | sort: "path" -%}
+        {%- for f in fotos limit: 5 -%}
+        <a class="homefoto__item" href="fotografia/"><img src="{{ f.path | relative_url }}" alt="Fotografia di Andrea Albano, {{ forloop.index }}" loading="lazy"></a>
+        {%- endfor -%}
+      </div>
+      <a class="btn btn--ghost homeblog__all reveal" href="fotografia/" data-i18n="photo.all">Guarda tutte le foto</a>
+    </section>
+
     <!-- BLOG: mostra da solo gli ultimi 3 post di _posts/ -->
     {%- if site.posts.size > 0 %}
     <section class="section homeblog" id="blog">
       <header class="section__head reveal">
-        <span class="section__num">05</span>
+        <span class="section__num">06</span>
         <h2 data-i18n="blog.title">Dal blog</h2>
         <p data-i18n="blog.sub">Viaggi in famiglia, il montaggio dietro ai video e quello che imparo sui social. I post sono in italiano.</p>
       </header>
@@ -338,7 +355,7 @@
     <section class="section section--contact" id="contatti">
       <div class="contact">
         <div class="contact__left reveal">
-          <span class="section__num">{% if site.posts.size > 0 %}06{% else %}05{% endif %}</span>
+          <span class="section__num">{% if site.posts.size > 0 %}07{% else %}06{% endif %}</span>
           <h2 class="contact__title" data-i18n="contact.title">Facciamo qualcosa che la gente guarda fino alla fine.</h2>
           <p data-i18n="contact.sub">Cerchi un Social Media Manager, qualcuno che ti monti i video o che ti prepari la diretta? Scrivimi: rispondo in fretta, è il mio vecchio mestiere.</p>
           <button class="copy" id="copyMail" type="button" data-mail="albanoandrea17+smm@gmail.com">

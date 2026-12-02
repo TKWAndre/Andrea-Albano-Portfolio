@@ -81,4 +81,6 @@ C'è anche un caffè dove ci hanno accolti come amici e ci hanno parlato in ingl
 
 Poi si torna a casa, che qui è un monolocale con qualche sorpresa: l'ho descritto in [La lavatrice era sul balcone]({{ '/blog/la-lavatrice-era-sul-balcone/' | relative_url }}).
 
+Dopo Tokyo siamo andati a Nara, dove il parco è dei cervi: [I cervi di Nara]({{ '/blog/i-cervi-di-nara/' | relative_url }}).
+
 Il viaggio continua. Aggiungo foto e righe man mano.
