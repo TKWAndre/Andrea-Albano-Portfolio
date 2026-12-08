@@ -4,6 +4,10 @@ Sito personale di Andrea Albano: Social Media Manager, video editor, content cre
 
 Online su: https://tkwandre.github.io/Andrea-Albano-Portfolio/
 
+## Riprendere il lavoro
+
+Per sapere dove sta tutto, come si lavora e cosa resta da fare: [COME-PROSEGUIRE.md](COME-PROSEGUIRE.md).
+
 ## Com'è fatto
 
 HTML, CSS e JavaScript puri, senza framework. Si pubblica da solo con GitHub Pages a ogni modifica del ramo `main`. Il blog usa Jekyll, che GitHub Pages esegue da solo: non serve installare niente.
