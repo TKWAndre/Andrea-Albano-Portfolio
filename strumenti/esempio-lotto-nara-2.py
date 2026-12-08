@@ -33,7 +33,7 @@ J={
  'cervo-a-riposo':('5d846a71',None,21,None),
  'acero-rosso':('303d418c',None,22,None),
  'profilo':('1ec8cfdd',None,23,None),
- 'cervo-sui-gradini':('47c853f5',None,24,None),
+ 'cervo-sui-gradini':('47c853f5',None,None,None),  # niente 24: era un doppione della copertina, tolto dal portfolio (dic. 2026)
  'grande-torii':('10a1ba7f',G,None,None),
  'aceri-tronco':('a4f4bcb8',None,None,None),
  'cervo-di-spalle':('66399f34',G,None,None),
