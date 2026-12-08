@@ -50,14 +50,13 @@ window.I18N_EN = {
   "roles.live.2": "OBS configuration: scenes, sources, encoder",
   "roles.live.3": "Overlays, alerts, donations and chat",
   "roles.live.4": "Testing and tech support during the stream",
-  "roles.smm.keys": "Editorial plan · Copy · Community",
+  "roles.smm.keys": "Plan · Copy · Community",
   "roles.video.keys": "Editing · Reels · Colour",
   "roles.content.keys": "Ideas · Filming · Travel",
   "roles.live.keys": "OBS · Overlays · Audio",
 
   "stats.1": "years working with customers",
   "stats.2": "brand built from scratch",
-  "stats.3": "roles in one person",
   "stats.4": "languages: Italian and English",
 
   "works.title": "Work",

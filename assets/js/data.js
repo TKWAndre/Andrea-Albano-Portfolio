@@ -123,7 +123,7 @@ window.SITE_DATA = {
       roles: ["web"],
       year: "2026",
       status: "live",
-      cover: { type: "code", label: "</>" },
+      cover: { type: "image", src: "assets/img/works/portfolio.webp" },
       title: { it: "Questo portfolio", en: "This portfolio" },
       kicker: { it: "HTML, CSS e JavaScript", en: "HTML, CSS and JavaScript" },
       summary: {
