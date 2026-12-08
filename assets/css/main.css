@@ -357,6 +357,18 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius
 .modal__content ul { margin: 0 0 22px; padding: 0; list-style: none; display: grid; gap: 8px; }
 .modal__content li { padding-left: 22px; position: relative; }
 .modal__content li::before { content: "→"; position: absolute; left: 0; color: var(--accent); }
+/* Video dentro il modal: copertina con play, poi il lettore */
+.vplayer { position: relative; aspect-ratio: 16 / 9; background: #000; }
+.vplayer--vertical { aspect-ratio: 9 / 16; width: min(100%, 420px, calc((100svh - 140px) * 9 / 16)); margin: 0 auto; }
+.vplayer iframe, .vplayer video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #000; }
+.vplayer__poster { position: absolute; inset: 0; }
+.vplayer__poster img { width: 100%; height: 100%; object-fit: cover; }
+.vplayer__btn { position: absolute; inset: 0; margin: auto; width: 84px; height: 84px; border-radius: 50%; border: 2px solid rgba(255,255,255,.85); cursor: pointer; background: rgba(0,0,0,.6); backdrop-filter: blur(6px); color: #fff; font-size: 30px; display: grid; place-items: center; box-shadow: 0 10px 40px rgba(0,0,0,.45); transition: transform .3s var(--ease); }
+.vplayer__btn span { transform: translateX(3px); }
+.vplayer__btn:hover, .vplayer__btn:focus-visible { transform: scale(1.08); background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.vplayer__note { position: absolute; left: 0; right: 0; bottom: 12px; text-align: center; font: 500 11.5px/1.3 var(--f-mono); color: rgba(255,255,255,.8); text-shadow: 0 1px 6px rgba(0,0,0,.8); }
+.work__play { position: absolute; inset: 0; margin: auto; z-index: 2; width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; background: rgba(0,0,0,.6); backdrop-filter: blur(6px); font-size: 20px; padding-left: 3px; transition: background .2s, transform .3s var(--ease); pointer-events: none; }
+.work:hover .work__play { background: var(--accent); color: var(--accent-ink); transform: scale(1.08); }
 .modal__cert { width: 100%; height: auto; border-radius: 12px; }
 
 /* Carosello dentro il modal */

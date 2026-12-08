@@ -241,6 +241,7 @@
         <div class="work__cover">
           ${w.status === "soon" ? `<span class="badge-soon">${t("works.soon")}</span>` : ""}
           <span class="work__open" aria-hidden="true">↗</span>
+          ${w.video ? `<span class="work__play" aria-hidden="true">▶</span>` : ""}
           ${coverHTML(w)}
         </div>
         <div class="work__meta">
@@ -280,7 +281,19 @@
 
   function openWork(w) {
     let media;
-    if (w.gallery) {
+    const v = w.video;
+    const ytId = v && v.youtube && /^[\w-]{6,20}$/.test(v.youtube) ? v.youtube : "";
+    if (ytId) {
+      media = `<div class="vplayer${v.vertical ? " vplayer--vertical" : ""}" id="vp">
+        <div class="vplayer__poster">${coverHTML(w)}</div>
+        <button class="vplayer__btn" type="button" aria-label="${t("works.play")}"><span aria-hidden="true">▶</span></button>
+        <small class="vplayer__note">${t("works.ytnote")}</small>
+      </div>`;
+    } else if (v && v.src) {
+      media = `<div class="vplayer${v.vertical ? " vplayer--vertical" : ""}">
+        <video src="${v.src}"${v.poster ? ` poster="${v.poster}"` : ""} controls playsinline preload="none" controlslist="nodownload" aria-label="${tx(w.title)}"></video>
+      </div>`;
+    } else if (w.gallery) {
       media = `<div class="carousel${w.fit === "contain" ? " carousel--contain" : ""}" id="car">
         <div class="carousel__track">${w.gallery.map((src, i) => `<img src="${src}" alt="${tx(w.title)} ${i + 1}" draggable="false">`).join("")}</div>
         <button class="carousel__nav carousel__nav--prev" type="button" aria-label="Precedente">‹</button>
@@ -304,7 +317,12 @@
         ${link}
       </div>`);
     $$("[data-close]", modalBody).forEach(a => a.addEventListener("click", () => { if (a.getAttribute("href").startsWith("#")) closeModal(); }));
-    if (w.gallery) carousel($("#car"));
+    if (ytId) {
+      const vp = $("#vp");
+      $(".vplayer__btn", vp).addEventListener("click", () => {
+        vp.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&rel=0&playsinline=1" title="${tx(w.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+      });
+    } else if (w.gallery) carousel($("#car"));
   }
 
   function carousel(root) {

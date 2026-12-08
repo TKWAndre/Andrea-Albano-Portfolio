@@ -61,6 +61,8 @@ window.I18N_EN = {
   "works.open": "Open",
   "works.soon": "In the edit",
   "works.empty": "Nothing here yet. It's coming.",
+  "works.play": "Watch the video",
+  "works.ytnote": "Press play to load the video from YouTube.",
 
   "path.title": "My journey, as a timeline",
   "path.sub": "Drag the playhead, click a clip or press play. J, K and L work too, just like in DaVinci.",
@@ -122,6 +124,8 @@ window.I18N_IT_JS = {
   "works.open": "Apri",
   "works.soon": "In montaggio",
   "works.empty": "Ancora niente qui. Sta arrivando.",
+  "works.play": "Guarda il video",
+  "works.ytnote": "Premi play per caricare il video da YouTube.",
   "path.empty": "Spazio vuoto. Sposta la testina su una clip.",
   "path.cert": "Vedi attestato",
   "path.now": "oggi",

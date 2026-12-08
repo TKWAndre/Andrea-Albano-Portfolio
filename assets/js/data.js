@@ -5,6 +5,14 @@
   Per aggiungere un lavoro: copia un blocco dentro WORKS e cambia i testi.
   Ogni testo ha la versione italiana (it) e inglese (en).
   Ruoli possibili: "smm", "video", "content", "live", "web".
+
+  VIDEO IN UN LAVORO (facoltativo): aggiungi al blocco una riga "video".
+    Da YouTube:   video: { youtube: "dQw4w9WgXcQ" }          (il codice dopo "v=" o dopo "youtu.be/")
+    Short o Reel: video: { youtube: "dQw4w9WgXcQ", vertical: true }
+    File nel sito: video: { src: "assets/video/nome.mp4", poster: "assets/img/nome.webp" }
+  La copertina del lavoro resta quella di "cover". Il video di YouTube si carica
+  solo quando il visitatore preme play, dal dominio senza cookie (youtube-nocookie.com).
+  Se c'è un video, la scheda mostra il tasto play e "status" va messo a "live".
 */
 
 window.SITE_DATA = {
@@ -76,6 +84,9 @@ window.SITE_DATA = {
       year: "2026",
       status: "soon",
       cover: { type: "japan", label: "日本" },
+      // Quando il vlog esce su YouTube: togli le due barre qui sotto, metti il codice
+      // del video e cambia status da "soon" a "live".
+      // video: { youtube: "CODICE-DEL-VIDEO" },
       title: { it: "Giappone in famiglia", en: "Japan with the family" },
       kicker: { it: "Vlog di viaggio · in montaggio", en: "Travel vlog · in the edit" },
       summary: {
