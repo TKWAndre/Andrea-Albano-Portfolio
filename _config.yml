@@ -43,6 +43,8 @@ exclude:
   - LICENSE.md
   - README.md
   - COME-SCRIVERE-UN-POST.md
+  - COME-PROSEGUIRE.md
+  - strumenti
   - Gemfile
   - Gemfile.lock
   - vendor
