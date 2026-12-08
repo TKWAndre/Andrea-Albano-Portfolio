@@ -69,6 +69,7 @@ window.I18N_EN = {
 
   "path.title": "My journey, as a timeline",
   "path.sub": "Drag the playhead, click a clip or press play. J, K and L work too, just like in DaVinci.",
+  "path.subTouch": "Swipe the timeline, tap a clip or press play.",
   "path.keys": "Space = play · ← → = move",
   "path.project": "Projects",
   "path.work": "Work",
@@ -123,6 +124,13 @@ window.I18N_EN = {
   "aria.home": "Andrea Albano, back to top",
   "aria.nav": "Main navigation",
   "aria.menu": "Open the menu",
+  "aria.menuClose": "Close the menu",
+  "aria.slide": "Image {i} of {n}",
+  "aria.modes": "Mode",
+  "works.n": "projects", "works.n1": "project",
+  "form.missing": "Missing:",
+  "miss.name": "name", "miss.email": "email", "miss.subject": "subject", "miss.message": "message", "miss.consent": "consent",
+  "miss.emailBad": "a valid email",
   "aria.compare": "Compare before and after",
   "aria.scroll": "Scroll down",
   "aria.filters": "Filter the work",
@@ -138,6 +146,14 @@ window.I18N_EN = {
 
 /* Testi usati solo dal JavaScript, in italiano */
 window.I18N_IT_JS = {
+  "path.subTouch": "Scorri la timeline, tocca una clip o premi play.",
+  "aria.menu": "Apri il menu",
+  "aria.menuClose": "Chiudi il menu",
+  "aria.slide": "Immagine {i} di {n}",
+  "works.n": "lavori", "works.n1": "lavoro",
+  "form.missing": "Manca:",
+  "miss.name": "nome", "miss.email": "email", "miss.subject": "oggetto", "miss.message": "messaggio", "miss.consent": "consenso",
+  "miss.emailBad": "un'email valida",
   "works.all": "Tutti",
   "aria.prev": "Precedente",
   "aria.next": "Successiva",
