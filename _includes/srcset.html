@@ -7,5 +7,5 @@
 {%- assign _d = site.data.foto[include.src] -%}
 src="{{ include.src | relative_url }}"
 {%- if _d -%}
-{%- if _d.m %} srcset="{{ _d.m | relative_url }} 600w{% if _d.l %}, {{ _d.l | relative_url }} 1200w{% endif %}, {{ include.src | relative_url }} {{ _d.w }}w" sizes="{{ include.sizes | default: '100vw' }}"{% endif %} width="{{ _d.w }}" height="{{ _d.h }}"
+{%- if _d.m %} srcset="{{ _d.m | relative_url }} 600w{% if _d.n %}, {{ _d.n | relative_url }} 900w{% endif %}{% if _d.l %}, {{ _d.l | relative_url }} 1200w{% endif %}, {{ include.src | relative_url }} {{ _d.w }}w" sizes="{{ include.sizes | default: '100vw' }}"{% endif %} width="{{ _d.w }}" height="{{ _d.h }}"
 {%- endif -%}
