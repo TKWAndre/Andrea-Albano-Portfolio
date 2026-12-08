@@ -9,6 +9,10 @@ coordinate: "34.6851° N, 135.8430° E"
 copertina: /assets/img/blog/parco-di-nara/copertina.webp
 copertina_alt: "Un cervo accovacciato sui gradini di pietra di un tempio di Nara, con gli occhi chiusi al sole"
 copertina_fuoco: "50% 45%"
+# Nelle schede (home e pagina Blog) un'altra foto del post, così il cervo sui gradini
+# non si ripete: compare già come copertina qui e nella pagina Fotografia.
+copertina_card: /assets/img/blog/parco-di-nara/strisce.webp
+copertina_card_alt: "Un cervo attraversa la strada sulle strisce pedonali mentre un furgone bianco aspetta, sotto i pini del parco di Nara"
 ---
 
 Dopo Tokyo siamo arrivati a Nara, e la prima cosa che ho capito è che il parco non è nostro. È dei cervi.

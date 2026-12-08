@@ -1,6 +1,6 @@
 ---
 title: "Giappone, diario di viaggio"
-descrizione: "Tokyo con la mia famiglia, raccontata con le parole e con le foto. Lo aggiorno man mano che il viaggio va avanti."
+descrizione: "Tokyo con la mia famiglia, raccontata con le parole e con le foto."
 date: 2026-11-27 18:00:00 +0100
 categoria: viaggi
 luogo: Tokyo

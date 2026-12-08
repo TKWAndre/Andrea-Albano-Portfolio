@@ -3,8 +3,10 @@
 <article class="card{% if include.big %} card--big{% endif %}" data-cat="{{ p.categoria }}">
   <a class="card__link" href="{{ p.url | relative_url }}">
     <div class="card__frame">
-      {%- if p.copertina -%}
-      <img src="{{ p.copertina | relative_url }}" alt="{{ p.copertina_alt | default: '' | escape }}" loading="lazy"{% if p.copertina_fuoco %} style="object-position: {{ p.copertina_fuoco }}"{% endif %}>
+      {%- assign cov = p.copertina_card | default: p.copertina -%}
+      {%- if cov -%}
+      {%- if include.full -%}{%- assign csz = "100vw" -%}{%- elsif include.big -%}{%- assign csz = "(max-width: 860px) 100vw, 66vw" -%}{%- else -%}{%- assign csz = "(max-width: 600px) 100vw, 34vw" -%}{%- endif -%}
+      <img {% include srcset.html src=cov sizes=csz %} alt="{{ p.copertina_card_alt | default: p.copertina_alt | default: '' | escape }}" loading="lazy"{% if p.copertina_card %}{% if p.copertina_card_fuoco %} style="object-position: {{ p.copertina_card_fuoco }}"{% endif %}{% elsif p.copertina_fuoco %} style="object-position: {{ p.copertina_fuoco }}"{% endif %}>
       {%- else -%}
       <div class="card__blank"><span>{{ p.luogo | default: p.title }}</span></div>
       {%- endif -%}

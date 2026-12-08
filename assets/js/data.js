@@ -165,7 +165,7 @@ window.SITE_DATA = {
     {
       track: "work", start: 2019.8, end: 2023.16,
       title: { it: "Customer Care · Back Office", en: "Customer Care · Back Office" },
-      org: "Mooney S.p.A., Milano",
+      org: { it: "Mooney S.p.A., Milano", en: "Mooney S.p.A., Milan" },
       when: { it: "ott 2019 – feb 2023", en: "Oct 2019 – Feb 2023" },
       text: {
         it: "Back office nazionale: ticket tecnici, configurazione dei terminali, assistenza hardware e software, report sulle prestazioni.",
@@ -175,7 +175,7 @@ window.SITE_DATA = {
     {
       track: "work", start: 2023.26, end: 2026.57,
       title: { it: "Merchant Support Representative", en: "Merchant Support Representative" },
-      org: "Satispay S.p.A., Milano",
+      org: { it: "Satispay S.p.A., Milano", en: "Satispay S.p.A., Milan" },
       when: { it: "apr 2023 – lug 2026", en: "Apr 2023 – Jul 2026" },
       text: {
         it: "Onboarding e supporto agli esercenti su Freshdesk, attivazioni outbound, controlli di qualità e lavoro con il team prodotto.",
@@ -209,7 +209,7 @@ window.SITE_DATA = {
       track: "project", start: 2026.17, end: null,
       short: "GaiaCoords",
       title: { it: "Fondatore di GaiaCoords", en: "Founder of GaiaCoords" },
-      org: "GaiaCoords",
+      org: { it: "Progetto personale", en: "Personal project" },
       when: { it: "mar 2026 – oggi", en: "Mar 2026 – today" },
       text: {
         it: "Brand e-commerce di abbigliamento: sito, brand identity, SEO, social e clienti. Tutto fatto da me.",

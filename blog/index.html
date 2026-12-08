@@ -1,11 +1,11 @@
 ---
 layout: blog-base
 title: Blog
-description: Viaggi in famiglia, video editing e social media. Il blog di Andrea Albano.
+description: Il diario del viaggio in Giappone e i racconti di Andrea Albano, con foto e video girati da lui.
 ---
 <section class="bloghead" id="top">
   <h1 class="bloghead__title">Blog</h1>
-  <p class="bloghead__lead">Viaggi in famiglia per chi ha paura di partire con i figli, il montaggio dietro ai video e quello che imparo lavorando sui social.</p>
+  <p class="bloghead__lead">Il diario del Giappone e i racconti del viaggio, con foto e video girati da me.</p>
   {%- if site.posts.size > 1 -%}
   <div class="filters" id="blogFilters" role="toolbar" aria-label="Filtra i post">
     <button type="button" class="chip is-on" data-cat="all" aria-pressed="true">Tutti</button>
@@ -23,7 +23,7 @@ description: Viaggi in famiglia, video editing e social media. Il blog di Andrea
   {%- else -%}
   <div class="cards" id="cards">
     {%- for p in site.posts -%}
-    {%- if forloop.first -%}{% include post-card.html post=p big=true %}{%- else -%}{% include post-card.html post=p %}{%- endif -%}
+    {%- if forloop.first -%}{% include post-card.html post=p big=true full=true %}{%- else -%}{% include post-card.html post=p %}{%- endif -%}
     {%- endfor -%}
   </div>
   <p class="bloglist__empty" id="cardsEmpty" hidden>Nessun post in questa categoria, per ora.</p>

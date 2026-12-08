@@ -17,7 +17,6 @@ window.I18N_EN = {
 
   "hero.eyebrow": "Milan · open to new projects",
   "hero.eyebrow.short": "Milan · available",
-  "hero.iam": "I work as a",
   "hero.lead": "Years in customer care taught me to listen to people. That's exactly what social media needs: content that speaks to someone, edited well and posted at the right time.",
   "hero.cta1": "See my work",
   "hero.cta2": "Get in touch",
@@ -76,6 +75,7 @@ window.I18N_EN = {
   "path.study": "Education",
   "path.empty": "Empty gap. Move the playhead onto a clip.",
   "path.cert": "View certificate",
+  "path.list": "See it as a list",
   "path.now": "today",
   "path.lang": "Languages",
   "path.native": "native",
@@ -98,7 +98,7 @@ window.I18N_EN = {
   "photo.sub": "Travel, animals and natural light. The latest are from Nara Park, Japan.",
   "photo.all": "See all photos",
   "blog.title": "From the blog",
-  "blog.sub": "Family travel, the editing behind the videos and what I learn on social media. Posts are in Italian.",
+  "blog.sub": "My Japan diary, told through photos and footage I shot myself. Posts are in Italian.",
   "blog.all": "Read all posts",
 
   "contact.title": "Let's make something people watch all the way through.",

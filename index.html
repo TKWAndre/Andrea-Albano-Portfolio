@@ -1,5 +1,13 @@
 ---
-# Questa riga e quella sotto servono a Jekyll per mostrare gli ultimi post del blog.
+# Questa parte serve a Jekyll per mostrare gli ultimi post del blog.
+# Le cinque foto della sezione Fotografia (la prima è quella grande), da assets/img/fotografia/.
+# Scelte diverse dalla copertina del post di Nara, così la stessa foto non compare due volte nella home.
+home_foto:
+  - 03-nara-cervi-sotto-gli-aceri.webp
+  - 02-nara-muso-in-controluce.webp
+  - 22-nara-acero-rosso.webp
+  - 14-nara-sguardo.webp
+  - 04-nara-lanterna.webp
 ---
 <!DOCTYPE html>
 <html lang="it">
@@ -94,10 +102,6 @@
           <span class="line line--outline">Albano</span>
         </h1>
         <p class="hero__roles"><span>Social Media Manager</span> <i>·</i> <span>Video Editor</span> <i>·</i> <span>Content Creator</span> <i>·</i> <span>Live Setup</span></p>
-        <p class="hero__role">
-          <span data-i18n="hero.iam">Sono il tuo</span>
-          <span class="typer" id="typer">Social Media Manager</span>
-        </p>
         <p class="hero__lead" data-i18n="hero.lead">Anni di customer care mi hanno insegnato ad ascoltare le persone. Sui social serve proprio questo: contenuti che parlano a qualcuno, montati bene e pubblicati al momento giusto.</p>
         <div class="hero__cta">
           <a class="btn btn--accent" href="#lavori" data-i18n="hero.cta1">Guarda i lavori</a>
@@ -295,6 +299,11 @@
         </div>
       </div>
 
+      <details class="tl-list reveal" id="tlList">
+        <summary data-i18n="path.list">Vedi il percorso in elenco</summary>
+        <ol id="tlListItems"></ol>
+      </details>
+
       <div class="extra reveal">
         <div class="extra__card">
           <h3 data-i18n="path.lang">Lingue</h3>
@@ -303,7 +312,7 @@
         </div>
         <div class="extra__card">
           <h3 data-i18n="path.tools">Strumenti</h3>
-          <p class="tags"><span>DaVinci Resolve</span><span>OBS Studio</span><span>Instagram</span><span>TikTok</span><span>YouTube</span><span>Facebook</span><span>Pinterest</span><span>Freshdesk</span><span>Google Workspace</span><span>Office</span><span>HTML · CSS · JS</span><span>GitHub</span></p>
+          <p class="tags"><span>DaVinci Resolve</span><span>OBS Studio</span><span>Instagram</span><span>TikTok</span><span>YouTube</span><span>Meta Ads</span><span>Pinterest</span><span>Freshdesk</span><span>Google Workspace</span><span>Office</span><span>HTML · CSS · JS</span><span>GitHub</span></p>
         </div>
         <div class="extra__card">
           <h3 data-i18n="path.free">Fuori orario</h3>
@@ -338,9 +347,11 @@
         <p data-i18n="photo.sub">Viaggi, animali e luce naturale. Le ultime sono del parco di Nara, in Giappone.</p>
       </header>
       <div class="homefoto__grid reveal">
-        {%- assign fotos = site.static_files | where_exp: "f", "f.path contains '/assets/img/fotografia/'" | sort: "path" -%}
-        {%- for f in fotos limit: 5 -%}
-        <a class="homefoto__item" href="fotografia/">{%- assign parti = f.basename | split: "-" -%}{%- assign luogo = parti[1] | capitalize -%}{%- assign soggetto = parti | slice: 2, 20 | join: " " -%}<img src="{{ f.path | relative_url }}" alt="{{ luogo }}, {{ soggetto }}" loading="lazy"></a>
+        {%- for nome in page.home_foto -%}
+        {%- assign fp = "/assets/img/fotografia/" | append: nome -%}
+        {%- assign base = nome | split: "." | first -%}
+        {%- assign parti = base | split: "-" -%}{%- assign luogo = parti[1] | capitalize -%}{%- assign soggetto = parti | slice: 2, 20 | join: " " -%}
+        <a class="homefoto__item" href="fotografia/"><img {% include srcset.html src=fp sizes="(max-width: 760px) 50vw, 30vw" %} alt="{{ luogo }}, {{ soggetto }}" loading="lazy"></a>
         {%- endfor -%}
       </div>
       <a class="btn btn--ghost homeblog__all reveal" href="fotografia/" data-i18n="photo.all">Guarda tutte le foto</a>
@@ -352,7 +363,7 @@
       <header class="section__head reveal">
         <span class="section__num">06</span>
         <h2 data-i18n="blog.title">Dal blog</h2>
-        <p data-i18n="blog.sub">Viaggi in famiglia, il montaggio dietro ai video e quello che imparo sui social. I post sono in italiano.</p>
+        <p data-i18n="blog.sub">Il diario del Giappone, raccontato con foto e video girati da me. I post sono in italiano.</p>
       </header>
       <div class="cards{% if site.posts.size == 1 %} cards--one{% endif %} reveal">
         {%- for p in site.posts limit: 3 -%}
@@ -371,12 +382,11 @@
           <h2 class="contact__title" data-i18n="contact.title">Facciamo qualcosa che la gente guardi fino alla fine.</h2>
           <p data-i18n="contact.sub">Cerchi un Social Media Manager, qualcuno che ti monti i video o che ti prepari la diretta? Scrivimi: rispondo in fretta, è il mio vecchio mestiere.</p>
           <ul class="socials">
+            <li><a href="https://www.linkedin.com/in/andrea-albano-545848116/" target="_blank" rel="noopener">LinkedIn ↗</a></li>
             <li><a href="https://www.instagram.com/andrealbano.mp4/" target="_blank" rel="noopener">Instagram ↗</a></li>
             <li><a href="https://www.tiktok.com/@its_andrealba" target="_blank" rel="noopener">TikTok ↗</a></li>
             <li><a href="https://www.twitch.tv/dranonair" target="_blank" rel="noopener">Twitch ↗</a></li>
-            <li><a href="https://www.linkedin.com/in/andrea-albano-545848116/" target="_blank" rel="noopener">LinkedIn ↗</a></li>
             <li><a href="https://github.com/TKWAndre" target="_blank" rel="noopener">GitHub ↗</a></li>
-            <li><a href="https://www.gaiacoords.com" target="_blank" rel="noopener">GaiaCoords ↗</a></li>
           </ul>
         </div>
 
