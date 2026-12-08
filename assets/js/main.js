@@ -20,7 +20,8 @@
   let lang = "it";
   try {
     const q = new URLSearchParams(location.search).get("lang");
-    lang = q === "en" || q === "it" ? q : (localStorage.getItem("lang") || "it");
+    if (q === "en" || q === "it") localStorage.setItem("lang", q);
+    lang = q === "en" || q === "it" ? q : (localStorage.getItem("lang") === "en" ? "en" : "it");
   } catch (_) {}
 
   const itDom = new Map();
@@ -47,9 +48,13 @@
     });
     const btn = $("#lang");
     btn.textContent = lang === "en" ? "IT" : "EN";
-    btn.setAttribute("aria-label", lang === "en" ? "Passa all'italiano" : "Switch to English");
+    // il nome comincia con il testo visibile (WCAG 2.5.3); la parola è nella lingua di destinazione
+    btn.setAttribute("aria-label", lang === "en" ? "IT, passa all'italiano" : "EN, switch to English");
+    btn.lang = lang === "en" ? "it" : "en";
+    if (burger) burger.setAttribute("aria-label", t(menuOpen() ? "aria.menuClose" : "aria.menu"));
     playBtn.setAttribute("aria-label", playing ? t("aria.pause") : "Play");
     // i testi cambiano, ma niente animazioni di entrata: carte e nodi restano dove sono
+    if (!finePointer) { const ps = $('[data-i18n="path.sub"]'); if (ps) ps.textContent = t("path.subTouch"); }
     renderFilters(); renderWorks(); renderTimelineLabels(); updateViewer(true); renderChain(false);
   }
   $("#lang").addEventListener("click", () => {
@@ -73,15 +78,30 @@
   const onScroll = () => topbar.classList.toggle("is-solid", scrollY > 30);
   addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
+  // Menu del telefono: aperto, il resto della pagina è inerte e il focus va alla prima voce;
+  // chiuso, il focus torna al pulsante. Esc chiude solo se il menu è aperto.
   const burger = $("#burger"), nav = $("#nav");
+  const menuOpen = () => burger.getAttribute("aria-expanded") === "true";
   const setMenu = (open) => {
+    if (open === menuOpen()) return;
+    const hadFocus = nav.contains(document.activeElement);
     burger.setAttribute("aria-expanded", String(open));
+    burger.setAttribute("aria-label", t(open ? "aria.menuClose" : "aria.menu"));
     nav.classList.toggle("is-open", open);
     document.body.style.overflow = open ? "hidden" : "";
+    $$("#main, .footer").forEach(el => { el.inert = open; });
+    if (open) requestAnimationFrame(() => $("a", nav).focus({ preventScroll: true }));
+    else if (hadFocus) burger.focus({ preventScroll: true });
   };
-  burger.addEventListener("click", () => setMenu(burger.getAttribute("aria-expanded") !== "true"));
-  $$("a", nav).forEach(a => a.addEventListener("click", () => setMenu(false)));
-  addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
+  burger.addEventListener("click", () => setMenu(!menuOpen()));
+  $$("a", nav).forEach(a => a.addEventListener("click", () => {
+    // il link va seguito: si chiude senza riportare il focus sul pulsante
+    burger.setAttribute("aria-expanded", "false"); nav.classList.remove("is-open");
+    burger.setAttribute("aria-label", t("aria.menu"));
+    document.body.style.overflow = ""; $$("#main, .footer").forEach(el => { el.inert = false; });
+  }));
+  addEventListener("keydown", e => { if (e.key === "Escape" && menuOpen()) setMenu(false); });
+  matchMedia("(min-width: 861px)").addEventListener("change", m => { if (m.matches) setMenu(false); });
 
   // la voce del menu della sezione che si sta guardando resta evidenziata
   const navLinks = $$(".nav a:not(.nav__cta)");
@@ -146,7 +166,7 @@
     gStage.style.setProperty("--g-tint", L.tint);
     gStage.style.setProperty("--g-blend", L.blend);
     $("#gradeName").textContent = L.name;
-    $$(".grade__looks button").forEach(b => b.setAttribute("aria-checked", String(b.dataset.look === key)));
+    $$(".grade__looks button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.look === key)));
   };
   $$(".grade__looks button").forEach(b => b.addEventListener("click", () => { setLook(b.dataset.look); hideHint(); }));
   const setAmount = () => gStage.style.setProperty("--g-amount", gAmount.value / 100);
@@ -166,6 +186,8 @@
   gHandle.addEventListener("keydown", e => {
     if (e.key === "ArrowLeft") { setSplit(split - 5); hideHint(); e.preventDefault(); }
     if (e.key === "ArrowRight") { setSplit(split + 5); hideHint(); e.preventDefault(); }
+    if (e.key === "Home") { setSplit(0); hideHint(); e.preventDefault(); }
+    if (e.key === "End") { setSplit(100); hideHint(); e.preventDefault(); }
   });
   setLook("duotone"); setAmount(); setSplit(50);
 
@@ -293,7 +315,7 @@
     const label = (key) => key === "all" ? t("works.all") : tx(D.roles[key]);
     const count = (key) => key === "all" ? D.works.length : D.works.filter(w => w.roles.includes(key)).length;
     if (filtersEl.dataset.ready) {
-      $$(".chip", filtersEl).forEach(b => { b.firstChild.textContent = label(b.dataset.filter); });
+      $$(".chip", filtersEl).forEach(b => { b.firstChild.textContent = label(b.dataset.filter); b.lastChild.textContent = `, ${count(b.dataset.filter)} ${t(count(b.dataset.filter) === 1 ? "works.n1" : "works.n")}`; });
       return;
     }
     filtersEl.dataset.ready = "1";
@@ -302,7 +324,8 @@
       const b = document.createElement("button");
       b.type = "button"; b.className = "chip";
       b.dataset.filter = key;
-      b.innerHTML = `<span></span><sup>${count(key)}</sup>`;
+      // il numero si vede in apice, ma si legge "Tutti, 5 lavori" e non "Tutti5"
+      b.innerHTML = `<span></span><sup aria-hidden="true">${count(key)}</sup><span class="vh">, ${count(key)} ${t(count(key) === 1 ? "works.n1" : "works.n")}</span>`;
       b.firstChild.textContent = label(key);
       b.addEventListener("click", () => setFilter(key));
       filtersEl.appendChild(b);
@@ -323,9 +346,14 @@
   };
   const hasVideo = (w) => !!(w.video && (ytIdOf(w.video) || w.video.src));
 
-  function coverHTML(w) {
+  function coverHTML(w, sizes) {
     const c = w.cover || {};
-    if (c.type === "image") return `<img src="${esc(c.src)}" alt="" loading="lazy" width="1356" height="569">`;
+    if (c.type === "image") {
+      const m = (window.MINI || {})["/" + c.src];
+      const rel = u => u.replace(/^\//, "");
+      const set = m && m.m ? ` srcset="${[[m.m, 600], [m.n, 900], [m.l, 1200]].filter(x => x[0]).map(x => `${rel(x[0])} ${x[1]}w`).join(", ")}, ${esc(c.src)} ${m.w}w" sizes="${sizes || "(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 610px"}"` : "";
+      return `<img src="${esc(c.src)}"${set} alt="" loading="lazy" width="${m ? m.w : 1356}" height="${m ? m.h : 569}">`;
+    }
     if (c.type === "brand") return `<div class="art art--brand"><b>${c.label}</b></div>`;
     if (c.type === "japan") return `<div class="art art--japan"><b>${c.label}</b><i></i></div>`;
     if (c.type === "live") return `<div class="art art--live"><b>${c.label}</b></div>`;
@@ -437,6 +465,9 @@
     modalBody.innerHTML = html;
     if (canDialog) modal.showModal(); else modal.setAttribute("open", "");
     modal.scrollTop = 0;
+    if (!(history.state && history.state.modal)) { try { history.pushState({ modal: 1 }, ""); } catch (_) {} }
+    // con Indietro la pagina resta dov'è (niente piccolo salto del ripristino dello scroll)
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   };
   // Alla chiusura (✕, Esc, clic fuori) il video si ferma subito; il resto si svuota
   // finita la dissolvenza d'uscita.
@@ -448,6 +479,12 @@
     clearTimer = setTimeout(() => { if (!modal.open) modalBody.innerHTML = ""; }, reduced ? 0 : 220);
   };
   modal.addEventListener("close", cleanModal);
+  // chiusa con ✕, Esc o clic fuori: si toglie anche la voce aggiunta alla cronologia
+  modal.addEventListener("close", () => { if (history.state && history.state.modal) history.back(); });
+  addEventListener("popstate", () => {
+    if (modal.open) closeModal();
+    if ("scrollRestoration" in history) setTimeout(() => { history.scrollRestoration = "auto"; }, 0);
+  });
   const closeModal = () => { if (canDialog) modal.close(); else { modal.removeAttribute("open"); cleanModal(); } };
   $("#modalClose").addEventListener("click", closeModal);
   modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
@@ -458,7 +495,7 @@
     const ytId = ytIdOf(v);
     if (ytId) {
       media = `<div class="vplayer${v.vertical ? " vplayer--vertical" : ""}" id="vp">
-        <div class="vplayer__poster">${coverHTML(w)}</div>
+        <div class="vplayer__poster">${coverHTML(w, "(max-width: 960px) 100vw, 960px")}</div>
         <button class="vplayer__btn" type="button" aria-label="${t("works.play")}"><span aria-hidden="true">▶</span></button>
         <small class="vplayer__note">${t("works.ytnote")}</small>
       </div>`;
@@ -471,25 +508,39 @@
         <div class="carousel__track">${w.gallery.map((src, i) => `<img src="${esc(src)}" alt="${esc(tx(w.title))} ${i + 1}" draggable="false">`).join("")}</div>
         <button class="carousel__nav carousel__nav--prev" type="button" aria-label="${t("aria.prev")}">‹</button>
         <button class="carousel__nav carousel__nav--next" type="button" aria-label="${t("aria.next")}">›</button>
-        <div class="carousel__dots">${w.gallery.map((_, i) => `<button type="button" aria-label="${i + 1}"></button>`).join("")}</div>
+        <div class="carousel__dots">${w.gallery.map((_, i, a) => `<button type="button" aria-label="${t("aria.slide").replace("{i}", i + 1).replace("{n}", a.length)}"></button>`).join("")}</div>
         <span class="carousel__count"></span>
       </div>`;
     } else {
-      media = `<div class="modal__media">${coverHTML(w)}</div>`;
+      media = `<div class="modal__media">${coverHTML(w, "(max-width: 960px) 100vw, 960px")}</div>`;
     }
     const link = w.link
       ? `<a class="btn btn--accent" href="${esc(w.link.href)}" ${w.link.href.startsWith("#") ? "" : 'target="_blank" rel="noopener"'} data-close>${tx(w.link)} ↗</a>`
       : "";
     openModal(`${media}
       <div class="modal__content">
-        <span class="work__kicker">${tx(w.kicker)} · ${w.year}${w.status === "soon" ? " · " + t("works.soon") : ""}</span>
+        <span class="work__kicker">${tx(w.kicker)} · ${w.year}</span>
         <h3 id="modalTitle">${tx(w.title)}</h3>
         <p>${tx(w.summary)}</p>
         <ul>${(tx(w.points) || []).map(p => `<li>${p}</li>`).join("")}</ul>
         ${w.lesson ? `<p class="work__lesson">${tx(w.lesson)}</p>` : ""}
         ${link}
       </div>`);
-    $$("[data-close]", modalBody).forEach(a => a.addEventListener("click", () => { if (a.getAttribute("href").startsWith("#")) closeModal(); }));
+    // link interno (es. "Vedi lo schema"): prima si toglie la voce del modal dalla cronologia,
+    // poi si va alla sezione, così non resta un Indietro in più
+    $$("[data-close]", modalBody).forEach(a => a.addEventListener("click", e => {
+      const h = a.getAttribute("href");
+      if (!h.startsWith("#")) return;
+      e.preventDefault();
+      const go = () => {
+        try { history.pushState(null, "", h); } catch (_) {}
+        const t = document.querySelector(h);
+        if (t) t.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+      };
+      if (history.state && history.state.modal) addEventListener("popstate", () => setTimeout(go, 0), { once: true });
+      else setTimeout(go, 0);
+      closeModal();
+    }));
     if (ytId) {
       const vp = $("#vp");
       $(".vplayer__btn", vp).addEventListener("click", () => {
@@ -614,9 +665,14 @@
   function renderTimelineLabels() {
     renderTimelineList();
     items.forEach(it => {
-      it.el.textContent = tx(it.short ?? it.title);
+      it.el.innerHTML = `<span aria-hidden="true">${tx(it.short ?? it.title)}</span>`;
       it.el.dataset.short = tx(it.short ?? it.title);
       it.el.title = `${tx(it.title)} · ${tx(it.when)}`;
+      // il nome accessibile deve contenere il testo visibile (WCAG 2.5.3): se la sigla non è nel titolo, la si mette davanti
+      const sh = tx(it.short ?? it.title), ti = tx(it.title);
+      const re = sh.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const inTitle = new RegExp(`(^|\\W)${re}(\\W|$)`, "i").test(ti);
+      it.el.setAttribute("aria-label", `${inTitle ? "" : sh + ": "}${ti}, ${tx(it.when)}`);
     });
     markShortClips();
   }
@@ -825,22 +881,26 @@
   }
   function renderInfo(fade) {
     const n = D.setup.nodes[activeNode];
-    info.innerHTML = `<div class="setup__infoin${fade && !reduced ? " is-swap" : ""}"><h4>${tx(n.title)} · <span class="muted">${tx(n.role)}</span></h4><p>${tx(n.text)}</p>${n.points ? `<ul>${tx(n.points).map(x => `<li>${x}</li>`).join("")}</ul>` : ""}</div>`;
+    info.innerHTML = `<div class="setup__infoin${fade && !reduced ? " is-swap" : ""}"><h3>${tx(n.title)} · <span class="muted">${tx(n.role)}</span></h3><p>${tx(n.text)}</p>${n.points ? `<ul>${tx(n.points).map(x => `<li>${x}</li>`).join("")}</ul>` : ""}</div>`;
   }
   $$(".mode").forEach(b => b.addEventListener("click", () => {
     if (mode === b.dataset.mode) return;
     mode = b.dataset.mode;
-    $$(".mode").forEach(x => { x.classList.toggle("is-on", x === b); x.setAttribute("aria-selected", String(x === b)); });
+    $$(".mode").forEach(x => { x.classList.toggle("is-on", x === b); x.setAttribute("aria-pressed", String(x === b)); });
     renderChain(true);
   }));
 
   /* ---------- Contatti ---------- */
   const form = $("#contactForm"), subj = $("#f-subject");
-  $$("#topics button").forEach(b => b.addEventListener("click", () => {
-    $$("#topics button").forEach(x => x.classList.toggle("is-on", x === b));
-    subj.value = b.textContent.trim();
-    subj.dispatchEvent(new Event("input"));
+  const topicBtns = $$("#topics button");
+  const isTopic = v => !v.trim() || topicBtns.some(x => x.textContent.trim() === v.trim());
+  topicBtns.forEach(b => b.addEventListener("click", () => {
+    const on = b.getAttribute("aria-pressed") !== "true";
+    topicBtns.forEach(x => { const me = x === b && on; x.classList.toggle("is-on", me); x.setAttribute("aria-pressed", String(me)); });
+    // l'oggetto si riempie solo se è vuoto o se contiene ancora un argomento rapido
+    if (isTopic(subj.value)) { subj.value = on ? b.textContent.trim() : ""; subj.dispatchEvent(new Event("input")); }
   }));
+  subj.addEventListener("input", () => { if (!subj.value.trim() || !isTopic(subj.value)) topicBtns.forEach(x => { x.classList.remove("is-on"); x.setAttribute("aria-pressed", "false"); }); });
 
   const EMAILJS = { service: "service_de9wyxm", template: "template_0f9xlh8", key: "lvOiba2EF6BEEfMoS" };
   const msg = $("#formMsg"), sendBtn = $("#sendBtn"), sendText = $("#sendText");
@@ -848,7 +908,16 @@
     e.preventDefault();
     form.classList.add("was-checked");
     msg.className = "form__msg";
-    if (!form.checkValidity()) { msg.textContent = t("form.check"); msg.classList.add("err"); return; }
+    const fields = [["f-name", "miss.name"], ["f-email", "miss.email"], ["f-subject", "miss.subject"], ["f-message", "miss.message"], ["f-consent", "miss.consent"]];
+    fields.forEach(([id]) => { const el = $("#" + id); el.setAttribute("aria-invalid", String(!el.validity.valid)); el.setAttribute("aria-describedby", "formMsg"); });
+    if (!form.checkValidity()) {
+      const bad = fields.filter(([id]) => !$("#" + id).validity.valid);
+      const names = bad.map(([id, k]) => id === "f-email" && $("#" + id).value ? t("miss.emailBad") : t(k));
+      msg.textContent = `${t("form.missing")} ${names.join(", ")}.`;
+      msg.classList.add("err");
+      $("#" + bad[0][0]).focus();
+      return;
+    }
     sendBtn.disabled = true; sendText.textContent = t("form.sending");
     try {
       if (!window.emailjs) throw new Error("EmailJS non caricato");
@@ -856,7 +925,8 @@
       await emailjs.sendForm(EMAILJS.service, EMAILJS.template, form);
       msg.textContent = t("form.ok"); msg.classList.add("ok");
       form.reset(); form.classList.remove("was-checked");
-      $$("#topics button").forEach(x => x.classList.remove("is-on"));
+      $$("#topics button").forEach(x => { x.classList.remove("is-on"); x.setAttribute("aria-pressed", "false"); });
+      $$("[aria-invalid]", form).forEach(x => x.removeAttribute("aria-invalid"));
     } catch (err) {
       console.error(err);
       msg.innerHTML = t("form.err"); msg.classList.add("err");

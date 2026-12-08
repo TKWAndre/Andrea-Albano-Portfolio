@@ -1,7 +1,8 @@
 ---
 layout: blog-base
 title: Fotografia
-description: Le fotografie di Andrea Albano. Viaggi, animali, luce naturale.
+titolo_seo: "Fotografia: il parco di Nara in autunno · Andrea Albano"
+description: "Le fotografie di Andrea Albano: il parco di Nara in autunno, con i cervi, gli aceri rossi, i torii e le lanterne, in luce naturale. Tutte firmate."
 sezione: foto
 copertina: /assets/img/fotografia/01-nara-cervo-che-dorme.webp
 # anteprima per la condivisione diversa da quella di "I cervi di Nara" (la legge strumenti/miniature.py)
@@ -14,14 +15,14 @@ og_fuoco: "50% 40%"
 {%- endcomment -%}
 <section class="bloghead" id="top">
   <h1 class="bloghead__title">Foto</h1>
-  <p class="bloghead__lead">Viaggi, animali e luce naturale. Tocca una foto per vederla a schermo intero.</p>
-  <p class="fotopage__rights">© Andrea Albano. Tutte le foto sono mie: per usarle, <a href="{{ '/#contatti' | relative_url }}">chiedimelo</a>.</p>
+  <p class="bloghead__lead" data-t="foto.lead">Viaggi, animali e luce naturale. Tocca una foto per vederla a schermo intero.</p>
+  <p class="fotopage__rights" data-t-html="foto.rights">© Andrea Albano. Tutte le foto sono mie: per usarle, <a href="{{ '/#contatti' | relative_url }}">chiedimelo</a>.</p>
 </section>
 
 <section class="fotopage">
   <header class="fotopage__set">
-    <h2>Parco di Nara</h2>
-    <p>Giappone, dicembre 2026</p>
+    <h2 data-t="foto.set">Parco di Nara</h2>
+    <p data-t="foto.when">Giappone, dicembre 2026</p>
   </header>
-  {% include galleria.html cartella="/assets/img/fotografia/" alt="Fotografia di Andrea Albano al parco di Nara" %}
+  {% include galleria.html cartella="/assets/img/fotografia/" alt="Fotografia di Andrea Albano al parco di Nara" eager=true %}
 </section>

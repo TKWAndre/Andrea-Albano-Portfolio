@@ -68,7 +68,7 @@ home_foto:
   <!-- Barra superiore -->
   <header class="topbar" id="topbar">
     <a class="brand" href="#top" aria-label="Andrea Albano, torna su" data-i18n-aria="aria.home">
-      <img src="assets/img/new/logo-aa.webp" alt="" width="46" height="30">
+      <img src="assets/img/new/logo-aa-92.webp" alt="" width="46" height="30">
       <span class="brand__name">Andrea Albano</span>
     </a>
 
@@ -84,7 +84,7 @@ home_foto:
 
     <div class="topbar__tools">
       <div class="rec" aria-hidden="true"><span class="rec__dot"></span>REC <span class="rec__tc" id="tc">00:00:00:00</span></div>
-      <button class="lang" id="lang" type="button" aria-label="Switch to English">EN</button>
+      <button class="lang" id="lang" type="button" aria-label="EN, switch to English" lang="en">EN</button>
       <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Apri il menu" data-i18n-aria="aria.menu">
         <span></span><span></span>
       </button>
@@ -101,7 +101,7 @@ home_foto:
           <span class="line">Andrea</span>
           <span class="line line--outline">Albano</span>
         </h1>
-        <p class="hero__roles"><span>Social Media Manager</span> <i>·</i> <span>Video Editor</span> <i>·</i> <span>Content Creator</span> <i>·</i> <span>Live Setup</span></p>
+        <p class="hero__roles"><span>Social Media Manager</span><b class="vh">, </b> <span>Video Editor</span><b class="vh">, </b> <span>Content Creator</span><b class="vh">, </b> <span>Live Setup</span></p>
         <p class="hero__lead" data-i18n="hero.lead">Anni di customer care mi hanno insegnato ad ascoltare le persone. Sui social serve proprio questo: contenuti che parlano a qualcuno, montati bene e pubblicati al momento giusto.</p>
         <div class="hero__cta">
           <a class="btn btn--accent" href="#lavori" data-i18n="hero.cta1">Guarda i lavori</a>
@@ -126,11 +126,11 @@ home_foto:
         </div>
         <figcaption class="grade__panel">
           <span class="grade__label" data-i18n="grade.label">Prova il color grading</span>
-          <div class="grade__looks" role="radiogroup" aria-label="Look">
-            <button type="button" role="radio" aria-checked="true" data-look="duotone">Duotone</button>
-            <button type="button" role="radio" aria-checked="false" data-look="noir">Noir</button>
-            <button type="button" role="radio" aria-checked="false" data-look="teal">Teal &amp; Orange</button>
-            <button type="button" role="radio" aria-checked="false" data-look="tokyo">Tokyo night</button>
+          <div class="grade__looks" role="group" aria-label="Look">
+            <button type="button" aria-pressed="true" data-look="duotone">Duotone</button>
+            <button type="button" aria-pressed="false" data-look="noir">Noir</button>
+            <button type="button" aria-pressed="false" data-look="teal">Teal &amp; Orange</button>
+            <button type="button" aria-pressed="false" data-look="tokyo">Tokyo night</button>
           </div>
           <label class="grade__amount">
             <span data-i18n="grade.amount">Intensità</span>
@@ -153,7 +153,7 @@ home_foto:
     <!-- RUOLI -->
     <section class="section" id="ruoli">
       <header class="section__head reveal">
-        <span class="section__num">01</span>
+        <span class="section__num" aria-hidden="true">01</span>
         <h2 data-i18n="roles.title">Quattro ruoli, una sola testa</h2>
         <p data-i18n="roles.sub">Puoi chiamarmi per una cosa sola o per tutte e quattro.</p>
         <p class="kbd-hint" data-i18n="roles.kbd">Premi 1, 2, 3 o 4 sulla tastiera per saltare da uno all'altro.</p>
@@ -251,7 +251,7 @@ home_foto:
     <!-- LAVORI -->
     <section class="section" id="lavori">
       <header class="section__head reveal">
-        <span class="section__num">02</span>
+        <span class="section__num" aria-hidden="true">02</span>
         <h2 data-i18n="works.title">Lavori</h2>
         <p data-i18n="works.sub">Filtra per ruolo e apri un progetto per i dettagli. Quelli con il bollino rosso sono in montaggio proprio ora.</p>
       </header>
@@ -266,7 +266,7 @@ home_foto:
     <!-- PERCORSO: timeline di montaggio -->
     <section class="section" id="percorso">
       <header class="section__head reveal">
-        <span class="section__num">03</span>
+        <span class="section__num" aria-hidden="true">03</span>
         <h2 data-i18n="path.title">Il percorso, in timeline</h2>
         <p data-i18n="path.sub">Trascina la testina, clicca una clip o premi play. Funzionano anche J, K e L, come in DaVinci.</p>
       </header>
@@ -324,15 +324,15 @@ home_foto:
     <!-- SETUP -->
     <section class="section" id="setup">
       <header class="section__head reveal">
-        <span class="section__num">04</span>
+        <span class="section__num" aria-hidden="true">04</span>
         <h2 data-i18n="setup.title">Il mio setup</h2>
         <p data-i18n="setup.sub">Scegli la modalità e tocca un passaggio per vedere cosa configuro. Parto dall'attrezzatura che ho e alzo la qualità a ogni progetto.</p>
       </header>
 
       <div class="setup reveal" id="setupBox">
-        <div class="setup__modes" role="tablist">
-          <button type="button" role="tab" class="mode is-on" aria-selected="true" data-mode="live"><span class="dot dot--red"></span> <span data-i18n="setup.live">Diretta</span></button>
-          <button type="button" role="tab" class="mode" aria-selected="false" data-mode="rec"><span class="dot"></span> <span data-i18n="setup.rec">Registrazione e montaggio</span></button>
+        <div class="setup__modes" role="group" aria-label="Modalità" data-i18n-aria="aria.modes">
+          <button type="button" class="mode is-on" aria-pressed="true" data-mode="live"><span class="dot dot--red"></span> <span data-i18n="setup.live">Diretta</span></button>
+          <button type="button" class="mode" aria-pressed="false" data-mode="rec"><span class="dot"></span> <span data-i18n="setup.rec">Registrazione e montaggio</span></button>
         </div>
         <div class="chain" id="chain"></div>
         <div class="setup__info" id="setupInfo" aria-live="polite"></div>
@@ -342,7 +342,7 @@ home_foto:
     <!-- FOTOGRAFIA: le prime 5 foto di assets/img/fotografia/ -->
     <section class="section homefoto" id="fotografia">
       <header class="section__head reveal">
-        <span class="section__num">05</span>
+        <span class="section__num" aria-hidden="true">05</span>
         <h2 data-i18n="photo.title">Fotografia</h2>
         <p data-i18n="photo.sub">Viaggi, animali e luce naturale. Le ultime sono del parco di Nara, in Giappone.</p>
       </header>
@@ -361,7 +361,7 @@ home_foto:
     {%- if site.posts.size > 0 %}
     <section class="section homeblog" id="blog">
       <header class="section__head reveal">
-        <span class="section__num">06</span>
+        <span class="section__num" aria-hidden="true">06</span>
         <h2 data-i18n="blog.title">Dal blog</h2>
         <p data-i18n="blog.sub">Il diario del Giappone, raccontato con foto e video girati da me. I post sono in italiano.</p>
       </header>
@@ -378,7 +378,7 @@ home_foto:
     <section class="section section--contact" id="contatti">
       <div class="contact">
         <div class="contact__left reveal">
-          <span class="section__num">{% if site.posts.size > 0 %}07{% else %}06{% endif %}</span>
+          <span class="section__num" aria-hidden="true">{% if site.posts.size > 0 %}07{% else %}06{% endif %}</span>
           <h2 class="contact__title" data-i18n="contact.title">Facciamo qualcosa che la gente guardi fino alla fine.</h2>
           <p data-i18n="contact.sub">Cerchi un Social Media Manager, qualcuno che ti monti i video o che ti prepari la diretta? Scrivimi: rispondo in fretta, è il mio vecchio mestiere.</p>
           <ul class="socials">
@@ -404,11 +404,11 @@ home_foto:
             <label for="f-subject" data-i18n="form.subject">Di cosa hai bisogno?</label>
           </div>
           <div class="topics" id="topics" role="group" aria-label="Argomenti rapidi" data-i18n-aria="aria.topics">
-            <button type="button">Social media</button>
-            <button type="button">Video editing</button>
-            <button type="button">Content</button>
-            <button type="button">Live setup</button>
-            <button type="button" data-i18n="topic.job">Offerta di lavoro</button>
+            <button type="button" aria-pressed="false">Social media</button>
+            <button type="button" aria-pressed="false">Video editing</button>
+            <button type="button" aria-pressed="false">Content</button>
+            <button type="button" aria-pressed="false">Live setup</button>
+            <button type="button" aria-pressed="false" data-i18n="topic.job">Offerta di lavoro</button>
           </div>
           <div class="field">
             <textarea id="f-message" name="message" rows="5" placeholder=" " required></textarea>
@@ -437,6 +437,8 @@ home_foto:
     <div class="modal__body" id="modalBody"></div>
   </dialog>
 
+  {%- comment -%} Miniature delle copertine dei lavori (da strumenti/miniature.py): le usa main.js per il srcset {%- endcomment -%}
+  <script>window.MINI = { {%- for e in site.data.foto -%}{%- if e[0] contains '/gaiacoords/' or e[0] contains '/works/' or e[0] contains '/new/andrea-duo' -%}{{ e[0] | jsonify }}: {{ e[1] | jsonify }},{%- endif -%}{%- endfor -%} };</script>
   <script src="assets/js/data.js"></script>
   <script src="assets/js/i18n.js"></script>
   <script src="assets/js/main.js"></script>

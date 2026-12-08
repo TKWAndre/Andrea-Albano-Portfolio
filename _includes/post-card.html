@@ -1,16 +1,17 @@
 {%- assign p = include.post -%}
 {%- assign mins = p.content | strip_html | number_of_words | divided_by: 200 | at_least: 1 -%}
-<article class="card{% if include.big %} card--big{% endif %}" data-cat="{{ p.categoria }}">
+{%- assign hl = include.h | default: 3 -%}
+<article class="card{% if include.big %} card--big{% endif %}" data-cat="{{ p.categoria }}" lang="it">
   <a class="card__link" href="{{ p.url | relative_url }}">
     <div class="card__frame">
       {%- assign cov = p.copertina_card | default: p.copertina -%}
       {%- if cov -%}
       {%- if include.full -%}{%- assign csz = "100vw" -%}{%- elsif include.big -%}{%- assign csz = "(max-width: 860px) 100vw, 66vw" -%}{%- else -%}{%- assign csz = "(max-width: 600px) 100vw, 34vw" -%}{%- endif -%}
-      <img {% include srcset.html src=cov sizes=csz %} alt="{{ p.copertina_card_alt | default: p.copertina_alt | default: '' | escape }}" loading="lazy"{% if p.copertina_card %}{% if p.copertina_card_fuoco %} style="object-position: {{ p.copertina_card_fuoco }}"{% endif %}{% elsif p.copertina_fuoco %} style="object-position: {{ p.copertina_fuoco }}"{% endif %}>
+      <img {% include srcset.html src=cov sizes=csz %} alt="{{ p.copertina_card_alt | default: p.copertina_alt | default: '' | escape }}"{% if include.big and include.full %} loading="eager" fetchpriority="high"{% else %} loading="lazy"{% endif %}{% if p.copertina_card %}{% if p.copertina_card_fuoco %} style="object-position: {{ p.copertina_card_fuoco }}"{% endif %}{% elsif p.copertina_fuoco %} style="object-position: {{ p.copertina_fuoco }}"{% endif %}>
       {%- else -%}
       <div class="card__blank"><span>{{ p.luogo | default: p.title }}</span></div>
       {%- endif -%}
-      {%- if p.coordinate -%}<span class="card__coords">{{ p.coordinate }}</span>{%- endif -%}
+      {%- if p.coordinate -%}<span class="card__coords" aria-hidden="true">{{ p.coordinate }}</span>{%- endif -%}
     </div>
     <div class="card__text">
     <div class="card__slate">
@@ -19,7 +20,7 @@
       {%- comment -%} Dentro un post il contenuto degli altri post può non essere ancora elaborato e il conto verrebbe diverso: lì i minuti non si mostrano. {%- endcomment -%}
       {%- unless include.senza_minuti -%}<span>{{ mins }} min</span>{%- endunless %}
     </div>
-    <h3 class="card__title">{{ p.title }}</h3>
+    <h{{ hl }} class="card__title">{{ p.title }}</h{{ hl }}>
     <p class="card__excerpt">{{ p.descrizione | default: p.excerpt | strip_html | truncatewords: 28 }}</p>
     </div>
   </a>

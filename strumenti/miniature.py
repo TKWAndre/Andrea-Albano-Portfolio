@@ -1,9 +1,10 @@
 """Miniature, formati delle foto e immagini per la condivisione (dicembre 2026).
 
 Cosa fa, in un colpo solo:
-  1. per ogni foto .webp in assets/img/fotografia, assets/img/blog e assets/img/new crea
-     le miniature in assets/mini/ (stesso percorso): "-600.webp" sempre, "-1200.webp" solo se
-     la foto è più larga di 1300 px. Le miniature nascono dalle foto GIÀ FIRMATE: la scritta
+  1. per ogni foto .webp in assets/img/fotografia, assets/img/blog, assets/img/new,
+     assets/img/gaiacoords e assets/img/works crea
+     le miniature in assets/mini/ (stesso percorso): "-600.webp" sempre, "-900.webp" se la foto
+     è più larga di 1000 px, "-1200.webp" se è più larga di 1300 px (qualità WebP 75). Le miniature nascono dalle foto GIÀ FIRMATE: la scritta
      "© Andrea Albano" resta (rimpicciolita), e anche i dati EXIF del copyright;
   2. scrive _data/foto.yml con larghezza, altezza e formato di ogni foto: il sito lo usa per
      riservare lo spazio giusto prima che la foto arrivi (niente pagina che salta);
@@ -30,8 +31,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 IMG = os.path.join(ROOT, 'assets', 'img')
 MINI = os.path.join(ROOT, 'assets', 'mini')
 OG = os.path.join(ROOT, 'assets', 'og')
-DIRS = ['fotografia', 'blog', 'new']
-SIZES = [(600, 0), (1200, 1300)]  # (larghezza, solo se la foto è più larga di)
+DIRS = ['fotografia', 'blog', 'new', 'gaiacoords', 'works']
+SIZES = [(600, 0), (900, 1000), (1200, 1300)]  # (larghezza, solo se la foto è più larga di)
+QUALITA = 75  # WebP: la firma © resta leggibile anche a 600 px (controllato a dicembre 2026)
+CHIAVE = {600: 'm', 900: 'n', 1200: 'l'}
 
 
 def site_path(p):
@@ -72,7 +75,7 @@ def miniature():
         for p in sorted(glob.glob(os.path.join(IMG, d, '**', '*.webp'), recursive=True)):
             src = Image.open(p)
             w, h = src.size
-            k = impronta(p, SIZES)
+            k = impronta(p, SIZES, QUALITA)
             entry = {'w': w, 'h': h, 'r': round(w / h, 4)}
             rel = os.path.relpath(p, IMG)
             base = os.path.splitext(rel)[0]
@@ -80,7 +83,7 @@ def miniature():
                 if w <= max(size, only_if):
                     continue
                 dst = os.path.join(MINI, f'{base}-{size}.webp')
-                key = 'm' if size == 600 else 'l'
+                key = CHIAVE[size]
                 entry[key] = site_path(dst)
                 if os.path.exists(dst) and (prima.get(site_path(p)) == k or
                         # primo giro senza impronte: vale ancora la data del file
@@ -88,11 +91,11 @@ def miniature():
                     continue
                 os.makedirs(os.path.dirname(dst), exist_ok=True)
                 im = src.convert('RGB').resize((size, round(h * size / w)), Image.LANCZOS)
-                save_like(im, src, dst, quality=78, method=6)
+                save_like(im, src, dst, quality=QUALITA, method=6)
             entry['k'] = k
             data[site_path(p)] = entry
     # miniature di foto che non ci sono più: si tolgono
-    used = {v for e in data.values() for kk, v in e.items() if kk in ('m', 'l')}
+    used = {v for e in data.values() for kk, v in e.items() if kk in CHIAVE.values()}
     for f in glob.glob(os.path.join(MINI, '**', '*.webp'), recursive=True):
         if site_path(f) not in used:
             os.remove(f)
@@ -189,7 +192,7 @@ if __name__ == '__main__':
     foto = miniature()
     write_yaml(os.path.join(ROOT, '_data', 'foto.yml'), foto,
                '# Generato da strumenti/miniature.py: non modificarlo a mano.\n'
-               '# Per ogni foto: larghezza (w), altezza (h), formato (r), miniatura 600 px (m), 1200 px (l),\n'
+               '# Per ogni foto: larghezza (w), altezza (h), formato (r), miniature da 600 (m), 900 (n) e 1200 px (l),\n'
                '# impronta del contenuto (k) per sapere se la foto è cambiata.\n')
     ogd = og()
     write_yaml(os.path.join(ROOT, '_data', 'og.yml'), ogd,
