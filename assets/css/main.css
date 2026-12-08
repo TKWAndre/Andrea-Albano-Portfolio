@@ -701,8 +701,8 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius
   .tl__inner { min-width: 760px; }
   .tl__label, .tl__ruler, .tl__track { --lw: 78px; }
   .tl__ruler, .tl__track { margin-left: 78px; }
-  .tl__label { width: 78px; padding: 0 8px; font-size: 10.5px; }
-  .tl__label b { display: block; margin: 2px 0 0; }
+  .tl__label { width: 78px; padding: 0 6px; font-size: 0; white-space: nowrap; }
+  .tl__label b { display: block; margin: 0; font-size: 10px; letter-spacing: -.02em; overflow: hidden; text-overflow: clip; }
   .hero__cta .btn { flex: 1; }
 }
 
