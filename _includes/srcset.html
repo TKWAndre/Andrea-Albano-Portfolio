@@ -1,0 +1,11 @@
+{%- comment -%}
+  Attributi di un'immagine con le miniature (create da strumenti/miniature.py):
+  src, srcset, sizes, width e height. Il browser sceglie la versione più piccola che basta.
+  Uso dentro un <img>: <img {% include srcset.html src="/assets/img/..." sizes="50vw" %} alt="...">
+  Se la foto non è in _data/foto.yml esce solo src, come prima.
+{%- endcomment -%}
+{%- assign _d = site.data.foto[include.src] -%}
+src="{{ include.src | relative_url }}"
+{%- if _d -%}
+{%- if _d.m %} srcset="{{ _d.m | relative_url }} 600w{% if _d.l %}, {{ _d.l | relative_url }} 1200w{% endif %}, {{ include.src | relative_url }} {{ _d.w }}w" sizes="{{ include.sizes | default: '100vw' }}"{% endif %} width="{{ _d.w }}" height="{{ _d.h }}"
+{%- endif -%}

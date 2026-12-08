@@ -6,7 +6,7 @@ layout: blog-base
   {%- if page.copertina %}
   <header class="post__head post__head--photo">
     <figure class="post__hero" data-zoom>
-      <img src="{{ page.copertina | relative_url }}" alt="{{ page.copertina_alt | default: '' | escape }}" fetchpriority="high"{% if page.copertina_fuoco %} style="object-position: {{ page.copertina_fuoco }}"{% endif %}>
+      <img {% include srcset.html src=page.copertina sizes="100vw" %} data-full="{{ page.copertina | relative_url }}" alt="{{ page.copertina_alt | default: '' | escape }}" fetchpriority="high"{% if page.copertina_fuoco %} style="object-position: {{ page.copertina_fuoco }}"{% endif %}>
     </figure>
     <div class="post__over">
       <a class="post__back" href="{{ '/blog/' | relative_url }}">Tutti i post</a>

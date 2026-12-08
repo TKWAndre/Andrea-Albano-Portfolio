@@ -1,0 +1,91 @@
+# Generato da strumenti/miniature.py: non modificarlo a mano.
+# Per ogni foto: larghezza (w), altezza (h), formato (r), miniatura 600 px (m), 1200 px (l).
+"/assets/img/blog/giappone/asakusa-andrea-pioggia.webp": { w: 901, h: 1600, r: 0.5631, m: "/assets/mini/blog/giappone/asakusa-andrea-pioggia-600.webp" }
+"/assets/img/blog/giappone/asakusa-arrivo.webp": { w: 464, h: 848, r: 0.5472 }
+"/assets/img/blog/giappone/asakusa-hozomon.webp": { w: 1600, h: 768, r: 2.0833, m: "/assets/mini/blog/giappone/asakusa-hozomon-600.webp", l: "/assets/mini/blog/giappone/asakusa-hozomon-1200.webp" }
+"/assets/img/blog/giappone/asakusa-matcha.webp": { w: 960, h: 720, r: 1.3333, m: "/assets/mini/blog/giappone/asakusa-matcha-600.webp" }
+"/assets/img/blog/giappone/asakusa-nakamise.webp": { w: 1200, h: 1600, r: 0.75, m: "/assets/mini/blog/giappone/asakusa-nakamise-600.webp" }
+"/assets/img/blog/giappone/asakusa-noi-due.webp": { w: 959, h: 1130, r: 0.8487, m: "/assets/mini/blog/giappone/asakusa-noi-due-600.webp" }
+"/assets/img/blog/giappone/asakusa-pagoda.webp": { w: 960, h: 1280, r: 0.75, m: "/assets/mini/blog/giappone/asakusa-pagoda-600.webp" }
+"/assets/img/blog/giappone/asakusa-tempietto.webp": { w: 960, h: 1280, r: 0.75, m: "/assets/mini/blog/giappone/asakusa-tempietto-600.webp" }
+"/assets/img/blog/giappone/caffe-en-mensola.webp": { w: 1600, h: 900, r: 1.7778, m: "/assets/mini/blog/giappone/caffe-en-mensola-600.webp", l: "/assets/mini/blog/giappone/caffe-en-mensola-1200.webp" }
+"/assets/img/blog/giappone/caffe-en-tazze.webp": { w: 1600, h: 901, r: 1.7758, m: "/assets/mini/blog/giappone/caffe-en-tazze-600.webp", l: "/assets/mini/blog/giappone/caffe-en-tazze-1200.webp" }
+"/assets/img/blog/giappone/copertina.webp": { w: 1600, h: 768, r: 2.0833, m: "/assets/mini/blog/giappone/copertina-600.webp", l: "/assets/mini/blog/giappone/copertina-1200.webp" }
+"/assets/img/blog/giappone/fiume-andrea.webp": { w: 960, h: 1150, r: 0.8348, m: "/assets/mini/blog/giappone/fiume-andrea-600.webp" }
+"/assets/img/blog/giappone/izakaya-birra.webp": { w: 1280, h: 1600, r: 0.8, m: "/assets/mini/blog/giappone/izakaya-birra-600.webp" }
+"/assets/img/blog/giappone/locale-manga-pagine.webp": { w: 464, h: 848, r: 0.5472 }
+"/assets/img/blog/giappone/locale-manga-scaffali.webp": { w: 464, h: 848, r: 0.5472 }
+"/assets/img/blog/giappone/locale-omurice.webp": { w: 464, h: 848, r: 0.5472 }
+"/assets/img/blog/giappone/quartiere-semaforo.webp": { w: 720, h: 1280, r: 0.5625, m: "/assets/mini/blog/giappone/quartiere-semaforo-600.webp" }
+"/assets/img/blog/giappone/sera-albero.webp": { w: 960, h: 1240, r: 0.7742, m: "/assets/mini/blog/giappone/sera-albero-600.webp" }
+"/assets/img/blog/giappone/sera-insegne.webp": { w: 960, h: 1280, r: 0.75, m: "/assets/mini/blog/giappone/sera-insegne-600.webp" }
+"/assets/img/blog/giappone/skytree-cartello.webp": { w: 960, h: 1000, r: 0.96, m: "/assets/mini/blog/giappone/skytree-cartello-600.webp" }
+"/assets/img/blog/giappone/stazione-murale.webp": { w: 960, h: 830, r: 1.1566, m: "/assets/mini/blog/giappone/stazione-murale-600.webp" }
+"/assets/img/blog/giappone/tokyo-caffe.webp": { w: 901, h: 1600, r: 0.5631, m: "/assets/mini/blog/giappone/tokyo-caffe-600.webp" }
+"/assets/img/blog/giappone/tokyo-mappa-metro.webp": { w: 1358, h: 1220, r: 1.1131, m: "/assets/mini/blog/giappone/tokyo-mappa-metro-600.webp", l: "/assets/mini/blog/giappone/tokyo-mappa-metro-1200.webp" }
+"/assets/img/blog/giappone/tokyo-palo-della-luce.webp": { w: 901, h: 1600, r: 0.5631, m: "/assets/mini/blog/giappone/tokyo-palo-della-luce-600.webp" }
+"/assets/img/blog/giappone/tokyo-pizza-andrea.webp": { w: 960, h: 1280, r: 0.75, m: "/assets/mini/blog/giappone/tokyo-pizza-andrea-600.webp" }
+"/assets/img/blog/giappone/tokyo-strada.webp": { w: 1600, h: 900, r: 1.7778, m: "/assets/mini/blog/giappone/tokyo-strada-600.webp", l: "/assets/mini/blog/giappone/tokyo-strada-1200.webp" }
+"/assets/img/blog/parco-di-nara/aceri-tronco.webp": { w: 1600, h: 1200, r: 1.3333, m: "/assets/mini/blog/parco-di-nara/aceri-tronco-600.webp", l: "/assets/mini/blog/parco-di-nara/aceri-tronco-1200.webp" }
+"/assets/img/blog/parco-di-nara/aceri.webp": { w: 1600, h: 1200, r: 1.3333, m: "/assets/mini/blog/parco-di-nara/aceri-600.webp", l: "/assets/mini/blog/parco-di-nara/aceri-1200.webp" }
+"/assets/img/blog/parco-di-nara/acero-rosso.webp": { w: 1600, h: 1200, r: 1.3333, m: "/assets/mini/blog/parco-di-nara/acero-rosso-600.webp", l: "/assets/mini/blog/parco-di-nara/acero-rosso-1200.webp" }
+"/assets/img/blog/parco-di-nara/biscotto.webp": { w: 1200, h: 1600, r: 0.75, m: "/assets/mini/blog/parco-di-nara/biscotto-600.webp" }
+"/assets/img/blog/parco-di-nara/cartello.webp": { w: 1200, h: 1600, r: 0.75, m: "/assets/mini/blog/parco-di-nara/cartello-600.webp" }
+"/assets/img/blog/parco-di-nara/cerbiatto-dietro-le-sbarre.webp": { w: 1200, h: 1600, r: 0.75, m: "/assets/mini/blog/parco-di-nara/cerbiatto-dietro-le-sbarre-600.webp" }
+"/assets/img/blog/parco-di-nara/cerbiatto-sdraiato.webp": { w: 1600, h: 1200, r: 1.3333, m: "/assets/mini/blog/parco-di-nara/cerbiatto-sdraiato-600.webp", l: "/assets/mini/blog/parco-di-nara/cerbiatto-sdraiato-1200.webp" }
+"/assets/img/blog/parco-di-nara/cerbiatto-tra-i-tronchi.webp": { w: 1600, h: 1200, r: 1.3333, m: "/assets/mini/blog/parco-di-nara/cerbiatto-tra-i-tronchi-600.webp", l: "/assets/mini/blog/parco-di-nara/cerbiatto-tra-i-tronchi-1200.webp" }
+"/assets/img/blog/parco-di-nara/cerbiatto.webp": { w: 1600, h: 1200, r: 1.3333, m: "/assets/mini/blog/parco-di-nara/cerbiatto-600.webp", l: "/assets/mini/blog/parco-di-nara/cerbiatto-1200.webp" }
+"/assets/img/blog/parco-di-nara/cervi-sotto-gli-aceri.webp": { w: 1200, h: 1600, r: 0.75, m: "/assets/mini/blog/parco-di-nara/cervi-sotto-gli-aceri-600.webp" }
+"/assets/img/blog/parco-di-nara/cervo-a-riposo.webp": { w: 1600, h: 1200, r: 1.3333, m: "/assets/mini/blog/parco-di-nara/cervo-a-riposo-600.webp", l: "/assets/mini/blog/parco-di-nara/cervo-a-riposo-1200.webp" }
+"/assets/img/blog/parco-di-nara/cervo-che-dorme.webp": { w: 1200, h: 1600, r: 0.75, m: "/assets/mini/blog/parco-di-nara/cervo-che-dorme-600.webp" }
+"/assets/img/blog/parco-di-nara/cervo-di-spalle.webp": { w: 1600, h: 1200, r: 1.3333, m: "/assets/mini/blog/parco-di-nara/cervo-di-spalle-600.webp", l: "/assets/mini/blog/parco-di-nara/cervo-di-spalle-1200.webp" }
+"/assets/img/blog/parco-di-nara/cervo-e-tenda.webp": { w: 1200, h: 1600, r: 0.75, m: "/assets/mini/blog/parco-di-nara/cervo-e-tenda-600.webp" }
+"/assets/img/blog/parco-di-nara/cervo-luce.webp": { w: 1600, h: 1200, r: 1.3333, m: "/assets/mini/blog/parco-di-nara/cervo-luce-600.webp", l: "/assets/mini/blog/parco-di-nara/cervo-luce-1200.webp" }
+"/assets/img/blog/parco-di-nara/cervo-sui-gradini.webp": { w: 1600, h: 1200, r: 1.3333, m: "/assets/mini/blog/parco-di-nara/cervo-sui-gradini-600.webp", l: "/assets/mini/blog/parco-di-nara/cervo-sui-gradini-1200.webp" }
+"/assets/img/blog/parco-di-nara/cervo-sul-viale.webp": { w: 1200, h: 1600, r: 0.75, m: "/assets/mini/blog/parco-di-nara/cervo-sul-viale-600.webp" }
+"/assets/img/blog/parco-di-nara/copertina.webp": { w: 1600, h: 1135, r: 1.4097, m: "/assets/mini/blog/parco-di-nara/copertina-600.webp", l: "/assets/mini/blog/parco-di-nara/copertina-1200.webp" }
+"/assets/img/blog/parco-di-nara/due-cervi.webp": { w: 1600, h: 1200, r: 1.3333, m: "/assets/mini/blog/parco-di-nara/due-cervi-600.webp", l: "/assets/mini/blog/parco-di-nara/due-cervi-1200.webp" }
+"/assets/img/blog/parco-di-nara/grande-torii.webp": { w: 1600, h: 1200, r: 1.3333, m: "/assets/mini/blog/parco-di-nara/grande-torii-600.webp", l: "/assets/mini/blog/parco-di-nara/grande-torii-1200.webp" }
+"/assets/img/blog/parco-di-nara/laghetto.webp": { w: 1600, h: 1200, r: 1.3333, m: "/assets/mini/blog/parco-di-nara/laghetto-600.webp", l: "/assets/mini/blog/parco-di-nara/laghetto-1200.webp" }
+"/assets/img/blog/parco-di-nara/lanterna.webp": { w: 1200, h: 1600, r: 0.75, m: "/assets/mini/blog/parco-di-nara/lanterna-600.webp" }
+"/assets/img/blog/parco-di-nara/marciapiede.webp": { w: 1200, h: 1600, r: 0.75, m: "/assets/mini/blog/parco-di-nara/marciapiede-600.webp" }
+"/assets/img/blog/parco-di-nara/muso-in-controluce.webp": { w: 1200, h: 1600, r: 0.75, m: "/assets/mini/blog/parco-di-nara/muso-in-controluce-600.webp" }
+"/assets/img/blog/parco-di-nara/pinnacolo.webp": { w: 1200, h: 1600, r: 0.75, m: "/assets/mini/blog/parco-di-nara/pinnacolo-600.webp" }
+"/assets/img/blog/parco-di-nara/profilo.webp": { w: 1600, h: 1200, r: 1.3333, m: "/assets/mini/blog/parco-di-nara/profilo-600.webp", l: "/assets/mini/blog/parco-di-nara/profilo-1200.webp" }
+"/assets/img/blog/parco-di-nara/rami-di-acero.webp": { w: 1600, h: 1200, r: 1.3333, m: "/assets/mini/blog/parco-di-nara/rami-di-acero-600.webp", l: "/assets/mini/blog/parco-di-nara/rami-di-acero-1200.webp" }
+"/assets/img/blog/parco-di-nara/sguardo.webp": { w: 1600, h: 1200, r: 1.3333, m: "/assets/mini/blog/parco-di-nara/sguardo-600.webp", l: "/assets/mini/blog/parco-di-nara/sguardo-1200.webp" }
+"/assets/img/blog/parco-di-nara/strisce.webp": { w: 1600, h: 1214, r: 1.318, m: "/assets/mini/blog/parco-di-nara/strisce-600.webp", l: "/assets/mini/blog/parco-di-nara/strisce-1200.webp" }
+"/assets/img/blog/parco-di-nara/tempio.webp": { w: 1600, h: 960, r: 1.6667, m: "/assets/mini/blog/parco-di-nara/tempio-600.webp", l: "/assets/mini/blog/parco-di-nara/tempio-1200.webp" }
+"/assets/img/blog/parco-di-nara/testa-a-testa.webp": { w: 1600, h: 1057, r: 1.5137, m: "/assets/mini/blog/parco-di-nara/testa-a-testa-600.webp", l: "/assets/mini/blog/parco-di-nara/testa-a-testa-1200.webp" }
+"/assets/img/blog/parco-di-nara/tombino.webp": { w: 1600, h: 1200, r: 1.3333, m: "/assets/mini/blog/parco-di-nara/tombino-600.webp", l: "/assets/mini/blog/parco-di-nara/tombino-1200.webp" }
+"/assets/img/blog/parco-di-nara/torii.webp": { w: 1200, h: 1600, r: 0.75, m: "/assets/mini/blog/parco-di-nara/torii-600.webp" }
+"/assets/img/blog/parco-di-nara/tre-cervi.webp": { w: 1600, h: 1200, r: 1.3333, m: "/assets/mini/blog/parco-di-nara/tre-cervi-600.webp", l: "/assets/mini/blog/parco-di-nara/tre-cervi-1200.webp" }
+"/assets/img/fotografia/01-nara-cervo-che-dorme.webp": { w: 1200, h: 1600, r: 0.75, m: "/assets/mini/fotografia/01-nara-cervo-che-dorme-600.webp" }
+"/assets/img/fotografia/02-nara-muso-in-controluce.webp": { w: 1200, h: 1600, r: 0.75, m: "/assets/mini/fotografia/02-nara-muso-in-controluce-600.webp" }
+"/assets/img/fotografia/03-nara-cervi-sotto-gli-aceri.webp": { w: 1200, h: 1600, r: 0.75, m: "/assets/mini/fotografia/03-nara-cervi-sotto-gli-aceri-600.webp" }
+"/assets/img/fotografia/04-nara-lanterna.webp": { w: 1200, h: 1600, r: 0.75, m: "/assets/mini/fotografia/04-nara-lanterna-600.webp" }
+"/assets/img/fotografia/05-nara-cerbiatto.webp": { w: 1600, h: 1200, r: 1.3333, m: "/assets/mini/fotografia/05-nara-cerbiatto-600.webp", l: "/assets/mini/fotografia/05-nara-cerbiatto-1200.webp" }
+"/assets/img/fotografia/06-nara-cervo-sul-viale.webp": { w: 1200, h: 1600, r: 0.75, m: "/assets/mini/fotografia/06-nara-cervo-sul-viale-600.webp" }
+"/assets/img/fotografia/07-nara-tre-cervi.webp": { w: 1600, h: 1200, r: 1.3333, m: "/assets/mini/fotografia/07-nara-tre-cervi-600.webp", l: "/assets/mini/fotografia/07-nara-tre-cervi-1200.webp" }
+"/assets/img/fotografia/08-nara-cervo-e-tenda.webp": { w: 1200, h: 1600, r: 0.75, m: "/assets/mini/fotografia/08-nara-cervo-e-tenda-600.webp" }
+"/assets/img/fotografia/09-nara-aceri.webp": { w: 1600, h: 1200, r: 1.3333, m: "/assets/mini/fotografia/09-nara-aceri-600.webp", l: "/assets/mini/fotografia/09-nara-aceri-1200.webp" }
+"/assets/img/fotografia/10-nara-cerbiatto-tra-i-tronchi.webp": { w: 1600, h: 1200, r: 1.3333, m: "/assets/mini/fotografia/10-nara-cerbiatto-tra-i-tronchi-600.webp", l: "/assets/mini/fotografia/10-nara-cerbiatto-tra-i-tronchi-1200.webp" }
+"/assets/img/fotografia/11-nara-cerbiatto-dietro-le-sbarre.webp": { w: 1200, h: 1600, r: 0.75, m: "/assets/mini/fotografia/11-nara-cerbiatto-dietro-le-sbarre-600.webp" }
+"/assets/img/fotografia/12-nara-laghetto.webp": { w: 1600, h: 1200, r: 1.3333, m: "/assets/mini/fotografia/12-nara-laghetto-600.webp", l: "/assets/mini/fotografia/12-nara-laghetto-1200.webp" }
+"/assets/img/fotografia/13-nara-torii.webp": { w: 1200, h: 1600, r: 0.75, m: "/assets/mini/fotografia/13-nara-torii-600.webp" }
+"/assets/img/fotografia/14-nara-sguardo.webp": { w: 1600, h: 1200, r: 1.3333, m: "/assets/mini/fotografia/14-nara-sguardo-600.webp", l: "/assets/mini/fotografia/14-nara-sguardo-1200.webp" }
+"/assets/img/fotografia/15-nara-testa-a-testa.webp": { w: 1600, h: 1057, r: 1.5137, m: "/assets/mini/fotografia/15-nara-testa-a-testa-600.webp", l: "/assets/mini/fotografia/15-nara-testa-a-testa-1200.webp" }
+"/assets/img/fotografia/16-nara-cervo-luce.webp": { w: 1600, h: 1200, r: 1.3333, m: "/assets/mini/fotografia/16-nara-cervo-luce-600.webp", l: "/assets/mini/fotografia/16-nara-cervo-luce-1200.webp" }
+"/assets/img/fotografia/17-nara-cerbiatto-sdraiato.webp": { w: 1600, h: 1200, r: 1.3333, m: "/assets/mini/fotografia/17-nara-cerbiatto-sdraiato-600.webp", l: "/assets/mini/fotografia/17-nara-cerbiatto-sdraiato-1200.webp" }
+"/assets/img/fotografia/18-nara-rami-di-acero.webp": { w: 1600, h: 1200, r: 1.3333, m: "/assets/mini/fotografia/18-nara-rami-di-acero-600.webp", l: "/assets/mini/fotografia/18-nara-rami-di-acero-1200.webp" }
+"/assets/img/fotografia/19-nara-pinnacolo.webp": { w: 1200, h: 1600, r: 0.75, m: "/assets/mini/fotografia/19-nara-pinnacolo-600.webp" }
+"/assets/img/fotografia/20-nara-due-cervi.webp": { w: 1600, h: 1200, r: 1.3333, m: "/assets/mini/fotografia/20-nara-due-cervi-600.webp", l: "/assets/mini/fotografia/20-nara-due-cervi-1200.webp" }
+"/assets/img/fotografia/21-nara-cervo-a-riposo.webp": { w: 1600, h: 1200, r: 1.3333, m: "/assets/mini/fotografia/21-nara-cervo-a-riposo-600.webp", l: "/assets/mini/fotografia/21-nara-cervo-a-riposo-1200.webp" }
+"/assets/img/fotografia/22-nara-acero-rosso.webp": { w: 1600, h: 1200, r: 1.3333, m: "/assets/mini/fotografia/22-nara-acero-rosso-600.webp", l: "/assets/mini/fotografia/22-nara-acero-rosso-1200.webp" }
+"/assets/img/fotografia/23-nara-profilo.webp": { w: 1600, h: 1200, r: 1.3333, m: "/assets/mini/fotografia/23-nara-profilo-600.webp", l: "/assets/mini/fotografia/23-nara-profilo-1200.webp" }
+"/assets/img/new/andrea-avatar.webp": { w: 600, h: 600, r: 1.0 }
+"/assets/img/new/andrea-bn.webp": { w: 900, h: 900, r: 1.0, m: "/assets/mini/new/andrea-bn-600.webp" }
+"/assets/img/new/andrea-cover.webp": { w: 1356, h: 900, r: 1.5067, m: "/assets/mini/new/andrea-cover-600.webp", l: "/assets/mini/new/andrea-cover-1200.webp" }
+"/assets/img/new/andrea-duo.webp": { w: 1356, h: 569, r: 2.3831, m: "/assets/mini/new/andrea-duo-600.webp", l: "/assets/mini/new/andrea-duo-1200.webp" }
+"/assets/img/new/andrea-formal.webp": { w: 800, h: 1200, r: 0.6667, m: "/assets/mini/new/andrea-formal-600.webp" }
+"/assets/img/new/logo-aa.webp": { w: 229, h: 150, r: 1.5267 }

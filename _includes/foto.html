@@ -7,8 +7,10 @@
     larga=true    esce dalla colonna di testo
     piena=true    occupa tutta la larghezza dello schermo
 {%- endcomment -%}
-<figure class="photo{% if include.piena %} photo--full{% elsif include.larga %} photo--wide{% endif %}" data-zoom>
-  <img src="{{ include.src | relative_url }}" alt="{{ include.alt | escape }}" loading="lazy">
+{%- assign _fd = site.data.foto[include.src] -%}
+{%- if include.piena -%}{%- assign _sz = "100vw" -%}{%- elsif include.larga -%}{%- assign _sz = "(max-width: 1300px) 100vw, 1240px" -%}{%- else -%}{%- assign _sz = "(max-width: 760px) 100vw, 680px" -%}{%- endif -%}
+<figure class="photo{% if include.piena %} photo--full{% elsif include.larga %} photo--wide{% elsif _fd and _fd.r < 1 %} photo--portrait{% endif %}" data-zoom>
+  <img {% include srcset.html src=include.src sizes=_sz %} data-full="{{ include.src | relative_url }}" alt="{{ include.alt | escape }}" loading="lazy">
   {%- if include.didascalia or include.scatto -%}
   <figcaption>
     {%- if include.didascalia -%}<span class="photo__cap">{{ include.didascalia }}</span>{%- endif -%}
