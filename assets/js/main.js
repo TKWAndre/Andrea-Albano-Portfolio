@@ -103,13 +103,17 @@
   if (!reduced) {
     tcRun(!document.hidden);
     document.addEventListener("visibilitychange", () => tcRun(!document.hidden));
+  } else {
+    // niente fotogrammi che corrono: solo ore, minuti e secondi, una volta al secondo
+    const tickS = () => { const s = Math.floor((performance.now() - t0) / 1000); tc.textContent = `${pad(Math.floor(s / 3600))}:${pad(Math.floor(s / 60) % 60)}:${pad(s % 60)}`; };
+    tickS(); setInterval(tickS, 1000);
   }
 
   // le animazioni in loop (striscia, cavi del setup, ON AIR) si fermano fuori schermo
   const loopIO = new IntersectionObserver(entries => {
     entries.forEach(en => en.target.classList.toggle("is-paused", !en.isIntersecting));
   });
-  const watchLoops = () => $$(".ticker, .chain, .art--live, .art--brand").forEach(el => loopIO.observe(el));
+  const watchLoops = () => { loopIO.disconnect(); $$(".ticker, .chain, .art--live, .art--brand").forEach(el => loopIO.observe(el)); };
 
   /* ---------- Ruolo che si scrive da solo ---------- */
   const typer = $("#typer");
@@ -224,19 +228,58 @@
   /* ---------- Ruoli ---------- */
   const roles = $$(".role");
   const wide = matchMedia("(min-width: 1000px)");
+  // Desktop: larghezza e posizione di ogni carta scritte nello stesso fotogramma (translate + width),
+  // così le carte non si sovrappongono e non ci sono layout shift. Un secondo hover a metà corsa
+  // riparte dalla posizione corrente.
+  const rolesBox = $("#roles"), GAP = 14, DUR = 450;
+  const easeIO = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; // circa --ease-inout
+  let rolesRaf = 0, rolesNow = null;
+  function layoutRoles(animate = true) {
+    cancelAnimationFrame(rolesRaf);
+    if (!wide.matches) {
+      roles.forEach(r => { r.style.removeProperty("--w"); r.style.removeProperty("--x"); });
+      rolesNow = null; return;
+    }
+    const open = roles.findIndex(r => r.classList.contains("is-open"));
+    const fr = roles.map((_, j) => j === open ? 2.2 : 1), sum = fr.reduce((a, b) => a + b, 0);
+    const u = (rolesBox.clientWidth - GAP * (roles.length - 1)) / sum;
+    let x = 0;
+    const to = fr.map(f => { const o = { w: f * u, x }; x += f * u + GAP; return o; });
+    rolesBox.style.setProperty("--w-open", (2.2 * u) + "px");
+    const from = rolesNow || to;
+    const set = k => {
+      rolesNow = to.map((t, j) => ({ w: from[j].w + (t.w - from[j].w) * k, x: from[j].x + (t.x - from[j].x) * k }));
+      roles.forEach((r, j) => { r.style.setProperty("--w", rolesNow[j].w + "px"); r.style.setProperty("--x", rolesNow[j].x + "px"); });
+    };
+    if (!animate || reduced || from === to) return set(1);
+    const t0 = performance.now();
+    const step = t => { const p = Math.min(1, (t - t0) / DUR); set(easeIO(p)); if (p < 1) rolesRaf = requestAnimationFrame(step); };
+    rolesRaf = requestAnimationFrame(step);
+  }
+  addEventListener("resize", () => layoutRoles(false));
+  wide.addEventListener("change", () => layoutRoles(false));
+
   const openRole = (i) => {
     roles.forEach((r, j) => {
       r.classList.toggle("is-open", i === j);
       $(".role__head", r).setAttribute("aria-expanded", String(i === j));
+      // il contenuto delle carte chiuse non si raggiunge con Tab e non viene letto
+      $(".role__body", r).inert = i !== j;
     });
-    $("#roles").style.setProperty("--cols", roles.map((_, j) => j === i ? "2.2fr" : "1fr").join(" "));
+    layoutRoles();
   };
   roles.forEach((r, i) => {
     const head = $(".role__head", r);
     head.addEventListener("click", () => {
       openRole(i);
       // su telefono la carta aperta resta sotto il dito
-      if (!wide.matches) setTimeout(() => head.scrollIntoView({ block: "nearest", behavior: reduced ? "auto" : "smooth" }), reduced ? 0 : 360);
+      // (scroll-margin-top tiene il titolo sotto la topbar; parte a 200 ms, mentre l'accordion finisce,
+      // e a fine accordion si corregge se la carta sopra, chiudendosi, l'ha spostata)
+      if (!wide.matches) {
+        const go = () => head.scrollIntoView({ block: "nearest", behavior: reduced ? "auto" : "smooth" });
+        setTimeout(go, reduced ? 0 : 200);
+        if (!reduced) setTimeout(() => { if (head.getBoundingClientRect().top < 80) go(); }, 420);
+      }
     });
     if (finePointer) {
       // si apre solo se il mouse si ferma: attraversare la riga non apre tutte le carte
@@ -298,7 +341,6 @@
     if (c.type === "brand") return `<div class="art art--brand"><b>${c.label}</b></div>`;
     if (c.type === "japan") return `<div class="art art--japan"><b>${c.label}</b><i></i></div>`;
     if (c.type === "live") return `<div class="art art--live"><b>${c.label}</b></div>`;
-    if (c.type === "code") return `<div class="art art--code"><pre>&lt;section id="lavori"&gt;\n  render(works)\n&lt;/section&gt;</pre><b>${c.label}</b></div>`;
     return `<div class="art art--brand"><b>${tx(w.title)}</b></div>`;
   }
 
@@ -344,7 +386,10 @@
 
   // Inclinazione 3D che segue il mouse: risposta rapida mentre si muove, ritorno morbido all'uscita
   function tilt(card) {
-    let rect = null, raf = 0, ev = null;
+    let rect = null, raf = 0, ev = null, pressed = false, rx = 0, ry = 0;
+    const paint = () => { card.style.transform = `perspective(1000px) rotateY(${rx}deg) rotateX(${ry}deg) translateY(-3px) scale(${pressed ? .98 : 1})`; };
+    card.addEventListener("pointerdown", () => { pressed = true; if (rect) paint(); });
+    card.addEventListener("pointerup", () => { pressed = false; if (rect) paint(); });
     card.addEventListener("pointerenter", () => {
       rect = card.getBoundingClientRect();
       card.style.transition = "transform .12s linear, border-color var(--d-base), opacity var(--d-fast)";
@@ -354,12 +399,13 @@
       if (raf || !rect) return;
       raf = requestAnimationFrame(() => {
         raf = 0;
+        if (!rect) return;
         const x = (ev.clientX - rect.left) / rect.width - .5, y = (ev.clientY - rect.top) / rect.height - .5;
-        card.style.transform = `perspective(1000px) rotateY(${x * 4}deg) rotateX(${-y * 4}deg) translateY(-3px)`;
+        rx = x * 4; ry = -y * 4; paint();
       });
     });
     card.addEventListener("pointerleave", () => {
-      cancelAnimationFrame(raf); raf = 0; rect = null;
+      cancelAnimationFrame(raf); raf = 0; rect = null; pressed = false;
       card.style.transition = "transform .6s var(--ease-out), border-color var(--d-base), opacity var(--d-fast)";
       card.style.transform = "";
     });
@@ -538,7 +584,12 @@
   // le clip troppo strette per il testo mostrano l'etichetta accanto, invece di "El" o "W"
   function markShortClips() {
     const w = ruler.clientWidth;
-    items.forEach(it => it.el.classList.toggle("is-short", ((pct(it.ve) - pct(it.vs)) / 100) * w < 70));
+    items.forEach(it => {
+      const short = ((pct(it.ve) - pct(it.vs)) / 100) * w < 70;
+      const labelW = (it.el.dataset.short || "").length * 7 + 20;
+      it.el.classList.toggle("is-short", short);
+      it.el.classList.toggle("is-short--up", short && (pct(it.ve) / 100) * w + labelW > w);
+    });
   }
 
   const labelOffset = () => ruler.offsetLeft;
@@ -553,8 +604,10 @@
     if (scrollInto) {
       const vw = tlScroll.clientWidth, sl = tlScroll.scrollLeft;
       if (playing) {
-        // durante il play la timeline scorre in continuo, con la testina verso il centro
-        tlScroll.scrollLeft = sl + ((x - vw * .5) - sl) * .12;
+        // durante il play la timeline scorre in continuo, con la testina verso il centro;
+        // il fattore dipende dal tempo trascorso, non dagli fps (60 o 120 Hz fanno lo stesso)
+        const k = 1 - Math.pow(1 - .12, Math.min(lastDt, .1) * 60);
+        tlScroll.scrollLeft = sl + ((x - vw * .5) - sl) * k;
       } else if (x < sl + labelOffset() + 20 || x > sl + vw - 40) {
         tlScroll.scrollTo({ left: x - vw / 2, behavior: reduced ? "auto" : "smooth" });
       }
@@ -617,10 +670,10 @@
 
   // play, pausa, J K L
   const playBtn = $("#tPlay");
-  let lastT = 0;
+  let lastT = 0, lastDt = 0;
   function frame(ts) {
     if (!playing) return;
-    const dt = lastT ? (ts - lastT) / 1000 : 0; lastT = ts;
+    const dt = lastT ? (ts - lastT) / 1000 : 0; lastT = ts; lastDt = dt;
     let next = pos + dt * 1.1 * playing;
     // si ferma solo quando arriva al bordo nella direzione in cui sta andando
     // (prima il primo fotogramma, fermo su MIN, fermava subito il play)
@@ -629,7 +682,8 @@
     requestAnimationFrame(frame);
   }
   function play(dir = 1) {
-    if (dir > 0 && pos >= NOW - .05) seek(MIN);
+    // dalla fine si riparte dall'inizio subito, senza scorrimento morbido che il follow interromperebbe
+    if (dir > 0 && pos >= NOW - .05) { tlScroll.scrollLeft = 0; seek(MIN, false); }
     playing = playing && Math.sign(playing) === dir ? clamp(playing * 2, -4, 4) : dir;
     lastT = 0; playBtn.textContent = "❚❚"; playBtn.setAttribute("aria-label", t("aria.pause"));
     playhead.classList.add("is-playing");
