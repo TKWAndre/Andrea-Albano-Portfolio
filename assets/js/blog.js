@@ -3,6 +3,7 @@
   "use strict";
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* Menu su telefono */
   const burger = $("#burger"), nav = $("#nav");
@@ -22,9 +23,15 @@
     filters.addEventListener("click", e => {
       const b = e.target.closest("button[data-cat]"); if (!b) return;
       $$("button", filters).forEach(x => { const on = x === b; x.classList.toggle("is-on", on); x.setAttribute("aria-pressed", String(on)); });
-      let shown = 0;
-      cards.forEach(c => { const ok = b.dataset.cat === "all" || c.dataset.cat === b.dataset.cat; c.classList.toggle("is-hidden", !ok); shown += ok; });
-      empty.hidden = shown > 0;
+      const apply = () => {
+        let shown = 0;
+        cards.forEach(c => { const ok = b.dataset.cat === "all" || c.dataset.cat === b.dataset.cat; c.classList.toggle("is-hidden", !ok); shown += ok; });
+        empty.hidden = shown > 0;
+      };
+      if (document.startViewTransition && !reduced) {
+        cards.forEach((c, i) => { c.style.viewTransitionName = `card-${i}`; });
+        document.startViewTransition(apply).finished.finally(() => cards.forEach(c => { c.style.viewTransitionName = ""; }));
+      } else apply();
     });
   }
 
@@ -53,7 +60,8 @@
     const fig = img.closest("figure");
     const cap = fig && !fig.classList.contains("gallery") ? $(".photo__cap", fig)?.textContent : "";
     const link = img.closest("a.gallery__item");
-    shots.push({ src: link ? link.href : (img.currentSrc || img.src), alt: img.alt, cap: cap || "" });
+    // nel visore va sempre la foto intera, non la miniatura scelta dal srcset
+    shots.push({ src: link ? link.href : (img.dataset.full || img.currentSrc || img.src), alt: img.alt, cap: cap || "" });
     const i = shots.length - 1;
     const open = e => { e.preventDefault(); show(i); };
     (link || img).addEventListener("click", open);
@@ -79,22 +87,57 @@
     if (shots.length > 1) new Image().src = shots[(cur + 1) % shots.length].src;
   }
   if (lb) {
+    // cambio foto: quella vecchia esce dal lato verso cui si va, la nuova entra dall'altro
+    let busy = false;
+    const step = (dir, fromX = 0) => {
+      if (shots.length < 2 || busy) return;
+      if (reduced || !lbImg.animate) { show(cur + dir); return; }
+      busy = true;
+      const out = lbImg.animate(
+        [{ translate: `${fromX}px 0`, opacity: lbImg.style.opacity || 1 }, { translate: `${-dir * 60}px 0`, opacity: 0 }],
+        { duration: 140, easing: "cubic-bezier(.4,0,1,1)", fill: "forwards" });
+      out.onfinish = () => {
+        lbImg.style.translate = ""; lbImg.style.opacity = "";
+        show(cur + dir);
+        out.cancel();
+        lbImg.animate([{ translate: `${dir * 60}px 0`, opacity: 0 }, { translate: "0 0", opacity: 1 }],
+          { duration: 240, easing: "cubic-bezier(.16,1,.3,1)" }).onfinish = () => { busy = false; };
+      };
+    };
     $("#lbClose").addEventListener("click", () => lb.close());
-    $("#lbPrev").addEventListener("click", () => show(cur - 1));
-    $("#lbNext").addEventListener("click", () => show(cur + 1));
+    $("#lbPrev").addEventListener("click", () => step(-1));
+    $("#lbNext").addEventListener("click", () => step(1));
     lb.addEventListener("click", e => { if (e.target === lb || e.target.classList.contains("lb__fig")) lb.close(); });
     lb.addEventListener("close", () => { lbImg.removeAttribute("src"); opener?.focus?.(); });
     lb.addEventListener("keydown", e => {
-      if (e.key === "ArrowRight") show(cur + 1);
-      if (e.key === "ArrowLeft") show(cur - 1);
+      if (e.key === "ArrowRight") step(1);
+      if (e.key === "ArrowLeft") step(-1);
     });
-    let x0 = null;
-    lb.addEventListener("pointerdown", e => { x0 = e.clientX; });
-    lb.addEventListener("pointerup", e => {
+    // swipe: la foto segue il dito e sfuma; lasciata a metà torna al suo posto
+    let x0 = null, dx = 0, t0 = 0;
+    lb.addEventListener("pointerdown", e => {
+      if (e.target !== lbImg || shots.length < 2 || busy) return;
+      x0 = e.clientX; dx = 0; t0 = performance.now();
+      lbImg.setPointerCapture(e.pointerId);
+    });
+    lb.addEventListener("pointermove", e => {
       if (x0 === null) return;
-      const dx = e.clientX - x0; x0 = null;
-      if (Math.abs(dx) > 50 && shots.length > 1) show(cur + (dx < 0 ? 1 : -1));
+      dx = e.clientX - x0;
+      lbImg.style.translate = `${dx}px 0`;
+      lbImg.style.opacity = String(Math.max(.2, 1 - Math.abs(dx) / 500));
     });
+    const release = () => {
+      if (x0 === null) return;
+      x0 = null;
+      const v = dx / Math.max(1, performance.now() - t0);
+      if (Math.abs(dx) > 50 || Math.abs(v) > .4) { step(dx < 0 ? 1 : -1, dx); return; }
+      if (dx && lbImg.animate && !reduced) {
+        lbImg.animate([{ translate: `${dx}px 0`, opacity: lbImg.style.opacity }, { translate: "0 0", opacity: 1 }],
+          { duration: 200, easing: "cubic-bezier(.16,1,.3,1)" });
+      }
+      lbImg.style.translate = ""; lbImg.style.opacity = "";
+    };
+    lb.addEventListener("pointerup", release); lb.addEventListener("pointercancel", release);
   }
 
   /* Lettura come timeline: la barra sotto il menu avanza e il timecode conta i minuti */

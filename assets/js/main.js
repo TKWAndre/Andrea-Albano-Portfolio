@@ -55,7 +55,17 @@
   $("#lang").addEventListener("click", () => {
     lang = lang === "en" ? "it" : "en";
     try { localStorage.setItem("lang", lang); } catch (_) {}
-    applyLang();
+    // se l'indirizzo ha ?lang=, va aggiornato: altrimenti ricaricando tornerebbe la lingua di prima
+    try {
+      const u = new URL(location.href);
+      if (u.searchParams.has("lang")) { u.searchParams.set("lang", lang); history.replaceState(null, "", u); }
+    } catch (_) {}
+    // dissolvenza breve di tutta la pagina invece del taglio secco del testo
+    if (document.startViewTransition && !reduced) {
+      document.documentElement.classList.add("vt-lang");
+      const vt = document.startViewTransition(applyLang);
+      vt.finished.finally(() => document.documentElement.classList.remove("vt-lang"));
+    } else applyLang();
   });
 
   /* ---------- Barra superiore e menu ---------- */
@@ -135,7 +145,7 @@
       typer.textContent = (del ? w : words[wi]).slice(0, Math.max(0, ci)) || "​";
       setTimeout(step, del ? 28 : 55 + (Math.random() * 50 - 25));
     };
-    setTimeout(step, 2600);
+    setTimeout(step, 1800); // dopo l'entrata dell'hero e l'inizio della demo del grading
   }
 
   /* ---------- Color grading prima/dopo ---------- */
@@ -184,8 +194,9 @@
 
   // piccola dimostrazione automatica all'apertura
   if (!reduced) {
-    const demo = [[0, 50], [700, 22], [1500, 78], [2200, 50]];
-    const t1 = performance.now() + 900;
+    // come una mano: va, si ferma un attimo agli estremi, torna
+    const demo = [[0, 50], [650, 24], [900, 24], [1650, 76], [1900, 76], [2500, 50]];
+    const t1 = performance.now() + 1100; // subito dopo l'entrata dell'hero
     const run = (now) => {
       if (gTouched) return;
       const el = now - t1;
@@ -193,7 +204,7 @@
       for (let i = 0; i < demo.length - 1; i++) {
         const [ta, va] = demo[i], [tb, vb] = demo[i + 1];
         if (el >= ta && el <= tb) {
-          const p = (el - ta) / (tb - ta), e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+          const p = (el - ta) / (tb - ta), e = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
           setSplit(va + (vb - va) * e); return requestAnimationFrame(run);
         }
       }
@@ -355,14 +366,15 @@
   };
 
   // Disegna le carte. Nessuna animazione qui: al cambio lingua i testi cambiano sul posto.
+  // Ogni carta è un <article> con il titolo <h3>; il pulsante sta nel titolo e con ::after
+  // copre tutta la carta: HTML valido e titoli raggiungibili con la navigazione per titoli.
   function renderWorks() {
     worksEl.innerHTML = "";
     D.works.forEach((w) => {
-      const card = document.createElement("button");
-      card.type = "button"; card.className = "work" + (matches(w) ? "" : " is-hidden");
+      const card = document.createElement("article");
+      card.className = "work" + (matches(w) ? "" : " is-hidden");
       card.dataset.id = w.id;
       card.style.viewTransitionName = "work-" + String(w.id).replace(/[^\w-]/g, "");
-      card.setAttribute("aria-label", `${tx(w.title)}: ${t("works.open")}`);
       card.innerHTML = `
         <div class="work__cover">
           ${w.status === "soon" ? `<span class="badge-soon">${t("works.soon")}</span>` : ""}
@@ -372,10 +384,10 @@
         </div>
         <div class="work__meta">
           <span class="work__kicker">${tx(w.kicker)} · ${w.year}</span>
-          <h3 class="work__title">${tx(w.title)}</h3>
+          <h3 class="work__title"><button type="button" class="work__hit">${tx(w.title)}<span class="vh">: ${t("works.open")}</span></button></h3>
           <div class="work__tags">${w.roles.map(r => `<span>${tx(D.roles[r])}</span>`).join("")}</div>
         </div>`;
-      card.addEventListener("click", () => openWork(w));
+      $(".work__hit", card).addEventListener("click", () => openWork(w));
       if (finePointer && !reduced) tilt(card);
       worksEl.appendChild(card);
     });
@@ -515,24 +527,53 @@
 
   function carousel(root) {
     const track = $(".carousel__track", root), dots = $$(".carousel__dots button", root), count = $(".carousel__count", root);
-    const n = dots.length; let i = 0;
-    const go = (k) => {
-      i = (k + n) % n;
-      track.style.transform = `translateX(${-i * 100}%)`;
+    const n = dots.length; let i = 0, fadeT = 0;
+    const mark = () => {
       dots.forEach((d, j) => d.setAttribute("aria-current", String(j === i)));
       count.textContent = `${i + 1}/${n}`;
+    };
+    // Avanti e indietro scorre; dall'ultima alla prima (e viceversa) dissolve invece di
+    // riavvolgere attraverso tutte le foto.
+    const go = (k) => {
+      const next = (k + n) % n, wrap = Math.abs(next - i) > 1 && (k < 0 || k >= n);
+      i = next; mark();
+      clearTimeout(fadeT);
+      if (wrap && !reduced) {
+        track.style.transition = "opacity var(--d-fast) var(--ease-in)"; track.style.opacity = 0;
+        fadeT = setTimeout(() => {
+          track.style.transition = "none"; track.style.transform = `translateX(${-i * 100}%)`;
+          void track.offsetWidth;
+          track.style.transition = "opacity 220ms var(--ease-out)"; track.style.opacity = 1;
+          setTimeout(() => { track.style.transition = ""; }, 240);
+        }, 180);
+        return;
+      }
+      track.style.opacity = 1;
+      track.style.transform = `translateX(${-i * 100}%)`;
     };
     $(".carousel__nav--prev", root).addEventListener("click", () => go(i - 1));
     $(".carousel__nav--next", root).addEventListener("click", () => go(i + 1));
     dots.forEach((d, j) => d.addEventListener("click", () => go(j)));
-    let sx = null, dx = 0;
-    track.addEventListener("pointerdown", e => { sx = e.clientX; dx = 0; track.style.transition = "none"; track.setPointerCapture(e.pointerId); });
-    track.addEventListener("pointermove", e => { if (sx === null) return; dx = e.clientX - sx; track.style.transform = `translateX(calc(${-i * 100}% + ${dx}px))`; });
-    const end = () => { if (sx === null) return; track.style.transition = ""; sx = null; if (Math.abs(dx) > 50) go(i + (dx < 0 ? 1 : -1)); else go(i); };
+    // trascinamento: ai bordi oppone resistenza; conta anche la velocità del gesto
+    let sx = null, dx = 0, st = 0;
+    track.addEventListener("pointerdown", e => { sx = e.clientX; dx = 0; st = performance.now(); track.style.transition = "none"; track.setPointerCapture(e.pointerId); });
+    track.addEventListener("pointermove", e => {
+      if (sx === null) return;
+      dx = e.clientX - sx;
+      const edge = (i === 0 && dx > 0) || (i === n - 1 && dx < 0);
+      track.style.transform = `translateX(calc(${-i * 100}% + ${edge ? dx * .35 : dx}px))`;
+    });
+    const end = () => {
+      if (sx === null) return;
+      track.style.transition = ""; sx = null;
+      const v = dx / Math.max(1, performance.now() - st);
+      const edge = (i === 0 && dx > 0) || (i === n - 1 && dx < 0);
+      if (!edge && (Math.abs(dx) > 50 || Math.abs(v) > .4)) go(i + (dx < 0 ? 1 : -1)); else go(i);
+    };
     track.addEventListener("pointerup", end); track.addEventListener("pointercancel", end);
     root.tabIndex = 0;
     root.addEventListener("keydown", e => { if (e.key === "ArrowLeft") go(i - 1); if (e.key === "ArrowRight") go(i + 1); });
-    go(0);
+    track.style.transform = "translateX(0)"; mark();
   }
 
   /* ---------- Timeline del percorso ---------- */
@@ -573,7 +614,15 @@
     it.el = b;
     track.appendChild(b);
   });
+  // Il percorso anche in elenco, per chi vuole leggerlo in cinque secondi senza la timeline
+  const tlList = $("#tlListItems");
+  function renderTimelineList() {
+    if (!tlList) return;
+    const sorted = [...items].sort((a, b) => (b.end ?? 9999) - (a.end ?? 9999) || b.start - a.start);
+    tlList.innerHTML = sorted.map(it => `<li style="--tc:${COLORS[it.track]}"><b>${tx(it.title)}</b> <span>${tx(it.org)}</span> <span class="tl-list__when">${tx(it.when)}</span></li>`).join("");
+  }
   function renderTimelineLabels() {
+    renderTimelineList();
     items.forEach(it => {
       it.el.textContent = tx(it.short ?? it.title);
       it.el.dataset.short = tx(it.short ?? it.title);
@@ -620,7 +669,11 @@
   };
 
   const viewerClips = $("#viewerClips"), viewerTc = $("#viewerTc");
+  let viewerPrev = pos;
   function updateViewer(force = false) {
+    // il nuovo contenuto entra dal basso andando avanti, dall'alto tornando indietro;
+    // mentre si trascina la testina (o al cambio lingua) niente animazione
+    const dir = pos >= viewerPrev ? 1 : -1; viewerPrev = pos;
     viewerTc.textContent = fmtYear(Math.min(pos, NOW)) + (pos >= NOW - .03 ? ` · ${t("path.now")}` : "");
     const act = items.filter(it => pos >= it.vs && pos <= it.ve + .001);
     const key = act.map(a => a.el.dataset.idx).join(",");
@@ -629,6 +682,8 @@
     lastKey = key;
     if (!act.length) { viewerClips.innerHTML = `<p class="viewer__empty">${t("path.empty")}</p>`; return; }
     const trackName = { work: "V1 · " + (lang === "en" ? "Work" : "Lavoro"), project: "V2 · " + (lang === "en" ? "Projects" : "Progetti"), study: "A1 · " + (lang === "en" ? "Education" : "Formazione") };
+    viewerClips.dataset.anim = (tlDrag || force || reduced) ? "off" : "on";
+    viewerClips.style.setProperty("--dy", (dir * 8) + "px");
     viewerClips.innerHTML = act.map(it => `
       <div class="vclip" style="--tc:${COLORS[it.track]}">
         <span class="vclip__track">${trackName[it.track]}</span>
@@ -656,7 +711,7 @@
   let tlDrag = false;
   const startDrag = (e) => { tlDrag = true; stop(); e.currentTarget.setPointerCapture(e.pointerId); seek(yearFromX(e.clientX), false); };
   const moveDrag = (e) => { if (tlDrag) seek(yearFromX(e.clientX), false); };
-  const endDrag = () => { tlDrag = false; };
+  const endDrag = () => { if (!tlDrag) return; tlDrag = false; lastKey = ""; updateViewer(); };
   [playhead, ruler].forEach(el => {
     el.addEventListener("pointerdown", startDrag);
     el.addEventListener("pointermove", moveDrag);

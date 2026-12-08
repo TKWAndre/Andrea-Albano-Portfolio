@@ -4,7 +4,8 @@
   Si possono aggiungere didascalia="Testo", larga=true oppure piena=true.
   Per i video lunghi o con l'audio usa YouTube: {% include youtube.html id="CODICE" %}
 {%- endcomment -%}
-<figure class="loopvid{% if include.piena %} photo--full{% elsif include.larga %} photo--wide{% endif %}">
+{%- assign _pd = site.data.foto[include.poster] -%}
+<figure class="loopvid{% if include.piena %} photo--full{% elsif include.larga %} photo--wide{% elsif _pd and _pd.r < 1 %} loopvid--portrait{% endif %}">
   <video src="{{ include.src | relative_url }}"{% if include.poster %} poster="{{ include.poster | relative_url }}"{% endif %} autoplay muted loop playsinline preload="metadata" aria-label="{{ include.alt | escape }}"></video>
   {%- if include.didascalia -%}<figcaption><span class="photo__cap">{{ include.didascalia }}</span></figcaption>{%- endif -%}
 </figure>
