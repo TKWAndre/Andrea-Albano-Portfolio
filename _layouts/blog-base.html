@@ -53,7 +53,7 @@
 
     <div class="topbar__tools">
       {% if page.layout == 'post' %}
-      <div class="rec rec--read" aria-hidden="true"><span class="rec__dot"></span><span class="rec__tc" id="readTc">00:00</span><span class="rec__of">/ {{ page.content | number_of_words | divided_by: 200 | at_least: 1 }}:00</span></div>
+      <div class="rec rec--read" aria-hidden="true"><span class="rec__dot"></span><span class="rec__tc" id="readTc">00:00</span><span class="rec__of">/ {{ page.content | strip_html | number_of_words | divided_by: 200 | at_least: 1 }}:00</span></div>
       {% endif %}
       <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Apri il menu">
         <span></span><span></span>
