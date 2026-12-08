@@ -84,58 +84,84 @@
     lbCount.textContent = `${cur + 1} / ${shots.length}`;
     lb.classList.toggle("is-single", shots.length < 2);
     if (!lb.open) { opener = document.activeElement; lb.showModal(); }
-    if (shots.length > 1) new Image().src = shots[(cur + 1) % shots.length].src;
+    // si precaricano entrambe le vicine, così avanti e indietro sono pronte
+    if (shots.length > 1) [cur + 1, cur - 1].forEach(k => { new Image().src = shots[(k + shots.length) % shots.length].src; });
   }
+  // la foto si scarica e si decodifica prima di entrare: mai la foto vecchia con il numero nuovo
+  const ready = src => { const im = new Image(); im.src = src; return (im.decode ? im.decode() : Promise.resolve()).catch(() => {}); };
   if (lb) {
+    const lbSpin = document.createElement("span");
+    lbSpin.className = "lb__spin"; lbSpin.setAttribute("aria-hidden", "true");
+    lbImg.after(lbSpin);
+    const clearDrag = () => { lbImg.style.translate = ""; lbImg.style.opacity = ""; };
     // cambio foto: quella vecchia esce dal lato verso cui si va, la nuova entra dall'altro
     let busy = false;
-    const step = (dir, fromX = 0) => {
+    const step = async (dir, fromX = 0) => {
       if (shots.length < 2 || busy) return;
-      if (reduced || !lbImg.animate) { show(cur + dir); return; }
+      if (reduced || !lbImg.animate) { clearDrag(); show(cur + dir); return; }
       busy = true;
+      const next = (cur + dir + shots.length) % shots.length;
+      const loaded = ready(shots[next].src);
       const out = lbImg.animate(
         [{ translate: `${fromX}px 0`, opacity: lbImg.style.opacity || 1 }, { translate: `${-dir * 60}px 0`, opacity: 0 }],
         { duration: 140, easing: "cubic-bezier(.4,0,1,1)", fill: "forwards" });
-      out.onfinish = () => {
-        lbImg.style.translate = ""; lbImg.style.opacity = "";
-        show(cur + dir);
-        out.cancel();
-        lbImg.animate([{ translate: `${dir * 60}px 0`, opacity: 0 }, { translate: "0 0", opacity: 1 }],
-          { duration: 240, easing: "cubic-bezier(.16,1,.3,1)" }).onfinish = () => { busy = false; };
-      };
+      await out.finished.catch(() => {});
+      clearDrag();
+      lbImg.style.opacity = "0";
+      out.cancel();
+      // su rete lenta, dopo 300 ms compare un puntino che lampeggia
+      const spinT = setTimeout(() => lb.classList.add("is-waiting"), 300);
+      await Promise.race([loaded, new Promise(r => setTimeout(r, 4000))]);
+      clearTimeout(spinT); lb.classList.remove("is-waiting");
+      if (!lb.open) { lbImg.style.opacity = ""; busy = false; return; }
+      show(next);
+      lbImg.style.opacity = "";
+      await lbImg.animate([{ translate: `${dir * 60}px 0`, opacity: 0 }, { translate: "0 0", opacity: 1 }],
+        { duration: 240, easing: "cubic-bezier(.16,1,.3,1)" }).finished.catch(() => {});
+      busy = false;
     };
     $("#lbClose").addEventListener("click", () => lb.close());
     $("#lbPrev").addEventListener("click", () => step(-1));
     $("#lbNext").addEventListener("click", () => step(1));
     lb.addEventListener("click", e => { if (e.target === lb || e.target.classList.contains("lb__fig")) lb.close(); });
-    lb.addEventListener("close", () => { lbImg.removeAttribute("src"); opener?.focus?.(); });
+    // la foto resta durante la dissolvenza di chiusura; si toglie solo dopo
+    lb.addEventListener("close", () => {
+      opener?.focus?.();
+      setTimeout(() => { if (!lb.open) lbImg.removeAttribute("src"); }, 220);
+    });
     lb.addEventListener("keydown", e => {
       if (e.key === "ArrowRight") step(1);
       if (e.key === "ArrowLeft") step(-1);
     });
-    // swipe: la foto segue il dito e sfuma; lasciata a metà torna al suo posto
-    let x0 = null, dx = 0, t0 = 0;
+    // swipe: la foto segue il dito e sfuma; lasciata a metà torna al suo posto.
+    // Conta la velocità degli ultimi 100 ms, non la media dall'inizio del gesto.
+    // Con "riduci movimento" la foto non si sposta: conta solo il gesto.
+    let x0 = null, dx = 0, hist = [];
     lb.addEventListener("pointerdown", e => {
       if (e.target !== lbImg || shots.length < 2 || busy) return;
-      x0 = e.clientX; dx = 0; t0 = performance.now();
+      x0 = e.clientX; dx = 0; hist = [[performance.now(), e.clientX]];
       lbImg.setPointerCapture(e.pointerId);
     });
     lb.addEventListener("pointermove", e => {
       if (x0 === null) return;
       dx = e.clientX - x0;
+      hist.push([performance.now(), e.clientX]);
+      while (hist.length > 2 && hist[hist.length - 1][0] - hist[0][0] > 100) hist.shift();
+      if (reduced) return;
       lbImg.style.translate = `${dx}px 0`;
       lbImg.style.opacity = String(Math.max(.2, 1 - Math.abs(dx) / 500));
     });
     const release = () => {
       if (x0 === null) return;
       x0 = null;
-      const v = dx / Math.max(1, performance.now() - t0);
-      if (Math.abs(dx) > 50 || Math.abs(v) > .4) { step(dx < 0 ? 1 : -1, dx); return; }
+      const [t1, xa] = hist[0], [t2, xb] = hist[hist.length - 1];
+      const v = (xb - xa) / Math.max(16, t2 - t1);
+      if (Math.abs(dx) > 50 || (Math.abs(v) > .4 && Math.abs(dx) > 10)) { step(dx < 0 ? 1 : -1, reduced ? 0 : dx); return; }
       if (dx && lbImg.animate && !reduced) {
         lbImg.animate([{ translate: `${dx}px 0`, opacity: lbImg.style.opacity }, { translate: "0 0", opacity: 1 }],
           { duration: 200, easing: "cubic-bezier(.16,1,.3,1)" });
       }
-      lbImg.style.translate = ""; lbImg.style.opacity = "";
+      clearDrag();
     };
     lb.addEventListener("pointerup", release); lb.addEventListener("pointercancel", release);
   }

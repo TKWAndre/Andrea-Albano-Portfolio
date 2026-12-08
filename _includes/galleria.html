@@ -6,6 +6,8 @@
   Per sceglierne solo alcune, o per decidere l'ordine:
     {% include galleria.html cartella="/assets/img/blog/nome-post/" foto="tempio.webp, strada.webp" %}
   Si può aggiungere didascalia="Testo sotto la galleria".
+  Le tessere hanno larghezze diverse: con sizes="auto" il browser sceglie la miniatura
+  in base alla larghezza vera di ogni tessera (le foto sono lazy); il resto è il ripiego.
 {%- endcomment -%}
 {%- assign dir = include.cartella -%}
 {%- assign last = dir | slice: -1 -%}
@@ -17,14 +19,14 @@
       {%- for n in names -%}
       {%- assign nn = n | strip -%}
       {%- assign fp = dir | append: nn -%}
-      <a class="gallery__item" href="{{ fp | relative_url }}"{% if site.data.foto[fp] %} style="--r: {{ site.data.foto[fp].r }}"{% endif %}><img {% include srcset.html src=fp sizes="(max-width: 760px) 50vw, 33vw" %} alt="{{ include.alt | default: page.luogo | default: page.title | escape }}, foto {{ forloop.index }}" loading="lazy"></a>
+      <a class="gallery__item" href="{{ fp | relative_url }}"{% if site.data.foto[fp] %} style="--r: {{ site.data.foto[fp].r }}"{% endif %}><img {% include srcset.html src=fp sizes="auto, (max-width: 760px) 100vw, 56vw" %} alt="{{ include.alt | default: page.luogo | default: page.title | escape }}, foto {{ forloop.index }}" loading="lazy"></a>
       {%- endfor -%}
     {%- else -%}
       {%- assign files = site.static_files | where_exp: "f", "f.path contains dir" | sort: "path" -%}
       {%- for f in files -%}
       {%- assign ext = f.extname | downcase -%}
       {%- if ext == ".webp" or ext == ".jpg" or ext == ".jpeg" or ext == ".png" or ext == ".avif" -%}
-      <a class="gallery__item" href="{{ f.path | relative_url }}"{% if site.data.foto[f.path] %} style="--r: {{ site.data.foto[f.path].r }}"{% endif %}><img {% include srcset.html src=f.path sizes="(max-width: 760px) 50vw, 33vw" %} alt="{{ include.alt | default: page.luogo | default: page.title | escape }}, foto {{ forloop.index }}" loading="lazy"></a>
+      <a class="gallery__item" href="{{ f.path | relative_url }}"{% if site.data.foto[f.path] %} style="--r: {{ site.data.foto[f.path].r }}"{% endif %}><img {% include srcset.html src=f.path sizes="auto, (max-width: 760px) 100vw, 56vw" %} alt="{{ include.alt | default: page.luogo | default: page.title | escape }}, foto {{ forloop.index }}" loading="lazy"></a>
       {%- endif -%}
       {%- endfor -%}
     {%- endif -%}
