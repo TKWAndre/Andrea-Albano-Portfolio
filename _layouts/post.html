@@ -2,14 +2,14 @@
 layout: blog-base
 ---
 {%- assign mins = content | strip_html | number_of_words | divided_by: 200 | at_least: 1 -%}
-<article class="post{% if page.copertina %} post--photo{% endif %}" id="top">
+<article class="post{% if page.copertina %} post--photo{% endif %}" id="top" lang="it">
   {%- if page.copertina %}
   <header class="post__head post__head--photo">
     <figure class="post__hero" data-zoom>
       <img {% include srcset.html src=page.copertina sizes="100vw" %} data-full="{{ page.copertina | relative_url }}" alt="{{ page.copertina_alt | default: '' | escape }}" fetchpriority="high"{% if page.copertina_fuoco %} style="object-position: {{ page.copertina_fuoco }}"{% endif %}>
     </figure>
     <div class="post__over">
-      <a class="post__back" href="{{ '/blog/' | relative_url }}">Tutti i post</a>
+      <a class="post__back" href="{{ '/blog/' | relative_url }}" data-t="back">Tutti i post</a>
       <h1 class="post__title">{{ page.title }}</h1>
       {%- if page.descrizione -%}<p class="post__dek">{{ page.descrizione }}</p>{%- endif -%}
     </div>
@@ -17,7 +17,7 @@ layout: blog-base
   {%- else %}
   <header class="post__head">
     <div class="post__titles">
-      <a class="post__back" href="{{ '/blog/' | relative_url }}">Tutti i post</a>
+      <a class="post__back" href="{{ '/blog/' | relative_url }}" data-t="back">Tutti i post</a>
       <h1 class="post__title">{{ page.title }}</h1>
       {%- if page.descrizione -%}<p class="post__dek">{{ page.descrizione }}</p>{%- endif -%}
     </div>
@@ -25,12 +25,12 @@ layout: blog-base
   {%- endif %}
   <div class="post__slate">
     <dl class="slate">
-      <div><dt>Data</dt><dd><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%d.%m.%Y' }}</time></dd></div>
-      <div><dt>Tema</dt><dd>{{ site.categorie[page.categoria] | default: page.categoria }}</dd></div>
-      {%- if page.luogo -%}<div><dt>Luogo</dt><dd>{{ page.luogo }}</dd></div>{%- endif -%}
-      {%- if page.coordinate -%}<div><dt>Coordinate</dt><dd>{{ page.coordinate }}</dd></div>{%- endif -%}
-      {%- if page.attrezzatura -%}<div><dt>Scattato con</dt><dd>{{ page.attrezzatura }}</dd></div>{%- endif -%}
-      <div><dt>Lettura</dt><dd>{{ mins }} min</dd></div>
+      <div><dt data-t="s.date">Data</dt><dd><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%d.%m.%Y' }}</time></dd></div>
+      <div><dt data-t="s.topic">Tema</dt><dd>{{ site.categorie[page.categoria] | default: page.categoria }}</dd></div>
+      {%- if page.luogo -%}<div><dt data-t="s.place">Luogo</dt><dd>{{ page.luogo }}</dd></div>{%- endif -%}
+      {%- if page.coordinate -%}<div><dt data-t="s.coords">Coordinate</dt><dd>{{ page.coordinate }}</dd></div>{%- endif -%}
+      {%- if page.attrezzatura -%}<div><dt data-t="s.gear">Scattato con</dt><dd>{{ page.attrezzatura }}</dd></div>{%- endif -%}
+      <div><dt data-t="s.read">Lettura</dt><dd>{{ mins }} min</dd></div>
     </dl>
   </div>
 
@@ -43,14 +43,14 @@ layout: blog-base
       <img src="{{ '/assets/img/new/andrea-avatar.webp' | relative_url }}" alt="" width="64" height="64">
       <p><b>Andrea Albano</b><br>Social Media Manager e video editor. Viaggio con la mia famiglia e lo racconto qui e su <a href="https://www.instagram.com/andrealbano.mp4/" target="_blank" rel="noopener">Instagram</a>.</p>
     </div>
-    <a class="btn btn--accent" href="{{ '/' | relative_url }}#contatti">Lavoriamo insieme</a>
+    <a class="btn btn--accent" href="{{ '/' | relative_url }}#contatti" data-t="cta">Lavoriamo insieme</a>
   </footer>
 </article>
 
 {%- assign others = site.posts | where_exp: "p", "p.url != page.url" -%}
 {%- if others.size > 0 -%}
 <section class="more">
-  <h2 class="more__title">Altri post</h2>
+  <h2 class="more__title" data-t="more">Altri post</h2>
   <div class="cards cards--more">
     {%- for p in others limit: 2 -%}{% include post-card.html post=p senza_minuti=true %}{%- endfor -%}
   </div>

@@ -19,14 +19,33 @@
       {%- for n in names -%}
       {%- assign nn = n | strip -%}
       {%- assign fp = dir | append: nn -%}
-      <a class="gallery__item" href="{{ fp | relative_url }}"{% if site.data.foto[fp] %} style="--r: {{ site.data.foto[fp].r }}"{% endif %}><img {% include srcset.html src=fp sizes="auto, (max-width: 760px) 100vw, 56vw" %} alt="{{ include.alt | default: page.luogo | default: page.title | escape }}, foto {{ forloop.index }}" loading="lazy"></a>
+      {%- comment -%} Un alt per foto: l'alt "A, e B" scritto per la coppia si divide in due {%- endcomment -%}
+      {%- assign alts = include.alt | default: "" | split: ", e " -%}
+      {%- if alts.size == names.size -%}
+        {%- assign a = alts[forloop.index0] | strip -%}{%- assign a1 = a | slice: 0 | upcase -%}{%- assign a2 = a | slice: 1, 9999 -%}{%- assign a = a1 | append: a2 -%}
+      {%- else -%}
+        {%- capture a -%}{{ include.alt | default: page.luogo | default: page.title }}, foto {{ forloop.index }}{%- endcapture -%}
+      {%- endif -%}
+      <a class="gallery__item" href="{{ fp | relative_url }}"{% if site.data.foto[fp] %} style="--r: {{ site.data.foto[fp].r }}"{% endif %}><img {% include srcset.html src=fp sizes="auto, (max-width: 760px) 100vw, 56vw" %} alt="{{ a | escape }}" loading="lazy"></a>
       {%- endfor -%}
     {%- else -%}
       {%- assign files = site.static_files | where_exp: "f", "f.path contains dir" | sort: "path" -%}
       {%- for f in files -%}
       {%- assign ext = f.extname | downcase -%}
       {%- if ext == ".webp" or ext == ".jpg" or ext == ".jpeg" or ext == ".png" or ext == ".avif" -%}
-      <a class="gallery__item" href="{{ f.path | relative_url }}"{% if site.data.foto[f.path] %} style="--r: {{ site.data.foto[f.path].r }}"{% endif %}><img {% include srcset.html src=f.path sizes="auto, (max-width: 760px) 100vw, 56vw" %} alt="{{ include.alt | default: page.luogo | default: page.title | escape }}, foto {{ forloop.index }}" loading="lazy"></a>
+      {%- comment -%} Alt dal nome del file: "03-nara-cervi-sotto-gli-aceri" diventa "Nara, cervi sotto gli aceri" {%- endcomment -%}
+      {%- assign parti = f.basename | split: "-" -%}
+      {%- assign num = parti[0] | plus: 0 -%}
+      {%- if num > 0 and parti.size > 2 -%}
+        {%- capture a -%}{{ parti[1] | capitalize }}, {{ parti | slice: 2, 20 | join: " " }}{%- endcapture -%}
+      {%- else -%}
+        {%- capture a -%}{{ include.alt | default: page.luogo | default: page.title }}, foto {{ forloop.index }}{%- endcapture -%}
+      {%- endif -%}
+      {%- if include.eager and forloop.index <= 6 -%}{%- assign ld = "eager" -%}
+        {%- comment -%} sizes="auto" vale solo per le foto lazy: per le prime si stima la tessera dal formato {%- endcomment -%}
+        {%- assign rr = site.data.foto[f.path].r | default: 1.5 -%}{%- assign mv = rr | times: 50 | round | at_most: 100 -%}{%- assign dv = rr | times: 42 | round | at_most: 56 -%}
+        {%- capture sz -%}(max-width: 760px) {{ mv }}vw, {{ dv }}vw{%- endcapture -%}{%- else -%}{%- assign ld = "lazy" -%}{%- assign sz = "auto, (max-width: 760px) 100vw, 56vw" -%}{%- endif -%}
+      <a class="gallery__item" href="{{ f.path | relative_url }}"{% if site.data.foto[f.path] %} style="--r: {{ site.data.foto[f.path].r }}"{% endif %}><img {% include srcset.html src=f.path sizes=sz %} alt="{{ a | escape }}" loading="{{ ld }}"{% if include.eager and forloop.index <= 2 %} fetchpriority="high"{% endif %}></a>
       {%- endif -%}
       {%- endfor -%}
     {%- endif -%}

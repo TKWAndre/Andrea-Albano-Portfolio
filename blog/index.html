@@ -1,17 +1,21 @@
 ---
 layout: blog-base
 title: Blog
-description: Il diario del viaggio in Giappone e i racconti di Andrea Albano, con foto e video girati da lui.
+titolo_seo: "Blog di viaggio: il diario del Giappone · Andrea Albano"
+description: "Il diario del viaggio in Giappone e i racconti di Andrea Albano, con foto e video girati da lui: Tokyo, Nara e le piccole cose di ogni giorno."
 ---
 <section class="bloghead" id="top">
   <h1 class="bloghead__title">Blog</h1>
-  <p class="bloghead__lead">Il diario del Giappone e i racconti del viaggio, con foto e video girati da me.</p>
-  {%- if site.posts.size > 1 -%}
-  <div class="filters" id="blogFilters" role="toolbar" aria-label="Filtra i post">
-    <button type="button" class="chip is-on" data-cat="all" aria-pressed="true">Tutti</button>
+  <p class="bloghead__lead" data-t="blog.lead">Il diario del Giappone e i racconti del viaggio, con foto e video girati da me.</p>
+  {%- comment -%} I filtri compaiono solo quando ci sono almeno due categorie con dei post {%- endcomment -%}
+  {%- assign ncat = 0 -%}
+  {%- for c in site.categorie -%}{%- assign n = site.posts | where: "categoria", c[0] | size -%}{%- if n > 0 -%}{%- assign ncat = ncat | plus: 1 -%}{%- endif -%}{%- endfor -%}
+  {%- if ncat > 1 -%}
+  <div class="filters" id="blogFilters" role="toolbar" aria-label="Filtra i post" data-t-aria="filters">
+    <button type="button" class="chip is-on" data-cat="all" aria-pressed="true" data-t="all">Tutti</button>
     {%- for c in site.categorie -%}
     {%- assign n = site.posts | where: "categoria", c[0] | size -%}
-    {%- if n > 0 -%}<button type="button" class="chip" data-cat="{{ c[0] }}" aria-pressed="false">{{ c[1] }}<sup>{{ n }}</sup></button>{%- endif -%}
+    {%- if n > 0 -%}<button type="button" class="chip" data-cat="{{ c[0] }}" aria-pressed="false"><span data-t="cat.{{ c[0] }}">{{ c[1] }}</span><sup aria-hidden="true">{{ n }}</sup><span class="vh">, {{ n }} post</span></button>{%- endif -%}
     {%- endfor -%}
   </div>
   {%- endif -%}
@@ -23,10 +27,10 @@ description: Il diario del viaggio in Giappone e i racconti di Andrea Albano, co
   {%- else -%}
   <div class="cards" id="cards">
     {%- for p in site.posts -%}
-    {%- if forloop.first -%}{% include post-card.html post=p big=true full=true %}{%- else -%}{% include post-card.html post=p %}{%- endif -%}
+    {%- if forloop.first -%}{% include post-card.html post=p big=true full=true h=2 %}{%- else -%}{% include post-card.html post=p h=2 %}{%- endif -%}
     {%- endfor -%}
   </div>
-  <p class="bloglist__empty" id="cardsEmpty" hidden>Nessun post in questa categoria, per ora.</p>
+  <p class="bloglist__empty" id="cardsEmpty" hidden data-t="empty">Nessun post in questa categoria, per ora.</p>
   {%- endif -%}
-  <p class="bloglist__rss"><a href="{{ '/blog/feed.xml' | relative_url }}">Segui il blog con RSS</a></p>
+  <p class="bloglist__rss"><a href="{{ '/blog/feed.xml' | relative_url }}" data-t="rss">Segui il blog con RSS</a></p>
 </section>

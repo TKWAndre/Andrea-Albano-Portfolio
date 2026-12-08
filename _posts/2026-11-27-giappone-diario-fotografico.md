@@ -1,6 +1,8 @@
 ---
 title: "Giappone, diario di viaggio"
 descrizione: "Tokyo con la mia famiglia, raccontata con le parole e con le foto."
+# solo per Google e le anteprime (la descrizione sopra resta quella visibile nel post)
+meta_descrizione: "Il diario del viaggio in Giappone con la mia famiglia: Tokyo, Asakusa e le strade di quartiere, raccontate con parole, foto e brevi video girati da me."
 date: 2026-11-27 18:00:00 +0100
 categoria: viaggi
 luogo: Tokyo
