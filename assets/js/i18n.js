@@ -17,7 +17,6 @@ window.I18N_EN = {
 
   "hero.eyebrow": "Milan · open to new projects",
   "hero.eyebrow.short": "Milan · available",
-  "hero.iam": "I work as a",
   "hero.lead": "Years in customer care taught me to listen to people. That's exactly what social media needs: content that speaks to someone, edited well and posted at the right time.",
   "hero.cta1": "See my work",
   "hero.cta2": "Get in touch",

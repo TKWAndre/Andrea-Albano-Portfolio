@@ -125,29 +125,6 @@
   });
   const watchLoops = () => { loopIO.disconnect(); $$(".ticker, .chain, .art--live, .art--brand").forEach(el => loopIO.observe(el)); };
 
-  /* ---------- Ruolo che si scrive da solo ---------- */
-  const typer = $("#typer");
-  const words = ["Social Media Manager", "Video Editor", "Content Creator", "Live Setup Tech"];
-  if (!reduced) {
-    // il cursore resta fermo mentre scrive e lampeggia solo in pausa, come in un editor
-    let wi = 0, ci = words[0].length, del = true;
-    const step = () => {
-      const w = words[wi];
-      typer.classList.add("is-typing");
-      if (del) { ci--; if (ci <= 0) { del = false; wi = (wi + 1) % words.length; } }
-      else {
-        ci++;
-        if (ci >= words[wi].length) {
-          del = true; typer.textContent = words[wi]; typer.classList.remove("is-typing");
-          return setTimeout(step, 1800);
-        }
-      }
-      typer.textContent = (del ? w : words[wi]).slice(0, Math.max(0, ci)) || "​";
-      setTimeout(step, del ? 28 : 55 + (Math.random() * 50 - 25));
-    };
-    setTimeout(step, 1800); // dopo l'entrata dell'hero e l'inizio della demo del grading
-  }
-
   /* ---------- Color grading prima/dopo ---------- */
   const LOOKS = {
     duotone: { name: "DUOTONE", filter: "grayscale(1) contrast(1.15) brightness(1.05)", tint: "#ff5a36", blend: "multiply" },
@@ -532,43 +509,55 @@
       dots.forEach((d, j) => d.setAttribute("aria-current", String(j === i)));
       count.textContent = `${i + 1}/${n}`;
     };
-    // Avanti e indietro scorre; dall'ultima alla prima (e viceversa) dissolve invece di
-    // riavvolgere attraverso tutte le foto.
+    // Avanti e indietro scorre; dall'ultima alla prima (e viceversa) la foto di arrivo
+    // compare in dissolvenza sopra quella di partenza, senza riavvolgere e senza schermo vuoto.
+    let ghost = null;
     const go = (k) => {
       const next = (k + n) % n, wrap = Math.abs(next - i) > 1 && (k < 0 || k >= n);
       i = next; mark();
       clearTimeout(fadeT);
-      if (wrap && !reduced) {
-        track.style.transition = "opacity var(--d-fast) var(--ease-in)"; track.style.opacity = 0;
+      if (ghost) { ghost.remove(); ghost = null; }
+      track.style.transition = "";
+      if (wrap && !reduced && track.children[i]) {
+        const src = track.children[i];
+        ghost = src.cloneNode(true);
+        ghost.removeAttribute("loading");
+        Object.assign(ghost.style, { position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: getComputedStyle(src).objectFit, opacity: "0", transition: "opacity 220ms var(--ease-out)", pointerEvents: "none" });
+        ghost.setAttribute("aria-hidden", "true"); ghost.alt = "";
+        track.after(ghost);
+        void ghost.offsetWidth;
+        ghost.style.opacity = "1";
+        const g = ghost;
         fadeT = setTimeout(() => {
           track.style.transition = "none"; track.style.transform = `translateX(${-i * 100}%)`;
-          void track.offsetWidth;
-          track.style.transition = "opacity 220ms var(--ease-out)"; track.style.opacity = 1;
-          setTimeout(() => { track.style.transition = ""; }, 240);
-        }, 180);
+          void track.offsetWidth; track.style.transition = "";
+          g.remove(); if (ghost === g) ghost = null;
+        }, 240);
         return;
       }
-      track.style.opacity = 1;
       track.style.transform = `translateX(${-i * 100}%)`;
     };
     $(".carousel__nav--prev", root).addEventListener("click", () => go(i - 1));
     $(".carousel__nav--next", root).addEventListener("click", () => go(i + 1));
     dots.forEach((d, j) => d.addEventListener("click", () => go(j)));
-    // trascinamento: ai bordi oppone resistenza; conta anche la velocità del gesto
-    let sx = null, dx = 0, st = 0;
-    track.addEventListener("pointerdown", e => { sx = e.clientX; dx = 0; st = performance.now(); track.style.transition = "none"; track.setPointerCapture(e.pointerId); });
+    // trascinamento: ai bordi oppone resistenza; conta la velocità degli ultimi 100 ms del gesto
+    let sx = null, dx = 0, hist = [];
+    track.addEventListener("pointerdown", e => { sx = e.clientX; dx = 0; hist = [[performance.now(), e.clientX]]; track.style.transition = "none"; track.setPointerCapture(e.pointerId); });
     track.addEventListener("pointermove", e => {
       if (sx === null) return;
       dx = e.clientX - sx;
+      hist.push([performance.now(), e.clientX]);
+      while (hist.length > 2 && hist[hist.length - 1][0] - hist[0][0] > 100) hist.shift();
       const edge = (i === 0 && dx > 0) || (i === n - 1 && dx < 0);
       track.style.transform = `translateX(calc(${-i * 100}% + ${edge ? dx * .35 : dx}px))`;
     });
     const end = () => {
       if (sx === null) return;
       track.style.transition = ""; sx = null;
-      const v = dx / Math.max(1, performance.now() - st);
+      const [t1, x1] = hist[0], [t2, x2] = hist[hist.length - 1];
+      const v = (x2 - x1) / Math.max(16, t2 - t1);
       const edge = (i === 0 && dx > 0) || (i === n - 1 && dx < 0);
-      if (!edge && (Math.abs(dx) > 50 || Math.abs(v) > .4)) go(i + (dx < 0 ? 1 : -1)); else go(i);
+      if (!edge && (Math.abs(dx) > 50 || (Math.abs(v) > .4 && Math.abs(dx) > 10))) go(i + (dx < 0 ? 1 : -1)); else go(i);
     };
     track.addEventListener("pointerup", end); track.addEventListener("pointercancel", end);
     root.tabIndex = 0;
@@ -616,10 +605,11 @@
   });
   // Il percorso anche in elenco, per chi vuole leggerlo in cinque secondi senza la timeline
   const tlList = $("#tlListItems");
+  const KIND = { work: { it: "Lavoro", en: "Work" }, study: { it: "Formazione", en: "Education" }, project: { it: "Progetto", en: "Project" } };
   function renderTimelineList() {
     if (!tlList) return;
     const sorted = [...items].sort((a, b) => (b.end ?? 9999) - (a.end ?? 9999) || b.start - a.start);
-    tlList.innerHTML = sorted.map(it => `<li style="--tc:${COLORS[it.track]}"><b>${tx(it.title)}</b> <span>${tx(it.org)}</span> <span class="tl-list__when">${tx(it.when)}</span></li>`).join("");
+    tlList.innerHTML = sorted.map(it => `<li style="--tc:${COLORS[it.track]}"><b>${tx(it.title)}</b> <span>${tx(it.org)}</span> <span class="tl-list__when">${tx(it.when)}</span> <span class="tl-list__kind">${tx(KIND[it.track])}</span></li>`).join("");
   }
   function renderTimelineLabels() {
     renderTimelineList();
@@ -636,8 +626,20 @@
     items.forEach(it => {
       const short = ((pct(it.ve) - pct(it.vs)) / 100) * w < 70;
       const labelW = (it.el.dataset.short || "").length * 7 + 20;
+      const right = (pct(it.ve) / 100) * w;
+      const next = items.filter(o => o !== it && o.track === it.track && o.vs >= it.ve - .001).sort((a, b) => a.vs - b.vs)[0];
+      const hitsNext = next && right + labelW > (pct(next.vs) / 100) * w;
       it.el.classList.toggle("is-short", short);
-      it.el.classList.toggle("is-short--up", short && (pct(it.ve) / 100) * w + labelW > w);
+      it.el.classList.toggle("is-short--up", short && (right + labelW > w || hitsNext));
+      it._lw = labelW;
+    });
+    // due etichette sopra troppo vicine: resta solo la prima
+    items.forEach(it => {
+      if (!it.el.classList.contains("is-short--up")) { it.el.classList.remove("is-short--none"); return; }
+      const cx = ((pct(it.vs) + pct(it.ve)) / 200) * w;
+      const clash = items.some(o => o !== it && o.track === it.track && o.vs < it.vs && o.el.classList.contains("is-short--up") && !o.el.classList.contains("is-short--none")
+        && Math.abs(((pct(o.vs) + pct(o.ve)) / 200) * w - cx) < (o._lw + it._lw) / 2);
+      it.el.classList.toggle("is-short--none", clash);
     });
   }
 
