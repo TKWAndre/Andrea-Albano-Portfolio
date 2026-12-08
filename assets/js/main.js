@@ -13,6 +13,8 @@
   const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const isTyping = () => /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || "");
+  // valori dentro attributi HTML: un titolo con le virgolette non rompe il markup
+  const esc = (v) => String(v ?? "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
   /* ---------- Lingua ---------- */
   let lang = "it";
@@ -24,6 +26,8 @@
   const itDom = new Map();
   $$("[data-i18n]").forEach(el => itDom.set(el, el.textContent));
   $$("[data-i18n-html]").forEach(el => itDom.set(el, el.innerHTML));
+  const itAria = new Map();
+  $$("[data-i18n-aria]").forEach(el => itAria.set(el, el.getAttribute("aria-label")));
 
   const t = (key) => lang === "en"
     ? (window.I18N_EN[key] ?? window.I18N_IT_JS[key] ?? key)
@@ -38,11 +42,15 @@
     $$("[data-i18n-html]").forEach(el => {
       el.innerHTML = lang === "en" ? (window.I18N_EN[el.dataset.i18nHtml] ?? itDom.get(el)) : itDom.get(el);
     });
+    $$("[data-i18n-aria]").forEach(el => {
+      el.setAttribute("aria-label", lang === "en" ? (window.I18N_EN[el.dataset.i18nAria] ?? itAria.get(el)) : itAria.get(el));
+    });
     const btn = $("#lang");
     btn.textContent = lang === "en" ? "IT" : "EN";
     btn.setAttribute("aria-label", lang === "en" ? "Passa all'italiano" : "Switch to English");
-    $("#copyState").textContent = t("contact.copy");
-    renderFilters(); renderWorks(); renderTimelineLabels(); updateViewer(true); renderChain();
+    playBtn.setAttribute("aria-label", playing ? t("aria.pause") : "Play");
+    // i testi cambiano, ma niente animazioni di entrata: carte e nodi restano dove sono
+    renderFilters(); renderWorks(); renderTimelineLabels(); updateViewer(true); renderChain(false);
   }
   $("#lang").addEventListener("click", () => {
     lang = lang === "en" ? "it" : "en";
@@ -65,36 +73,63 @@
   $$("a", nav).forEach(a => a.addEventListener("click", () => setMenu(false)));
   addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
 
-  const navLinks = $$(".nav a[href^='#']");
+  // la voce del menu della sezione che si sta guardando resta evidenziata
+  const navLinks = $$(".nav a:not(.nav__cta)");
+  const spyKey = (a) => a.dataset.spy || (a.getAttribute("href").startsWith("#") ? a.getAttribute("href").slice(1) : "");
   const spy = new IntersectionObserver(entries => {
     entries.forEach(en => {
       if (!en.isIntersecting) return;
-      navLinks.forEach(a => a.classList.toggle("is-active", a.getAttribute("href") === "#" + en.target.id));
+      navLinks.forEach(a => {
+        const on = spyKey(a) === en.target.id;
+        a.classList.toggle("is-active", on);
+        on ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current");
+      });
     });
   }, { rootMargin: "-45% 0px -50% 0px" });
   $$("main section[id]").forEach(s => spy.observe(s));
 
   /* ---------- Timecode REC ---------- */
+  // 25 fotogrammi al secondo: un aggiornamento ogni 40 ms basta. Fermo se la pagina
+  // è nascosta; con "riduci movimento" resta un valore fisso.
   const tc = $("#tc"), t0 = performance.now();
   const pad = n => String(n).padStart(2, "0");
-  (function tick() {
+  const tick = () => {
     const ms = performance.now() - t0;
     const f = Math.floor(ms / 40) % 25, s = Math.floor(ms / 1000);
     tc.textContent = `${pad(Math.floor(s / 3600))}:${pad(Math.floor(s / 60) % 60)}:${pad(s % 60)}:${pad(f)}`;
-    requestAnimationFrame(tick);
-  })();
+  };
+  let tcTimer = 0;
+  const tcRun = (on) => { clearInterval(tcTimer); tcTimer = on ? setInterval(tick, 40) : 0; };
+  if (!reduced) {
+    tcRun(!document.hidden);
+    document.addEventListener("visibilitychange", () => tcRun(!document.hidden));
+  }
+
+  // le animazioni in loop (striscia, cavi del setup, ON AIR) si fermano fuori schermo
+  const loopIO = new IntersectionObserver(entries => {
+    entries.forEach(en => en.target.classList.toggle("is-paused", !en.isIntersecting));
+  });
+  const watchLoops = () => $$(".ticker, .chain, .art--live, .art--brand").forEach(el => loopIO.observe(el));
 
   /* ---------- Ruolo che si scrive da solo ---------- */
   const typer = $("#typer");
   const words = ["Social Media Manager", "Video Editor", "Content Creator", "Live Setup Tech"];
   if (!reduced) {
+    // il cursore resta fermo mentre scrive e lampeggia solo in pausa, come in un editor
     let wi = 0, ci = words[0].length, del = true;
     const step = () => {
       const w = words[wi];
+      typer.classList.add("is-typing");
       if (del) { ci--; if (ci <= 0) { del = false; wi = (wi + 1) % words.length; } }
-      else { ci++; if (ci >= words[wi].length) { del = true; typer.textContent = words[wi]; return setTimeout(step, 2200); } }
+      else {
+        ci++;
+        if (ci >= words[wi].length) {
+          del = true; typer.textContent = words[wi]; typer.classList.remove("is-typing");
+          return setTimeout(step, 1800);
+        }
+      }
       typer.textContent = (del ? w : words[wi]).slice(0, Math.max(0, ci)) || "​";
-      setTimeout(step, del ? 38 : 70);
+      setTimeout(step, del ? 28 : 55 + (Math.random() * 50 - 25));
     };
     setTimeout(step, 2600);
   }
@@ -176,11 +211,19 @@
       $$("[data-count]", en.target).forEach(countUp);
       rev.unobserve(en.target);
     });
-  }, { threshold: .12 });
-  $$(".reveal").forEach(el => rev.observe(el));
+  }, { rootMargin: "0px 0px -10% 0px" });
+  // entrata a cascata: i blocchi .reveal fratelli partono a 70 ms l'uno dall'altro (max 4)
+  const revGroups = new Map();
+  $$(".reveal").forEach(el => {
+    const k = el.parentElement, n = revGroups.get(k) || 0;
+    el.style.setProperty("--i", n % 4);
+    revGroups.set(k, n + 1);
+    rev.observe(el);
+  });
 
   /* ---------- Ruoli ---------- */
   const roles = $$(".role");
+  const wide = matchMedia("(min-width: 1000px)");
   const openRole = (i) => {
     roles.forEach((r, j) => {
       r.classList.toggle("is-open", i === j);
@@ -189,8 +232,18 @@
     $("#roles").style.setProperty("--cols", roles.map((_, j) => j === i ? "2.2fr" : "1fr").join(" "));
   };
   roles.forEach((r, i) => {
-    $(".role__head", r).addEventListener("click", () => openRole(i));
-    if (finePointer) r.addEventListener("mouseenter", () => { if (matchMedia("(min-width: 1000px)").matches) openRole(i); });
+    const head = $(".role__head", r);
+    head.addEventListener("click", () => {
+      openRole(i);
+      // su telefono la carta aperta resta sotto il dito
+      if (!wide.matches) setTimeout(() => head.scrollIntoView({ block: "nearest", behavior: reduced ? "auto" : "smooth" }), reduced ? 0 : 360);
+    });
+    if (finePointer) {
+      // si apre solo se il mouse si ferma: attraversare la riga non apre tutte le carte
+      let hT = 0;
+      r.addEventListener("mouseenter", () => { clearTimeout(hT); if (wide.matches) hT = setTimeout(() => openRole(i), 140); });
+      r.addEventListener("mouseleave", () => clearTimeout(hT));
+    }
   });
   openRole(0);
   $$("[data-filter-go]").forEach(b => b.addEventListener("click", () => {
@@ -202,25 +255,46 @@
   let filter = "all";
   const filtersEl = $("#filters"), worksEl = $("#works");
 
+  // I chip si creano una volta sola: al clic cambia solo lo stato, così il focus resta sul chip
   function renderFilters() {
     const used = [...new Set(D.works.flatMap(w => w.roles))];
     const order = Object.keys(D.roles).filter(k => used.includes(k));
+    const label = (key) => key === "all" ? t("works.all") : tx(D.roles[key]);
+    const count = (key) => key === "all" ? D.works.length : D.works.filter(w => w.roles.includes(key)).length;
+    if (filtersEl.dataset.ready) {
+      $$(".chip", filtersEl).forEach(b => { b.firstChild.textContent = label(b.dataset.filter); });
+      return;
+    }
+    filtersEl.dataset.ready = "1";
     filtersEl.innerHTML = "";
-    const mk = (key, label, n) => {
+    ["all", ...order].forEach(key => {
       const b = document.createElement("button");
-      b.type = "button"; b.className = "chip" + (filter === key ? " is-on" : "");
-      b.dataset.filter = key; b.setAttribute("aria-pressed", String(filter === key));
-      b.innerHTML = `${label}<sup>${n}</sup>`;
+      b.type = "button"; b.className = "chip";
+      b.dataset.filter = key;
+      b.innerHTML = `<span></span><sup>${count(key)}</sup>`;
+      b.firstChild.textContent = label(key);
       b.addEventListener("click", () => setFilter(key));
       filtersEl.appendChild(b);
-    };
-    mk("all", lang === "en" ? window.I18N_EN["works.all"] : "Tutti", D.works.length);
-    order.forEach(k => mk(k, tx(D.roles[k]), D.works.filter(w => w.roles.includes(k)).length));
+    });
+    syncFilters();
   }
+  const syncFilters = () => $$(".chip", filtersEl).forEach(b => {
+    const on = b.dataset.filter === filter;
+    b.classList.toggle("is-on", on); b.setAttribute("aria-pressed", String(on));
+  });
+
+  // Codice del video di YouTube: va bene sia il codice sia il link intero
+  const ytIdOf = (v) => {
+    const raw = v && v.youtube ? String(v.youtube).trim() : "";
+    if (/^[\w-]{11}$/.test(raw)) return raw;
+    const m = raw.match(/(?:[?&]v=|youtu\.be\/|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})/);
+    return m ? m[1] : "";
+  };
+  const hasVideo = (w) => !!(w.video && (ytIdOf(w.video) || w.video.src));
 
   function coverHTML(w) {
     const c = w.cover || {};
-    if (c.type === "image") return `<img src="${c.src}" alt="" loading="lazy" width="1356" height="569">`;
+    if (c.type === "image") return `<img src="${esc(c.src)}" alt="" loading="lazy" width="1356" height="569">`;
     if (c.type === "brand") return `<div class="art art--brand"><b>${c.label}</b></div>`;
     if (c.type === "japan") return `<div class="art art--japan"><b>${c.label}</b><i></i></div>`;
     if (c.type === "live") return `<div class="art art--live"><b>${c.label}</b></div>`;
@@ -228,20 +302,30 @@
     return `<div class="art art--brand"><b>${tx(w.title)}</b></div>`;
   }
 
+  const matches = (w) => filter === "all" || w.roles.includes(filter);
+  // le prime due carte visibili sono larghe (prima lo faceva :nth-child, che conta anche le nascoste)
+  const markWide = () => { let n = 0; $$(".work", worksEl).forEach(c => c.classList.toggle("is-wide", !c.classList.contains("is-hidden") && n++ < 2)); };
+  const updateEmpty = (n) => {
+    let p = $(".works__empty", worksEl);
+    if (n) { p?.remove(); return; }
+    if (!p) { p = document.createElement("p"); p.className = "works__empty"; worksEl.appendChild(p); }
+    p.textContent = t("works.empty");
+  };
+
+  // Disegna le carte. Nessuna animazione qui: al cambio lingua i testi cambiano sul posto.
   function renderWorks() {
     worksEl.innerHTML = "";
-    const list = D.works.filter(w => filter === "all" || w.roles.includes(filter));
-    if (!list.length) { worksEl.innerHTML = `<p class="works__empty">${t("works.empty")}</p>`; return; }
-    list.forEach((w, i) => {
+    D.works.forEach((w) => {
       const card = document.createElement("button");
-      card.type = "button"; card.className = "work";
-      card.style.animation = reduced ? "" : `fadeUp .5s ${i * 60}ms var(--ease) both`;
+      card.type = "button"; card.className = "work" + (matches(w) ? "" : " is-hidden");
+      card.dataset.id = w.id;
+      card.style.viewTransitionName = "work-" + String(w.id).replace(/[^\w-]/g, "");
       card.setAttribute("aria-label", `${tx(w.title)}: ${t("works.open")}`);
       card.innerHTML = `
         <div class="work__cover">
           ${w.status === "soon" ? `<span class="badge-soon">${t("works.soon")}</span>` : ""}
           <span class="work__open" aria-hidden="true">↗</span>
-          ${w.video ? `<span class="work__play" aria-hidden="true">▶</span>` : ""}
+          ${hasVideo(w) ? `<span class="work__play" aria-hidden="true">▶</span>` : ""}
           ${coverHTML(w)}
         </div>
         <div class="work__meta">
@@ -250,39 +334,93 @@
           <div class="work__tags">${w.roles.map(r => `<span>${tx(D.roles[r])}</span>`).join("")}</div>
         </div>`;
       card.addEventListener("click", () => openWork(w));
-      if (finePointer && !reduced) {
-        card.addEventListener("pointermove", e => {
-          const r = card.getBoundingClientRect();
-          const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-          card.style.transform = `perspective(900px) rotateY(${x * 6}deg) rotateX(${-y * 6}deg) translateY(-4px)`;
-        });
-        card.addEventListener("pointerleave", () => { card.style.transform = ""; });
-      }
+      if (finePointer && !reduced) tilt(card);
       worksEl.appendChild(card);
+    });
+    markWide();
+    updateEmpty(D.works.filter(matches).length);
+    watchLoops();
+  }
+
+  // Inclinazione 3D che segue il mouse: risposta rapida mentre si muove, ritorno morbido all'uscita
+  function tilt(card) {
+    let rect = null, raf = 0, ev = null;
+    card.addEventListener("pointerenter", () => {
+      rect = card.getBoundingClientRect();
+      card.style.transition = "transform .12s linear, border-color var(--d-base), opacity var(--d-fast)";
+    });
+    card.addEventListener("pointermove", e => {
+      ev = e;
+      if (raf || !rect) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        const x = (ev.clientX - rect.left) / rect.width - .5, y = (ev.clientY - rect.top) / rect.height - .5;
+        card.style.transform = `perspective(1000px) rotateY(${x * 4}deg) rotateX(${-y * 4}deg) translateY(-3px)`;
+      });
+    });
+    card.addEventListener("pointerleave", () => {
+      cancelAnimationFrame(raf); raf = 0; rect = null;
+      card.style.transition = "transform .6s var(--ease-out), border-color var(--d-base), opacity var(--d-fast)";
+      card.style.transform = "";
     });
   }
 
+  // Cambio filtro: le carte restano nel DOM. Con le View Transitions si spostano al loro posto;
+  // senza, quelle che escono sfumano e solo quelle che entrano fanno la loro animazione.
+  let filterTimer = 0;
   function setFilter(key) {
+    if (key === filter) return;
     filter = key;
-    renderFilters(); renderWorks();
+    syncFilters();
+    const cards = $$(".work", worksEl);
+    const shown = cards.filter(c => matches(D.works.find(w => w.id === c.dataset.id)));
+    const apply = () => {
+      cards.forEach(c => { c.classList.remove("is-leaving"); c.classList.toggle("is-hidden", !shown.includes(c)); });
+      markWide(); updateEmpty(shown.length);
+    };
+    clearTimeout(filterTimer);
+    if (reduced) return apply();
+    if (document.startViewTransition) { document.startViewTransition(apply); return; }
+    const leaving = cards.filter(c => !c.classList.contains("is-hidden") && !shown.includes(c));
+    const entering = shown.filter(c => c.classList.contains("is-hidden"));
+    leaving.forEach(c => c.classList.add("is-leaving"));
+    filterTimer = setTimeout(() => {
+      apply();
+      entering.forEach((c, i) => {
+        c.style.animation = "none"; c.offsetWidth;
+        c.style.animation = `fadeUp var(--d-enter) ${i * 50}ms var(--ease-out) both`;
+        c.addEventListener("animationend", () => { c.style.animation = ""; }, { once: true });
+      });
+    }, leaving.length ? 150 : 0);
   }
 
   /* ---------- Finestra di dettaglio ---------- */
   const modal = $("#modal"), modalBody = $("#modalBody");
   const canDialog = typeof modal.showModal === "function";
   const openModal = (html) => {
+    clearTimeout(clearTimer);
     modalBody.innerHTML = html;
     if (canDialog) modal.showModal(); else modal.setAttribute("open", "");
     modal.scrollTop = 0;
   };
-  const closeModal = () => { if (canDialog) modal.close(); else modal.removeAttribute("open"); };
+  // Alla chiusura (✕, Esc, clic fuori) il video si ferma subito; il resto si svuota
+  // finita la dissolvenza d'uscita.
+  let clearTimer = 0;
+  const cleanModal = () => {
+    $$("video", modalBody).forEach(v => v.pause());
+    $$("iframe", modalBody).forEach(f => f.remove());
+    clearTimeout(clearTimer);
+    clearTimer = setTimeout(() => { if (!modal.open) modalBody.innerHTML = ""; }, reduced ? 0 : 220);
+  };
+  modal.addEventListener("close", cleanModal);
+  const closeModal = () => { if (canDialog) modal.close(); else { modal.removeAttribute("open"); cleanModal(); } };
   $("#modalClose").addEventListener("click", closeModal);
   modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
 
   function openWork(w) {
     let media;
     const v = w.video;
-    const ytId = v && v.youtube && /^[\w-]{6,20}$/.test(v.youtube) ? v.youtube : "";
+    const ytId = ytIdOf(v);
     if (ytId) {
       media = `<div class="vplayer${v.vertical ? " vplayer--vertical" : ""}" id="vp">
         <div class="vplayer__poster">${coverHTML(w)}</div>
@@ -291,13 +429,13 @@
       </div>`;
     } else if (v && v.src) {
       media = `<div class="vplayer${v.vertical ? " vplayer--vertical" : ""}">
-        <video src="${v.src}"${v.poster ? ` poster="${v.poster}"` : ""} controls playsinline preload="none" controlslist="nodownload" aria-label="${tx(w.title)}"></video>
+        <video src="${esc(v.src)}"${v.poster ? ` poster="${esc(v.poster)}"` : ""} controls playsinline preload="none" controlslist="nodownload" aria-label="${esc(tx(w.title))}"></video>
       </div>`;
     } else if (w.gallery) {
       media = `<div class="carousel${w.fit === "contain" ? " carousel--contain" : ""}" id="car">
-        <div class="carousel__track">${w.gallery.map((src, i) => `<img src="${src}" alt="${tx(w.title)} ${i + 1}" draggable="false">`).join("")}</div>
-        <button class="carousel__nav carousel__nav--prev" type="button" aria-label="Precedente">‹</button>
-        <button class="carousel__nav carousel__nav--next" type="button" aria-label="Successiva">›</button>
+        <div class="carousel__track">${w.gallery.map((src, i) => `<img src="${esc(src)}" alt="${esc(tx(w.title))} ${i + 1}" draggable="false">`).join("")}</div>
+        <button class="carousel__nav carousel__nav--prev" type="button" aria-label="${t("aria.prev")}">‹</button>
+        <button class="carousel__nav carousel__nav--next" type="button" aria-label="${t("aria.next")}">›</button>
         <div class="carousel__dots">${w.gallery.map((_, i) => `<button type="button" aria-label="${i + 1}"></button>`).join("")}</div>
         <span class="carousel__count"></span>
       </div>`;
@@ -305,7 +443,7 @@
       media = `<div class="modal__media">${coverHTML(w)}</div>`;
     }
     const link = w.link
-      ? `<a class="btn btn--accent" href="${w.link.href}" ${w.link.href.startsWith("#") ? "" : 'target="_blank" rel="noopener"'} data-close>${tx(w.link)} ↗</a>`
+      ? `<a class="btn btn--accent" href="${esc(w.link.href)}" ${w.link.href.startsWith("#") ? "" : 'target="_blank" rel="noopener"'} data-close>${tx(w.link)} ↗</a>`
       : "";
     openModal(`${media}
       <div class="modal__content">
@@ -320,7 +458,11 @@
     if (ytId) {
       const vp = $("#vp");
       $(".vplayer__btn", vp).addEventListener("click", () => {
-        vp.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&rel=0&playsinline=1" title="${tx(w.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+        vp.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&rel=0&playsinline=1" title="${esc(tx(w.title))}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+        // il pulsante play non esiste più: il focus passa al lettore, non si perde sul body.
+        // Nota: con il focus dentro l'iframe Esc arriva a YouTube, non alla pagina;
+        // la ✕ resta sopra il lettore e si raggiunge con Maiusc+Tab.
+        $("iframe", vp).focus();
       });
     } else if (w.gallery) carousel($("#car"));
   }
@@ -386,7 +528,17 @@
     track.appendChild(b);
   });
   function renderTimelineLabels() {
-    items.forEach(it => { it.el.textContent = tx(it.short ?? it.title); it.el.title = `${tx(it.title)} · ${tx(it.when)}`; });
+    items.forEach(it => {
+      it.el.textContent = tx(it.short ?? it.title);
+      it.el.dataset.short = tx(it.short ?? it.title);
+      it.el.title = `${tx(it.title)} · ${tx(it.when)}`;
+    });
+    markShortClips();
+  }
+  // le clip troppo strette per il testo mostrano l'etichetta accanto, invece di "El" o "W"
+  function markShortClips() {
+    const w = ruler.clientWidth;
+    items.forEach(it => it.el.classList.toggle("is-short", ((pct(it.ve) - pct(it.vs)) / 100) * w < 70));
   }
 
   const labelOffset = () => ruler.offsetLeft;
@@ -394,12 +546,18 @@
     pos = clamp(y, MIN, MAX);
     const w = ruler.clientWidth;
     const x = labelOffset() + (pct(pos) / 100) * w;
-    playhead.style.left = x + "px";
+    // transform invece di left: niente ricalcolo del layout a ogni fotogramma
+    playhead.style.transform = `translateX(${x}px)`;
     playhead.setAttribute("aria-valuenow", pos.toFixed(2));
     playhead.setAttribute("aria-valuetext", fmtYear(pos));
     if (scrollInto) {
       const vw = tlScroll.clientWidth, sl = tlScroll.scrollLeft;
-      if (x < sl + labelOffset() + 20 || x > sl + vw - 40) tlScroll.scrollLeft = x - vw / 2;
+      if (playing) {
+        // durante il play la timeline scorre in continuo, con la testina verso il centro
+        tlScroll.scrollLeft = sl + ((x - vw * .5) - sl) * .12;
+      } else if (x < sl + labelOffset() + 20 || x > sl + vw - 40) {
+        tlScroll.scrollTo({ left: x - vw / 2, behavior: reduced ? "auto" : "smooth" });
+      }
     }
     updateViewer();
   }
@@ -431,8 +589,8 @@
       openModal(`<div class="modal__content" style="padding-top:60px">
         <span class="work__kicker">${tx(it.org)} · ${tx(it.when)}</span>
         <h3 id="modalTitle">${tx(it.title)}</h3>
-        <img class="modal__cert" src="${it.cert}" alt="${tx(it.title)}" loading="lazy">
-        ${it.cert2 ? `<img class="modal__cert" style="margin-top:14px" src="${it.cert2}" alt="${tx(it.title)}" loading="lazy">` : ""}
+        <img class="modal__cert" src="${esc(it.cert)}" alt="${esc(tx(it.title))}" loading="lazy">
+        ${it.cert2 ? `<img class="modal__cert" style="margin-top:14px" src="${esc(it.cert2)}" alt="${esc(tx(it.title))}" loading="lazy">` : ""}
       </div>`);
     }));
   }
@@ -464,17 +622,20 @@
     if (!playing) return;
     const dt = lastT ? (ts - lastT) / 1000 : 0; lastT = ts;
     let next = pos + dt * 1.1 * playing;
-    if (next >= MAX || next <= MIN) { seek(clamp(next, MIN, MAX)); return stop(); }
+    // si ferma solo quando arriva al bordo nella direzione in cui sta andando
+    // (prima il primo fotogramma, fermo su MIN, fermava subito il play)
+    if ((playing > 0 && next >= MAX) || (playing < 0 && next <= MIN)) { seek(clamp(next, MIN, MAX)); return stop(); }
     seek(next);
     requestAnimationFrame(frame);
   }
   function play(dir = 1) {
     if (dir > 0 && pos >= NOW - .05) seek(MIN);
     playing = playing && Math.sign(playing) === dir ? clamp(playing * 2, -4, 4) : dir;
-    lastT = 0; playBtn.textContent = "❚❚"; playBtn.setAttribute("aria-label", "Pausa");
+    lastT = 0; playBtn.textContent = "❚❚"; playBtn.setAttribute("aria-label", t("aria.pause"));
+    playhead.classList.add("is-playing");
     requestAnimationFrame(frame);
   }
-  function stop() { playing = 0; playBtn.textContent = "▶"; playBtn.setAttribute("aria-label", "Play"); }
+  function stop() { playing = 0; playBtn.textContent = "▶"; playBtn.setAttribute("aria-label", "Play"); playhead.classList.remove("is-playing"); }
   playBtn.addEventListener("click", () => playing ? stop() : play(1));
   const edges = () => [...new Set(items.flatMap(it => [it.vs]).concat(MIN))].sort((a, b) => a - b);
   $("#tPrev").addEventListener("click", () => { stop(); const e = edges().filter(x => x < pos - .02); seek(e.length ? e[e.length - 1] + .01 : MIN); });
@@ -504,7 +665,7 @@
     }
   });
 
-  addEventListener("resize", () => seek(pos, false));
+  addEventListener("resize", () => { seek(pos, false); markShortClips(); });
 
   /* ---------- Schema del setup ---------- */
   const ICONS = {
@@ -520,7 +681,9 @@
   };
   let mode = "live", activeNode = "cams";
   const chain = $("#chain"), info = $("#setupInfo");
-  function renderChain() {
+  // La catena si ricostruisce solo al cambio di modalità (con l'entrata a cascata) o di lingua
+  // (senza animazione). Il clic su un nodo cambia solo lo stato e il pannello sotto.
+  function renderChain(animate = false) {
     const ids = D.setup.modes[mode];
     if (!ids.includes(activeNode)) activeNode = ids[0];
     chain.innerHTML = "";
@@ -529,30 +692,38 @@
       const n = D.setup.nodes[id];
       const b = document.createElement("button");
       b.type = "button"; b.className = "node" + (id === activeNode ? " is-on" : "");
-      b.style.animationDelay = (i * 80) + "ms";
+      b.dataset.id = id;
+      b.style.setProperty("--i", i);
       b.setAttribute("aria-pressed", String(id === activeNode));
       b.innerHTML = `${ICONS[n.icon]}<span class="node__role">${tx(n.role)}</span><span class="node__title">${tx(n.title)}</span><span class="wire" aria-hidden="true"></span>`;
-      b.addEventListener("click", () => { activeNode = id; renderChain(); });
+      b.addEventListener("click", () => selectNode(id));
       chain.appendChild(b);
     });
+    if (animate && !reduced) {
+      chain.classList.remove("is-enter"); void chain.offsetWidth; chain.classList.add("is-enter");
+      const last = chain.lastElementChild;
+      if (last) last.addEventListener("animationend", () => chain.classList.remove("is-enter"), { once: true });
+    }
+    renderInfo(false);
+  }
+  function selectNode(id) {
+    if (id === activeNode) return;
+    activeNode = id;
+    $$(".node", chain).forEach(x => { const on = x.dataset.id === id; x.classList.toggle("is-on", on); x.setAttribute("aria-pressed", String(on)); });
+    renderInfo(true);
+  }
+  function renderInfo(fade) {
     const n = D.setup.nodes[activeNode];
-    info.innerHTML = `<h4>${tx(n.title)} · <span class="muted">${tx(n.role)}</span></h4><p>${tx(n.text)}</p>${n.points ? `<ul>${tx(n.points).map(x => `<li>${x}</li>`).join("")}</ul>` : ""}`;
+    info.innerHTML = `<div class="setup__infoin${fade && !reduced ? " is-swap" : ""}"><h4>${tx(n.title)} · <span class="muted">${tx(n.role)}</span></h4><p>${tx(n.text)}</p>${n.points ? `<ul>${tx(n.points).map(x => `<li>${x}</li>`).join("")}</ul>` : ""}</div>`;
   }
   $$(".mode").forEach(b => b.addEventListener("click", () => {
+    if (mode === b.dataset.mode) return;
     mode = b.dataset.mode;
     $$(".mode").forEach(x => { x.classList.toggle("is-on", x === b); x.setAttribute("aria-selected", String(x === b)); });
-    renderChain();
+    renderChain(true);
   }));
 
   /* ---------- Contatti ---------- */
-  const copyBtn = $("#copyMail");
-  copyBtn.addEventListener("click", async () => {
-    const mail = copyBtn.dataset.mail;
-    try { await navigator.clipboard.writeText(mail); $("#copyState").textContent = t("contact.copied"); }
-    catch (_) { location.href = "mailto:" + mail; }
-    setTimeout(() => { $("#copyState").textContent = t("contact.copy"); }, 2000);
-  });
-
   const form = $("#contactForm"), subj = $("#f-subject");
   $$("#topics button").forEach(b => b.addEventListener("click", () => {
     $$("#topics button").forEach(x => x.classList.toggle("is-on", x === b));
@@ -577,7 +748,7 @@
       $$("#topics button").forEach(x => x.classList.remove("is-on"));
     } catch (err) {
       console.error(err);
-      msg.textContent = t("form.err"); msg.classList.add("err");
+      msg.innerHTML = t("form.err"); msg.classList.add("err");
     } finally {
       sendBtn.disabled = false;
       sendText.textContent = lang === "en" ? window.I18N_EN["form.send"] : "Invia messaggio";
