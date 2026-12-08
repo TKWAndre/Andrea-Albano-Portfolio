@@ -23,6 +23,7 @@
     "foto.rights": '© Andrea Albano. All photos are mine: to use them, <a href="__HOME__#contatti">ask me</a>.',
     "foto.set": "Nara Park", "foto.when": "Japan, December 2026",
     "menu": "Open the menu", "menuClose": "Close the menu",
+    "nf.home": "Back to home", "nf.blog": "Read the blog", "nf.photo": "See the photos",
     "zoom": "Open the photo full screen", "pause": "Pause the video", "play": "Play the video"
   };
   const IT = { "menu": "Apri il menu", "menuClose": "Chiudi il menu", "zoom": "Apri la foto a schermo intero", "pause": "Metti in pausa il video", "play": "Riproduci il video" };
@@ -78,6 +79,7 @@
     burger.setAttribute("aria-label", T(open ? "menuClose" : "menu"));
     nav.classList.toggle("is-open", open);
     document.body.style.overflow = open ? "hidden" : "";
+    document.body.classList.toggle("menu-open", open);
     $$("#main, .footer").forEach(el => { el.inert = open; });
     if (open) requestAnimationFrame(() => $("a", nav).focus({ preventScroll: true }));
     else if (hadFocus && !keepFocus) burger.focus({ preventScroll: true });

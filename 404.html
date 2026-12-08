@@ -3,6 +3,8 @@ layout: blog-base
 title: Pagina non trovata
 permalink: /404.html
 sitemap: false
+# nessuna voce del menu attiva e niente avviso "posts in Italian"
+sezione: nessuna
 description: "La pagina che cercavi non c'è: dalla home trovi lavori, blog e foto di Andrea Albano."
 ---
 <section class="bloghead notfound" id="top">
@@ -11,9 +13,9 @@ description: "La pagina che cercavi non c'è: dalla home trovi lavori, blog e fo
     <p class="bloghead__lead">Questa pagina non c'è, o non c'è più. Forse il link è sbagliato.</p>
     <p class="notfound__en" lang="en">This page doesn't exist. Try the home page, the blog or the photos.</p>
     <p class="notfound__links">
-      <a class="btn btn--accent" href="{{ '/' | relative_url }}">Torna alla home</a>
-      <a class="btn btn--ghost" href="{{ '/blog/' | relative_url }}">Leggi il blog</a>
-      <a class="btn btn--ghost" href="{{ '/fotografia/' | relative_url }}">Guarda le foto</a>
+      <a class="btn btn--accent" href="{{ '/' | relative_url }}" data-t="nf.home">Torna alla home</a>
+      <a class="btn btn--ghost" href="{{ '/blog/' | relative_url }}" data-t="nf.blog">Leggi il blog</a>
+      <a class="btn btn--ghost" href="{{ '/fotografia/' | relative_url }}" data-t="nf.photo">Guarda le foto</a>
     </p>
   </div>
 </section>

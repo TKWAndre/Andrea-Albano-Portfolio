@@ -466,6 +466,8 @@
     if (canDialog) modal.showModal(); else modal.setAttribute("open", "");
     modal.scrollTop = 0;
     if (!(history.state && history.state.modal)) { try { history.pushState({ modal: 1 }, ""); } catch (_) {} }
+    // con Indietro la pagina resta dov'è (niente piccolo salto del ripristino dello scroll)
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   };
   // Alla chiusura (✕, Esc, clic fuori) il video si ferma subito; il resto si svuota
   // finita la dissolvenza d'uscita.
@@ -479,7 +481,10 @@
   modal.addEventListener("close", cleanModal);
   // chiusa con ✕, Esc o clic fuori: si toglie anche la voce aggiunta alla cronologia
   modal.addEventListener("close", () => { if (history.state && history.state.modal) history.back(); });
-  addEventListener("popstate", () => { if (modal.open) closeModal(); });
+  addEventListener("popstate", () => {
+    if (modal.open) closeModal();
+    if ("scrollRestoration" in history) setTimeout(() => { history.scrollRestoration = "auto"; }, 0);
+  });
   const closeModal = () => { if (canDialog) modal.close(); else { modal.removeAttribute("open"); cleanModal(); } };
   $("#modalClose").addEventListener("click", closeModal);
   modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
@@ -521,7 +526,21 @@
         ${w.lesson ? `<p class="work__lesson">${tx(w.lesson)}</p>` : ""}
         ${link}
       </div>`);
-    $$("[data-close]", modalBody).forEach(a => a.addEventListener("click", () => { if (a.getAttribute("href").startsWith("#")) closeModal(); }));
+    // link interno (es. "Vedi lo schema"): prima si toglie la voce del modal dalla cronologia,
+    // poi si va alla sezione, così non resta un Indietro in più
+    $$("[data-close]", modalBody).forEach(a => a.addEventListener("click", e => {
+      const h = a.getAttribute("href");
+      if (!h.startsWith("#")) return;
+      e.preventDefault();
+      const go = () => {
+        try { history.pushState(null, "", h); } catch (_) {}
+        const t = document.querySelector(h);
+        if (t) t.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+      };
+      if (history.state && history.state.modal) addEventListener("popstate", () => setTimeout(go, 0), { once: true });
+      else setTimeout(go, 0);
+      closeModal();
+    }));
     if (ytId) {
       const vp = $("#vp");
       $(".vplayer__btn", vp).addEventListener("click", () => {

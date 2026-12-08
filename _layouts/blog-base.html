@@ -38,7 +38,7 @@
    "inLanguage": "it-IT",
    "mainEntityOfPage": "{{ page.url | absolute_url }}",
    "image": "{{ img | absolute_url }}",
-   "author": {"@type": "Person", "name": "Andrea Albano", "url": "{{ '/' | relative_url | absolute_url }}"},
+   "author": {"@type": "Person", "name": "Andrea Albano", "url": "{{ '/' | absolute_url }}"},
    "publisher": {"@type": "Person", "name": "Andrea Albano"}}
   </script>
   {%- endif %}
@@ -67,7 +67,7 @@
       <a href="{{ '/' | relative_url }}#percorso" data-t="nav.path">Percorso</a>
       <a href="{{ '/' | relative_url }}#setup" data-t="nav.setup">Setup</a>
       <a href="{{ '/fotografia/' | relative_url }}"{% if page.sezione == 'foto' %} class="is-active" aria-current="page"{% endif %} data-t="nav.photo">Foto</a>
-      <a href="{{ '/blog/' | relative_url }}"{% unless page.sezione == 'foto' %} class="is-active" aria-current="page"{% endunless %} data-t="nav.blog">Blog</a>
+      <a href="{{ '/blog/' | relative_url }}"{% if page.sezione != 'foto' and page.sezione != 'nessuna' %} class="is-active" aria-current="page"{% endif %} data-t="nav.blog">Blog</a>
       <a href="{{ '/' | relative_url }}#contatti" class="nav__cta" data-t="nav.contact">Scrivimi</a>
     </nav>
 
@@ -84,7 +84,7 @@
   </header>
 
   <main id="main">
-    <p class="en-note" id="enNote" lang="en" hidden>Posts are written in Italian. Menus and buttons are in English.</p>
+    {% unless page.sezione == 'nessuna' %}<p class="en-note" id="enNote" lang="en" hidden>Posts are written in Italian. Menus and buttons are in English.</p>{% endunless %}
     {{ content }}
   </main>
 

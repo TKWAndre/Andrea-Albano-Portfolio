@@ -662,16 +662,17 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius
   .nav a { font: 800 34px/1.1 var(--f-display); color: var(--text); padding: 12px 0; border-radius: 0; background: none !important; border-bottom: 1px solid var(--line); }
   .nav .nav__cta { color: var(--accent); background: none; }
   .nav.is-open { opacity: 1; pointer-events: auto; visibility: visible; transition: opacity 120ms var(--ease), visibility 0s; }
-  .nav:not(.is-open) { transition: opacity var(--d-fast) var(--ease-in), visibility 0s linear var(--d-fast); }
+  .nav:not(.is-open) { transition: opacity 140ms var(--ease-in) 90ms, visibility 0s linear 230ms; }
   .nav a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-  .nav a { opacity: 0; translate: 0 12px; transition: opacity 160ms var(--ease-in), translate 160ms var(--ease-in); }
+  .nav a { opacity: 0; translate: 0 12px; transition: opacity 100ms var(--ease-in), translate 100ms var(--ease-in); transition-delay: 0s; }
   .nav.is-open a { opacity: 1; translate: 0 0; transition: opacity 320ms var(--ease-out), translate 320ms var(--ease-out); transition-delay: calc(60ms + var(--i, 0) * 40ms); }
   .nav a:nth-child(2) { --i: 1; } .nav a:nth-child(3) { --i: 2; } .nav a:nth-child(4) { --i: 3; }
   .nav a:nth-child(5) { --i: 4; } .nav a:nth-child(6) { --i: 5; } .nav a:nth-child(7) { --i: 6; } .nav a:nth-child(8) { --i: 7; }
   .nav.is-open a.is-active { color: var(--accent); }
   .topbar__tools { margin-left: auto; }
 
-  .hero { grid-template-columns: 1fr; padding-top: 104px; min-height: auto; gap: 34px; }
+  .hero { grid-template-columns: minmax(0, 1fr); padding-top: 104px; min-height: auto; gap: 34px; }
+  .hero__text, .grade { min-width: 0; }
   .grade__stage { aspect-ratio: 4 / 4.2; max-height: none; }
   .scroll-cue { display: none; }
   .contact { grid-template-columns: 1fr; }
@@ -786,7 +787,8 @@ html.vt-lang::view-transition-new(root) { animation: 200ms var(--ease-out) both 
 }
 /* 320 px: i due pulsanti uno sopra l'altro, ognuno su una riga */
 @media (max-width: 360px) {
-  .hero__cta { flex-direction: column; }
+  .hero { padding-top: 92px; }
+  .hero__cta { flex-direction: column; margin-top: 22px; }
   .hero__cta .btn { width: 100%; }
 }
 /* timeline su telefono: meno spazio vuoto sotto il testo della clip */
