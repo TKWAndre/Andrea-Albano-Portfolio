@@ -16,7 +16,8 @@ window.I18N_EN = {
   "nav.contact": "Get in touch",
 
   "hero.eyebrow": "Milan · open to new projects",
-  "hero.iam": "I'm your",
+  "hero.eyebrow.short": "Milan · available",
+  "hero.iam": "I work as a",
   "hero.lead": "Years in customer care taught me to listen to people. That's exactly what social media needs: content that speaks to someone, edited well and posted at the right time.",
   "hero.cta1": "See my work",
   "hero.cta2": "Get in touch",
@@ -25,7 +26,7 @@ window.I18N_EN = {
   "grade.label": "Try the colour grading",
   "grade.amount": "Intensity",
 
-  "roles.title": "Four roles, one head",
+  "roles.title": "Four roles, one person",
   "roles.sub": "Hire me for one thing or for all four.",
   "roles.kbd": "Press 1, 2, 3 or 4 on your keyboard to jump between them.",
   "roles.see": "See the work →",
@@ -39,7 +40,7 @@ window.I18N_EN = {
   "roles.video.2": "Reels, TikTok and YouTube Shorts",
   "roles.video.3": "Colour grading and audio clean-up",
   "roles.video.4": "Italian and English subtitles",
-  "roles.content.text": "Ideas, filming and storytelling. I'm building a travel channel for people who dream of leaving but are scared to do it with kids.",
+  "roles.content.text": "Ideas, filming and storytelling. I'm building a travel channel for people who dream of travelling but are scared to do it with kids.",
   "roles.content.1": "Repeatable ideas and formats",
   "roles.content.2": "Filming on mirrorless and iPhone with wireless audio",
   "roles.content.3": "Travel, opinions and everyday life",
@@ -49,10 +50,13 @@ window.I18N_EN = {
   "roles.live.2": "OBS configuration: scenes, sources, encoder",
   "roles.live.3": "Overlays, alerts, donations and chat",
   "roles.live.4": "Testing and tech support during the stream",
+  "roles.smm.keys": "Plan · Copy · Community",
+  "roles.video.keys": "Editing · Reels · Colour",
+  "roles.content.keys": "Ideas · Filming · Travel",
+  "roles.live.keys": "OBS · Overlays · Audio",
 
   "stats.1": "years working with customers",
   "stats.2": "brand built from scratch",
-  "stats.3": "roles in one person",
   "stats.4": "languages: Italian and English",
 
   "works.title": "Work",
@@ -61,6 +65,8 @@ window.I18N_EN = {
   "works.open": "Open",
   "works.soon": "In the edit",
   "works.empty": "Nothing here yet. It's coming.",
+  "works.play": "Watch the video",
+  "works.ytnote": "Press play to load the video from YouTube.",
 
   "path.title": "My journey, as a timeline",
   "path.sub": "Drag the playhead, click a clip or press play. J, K and L work too, just like in DaVinci.",
@@ -95,10 +101,8 @@ window.I18N_EN = {
   "blog.sub": "Family travel, the editing behind the videos and what I learn on social media. Posts are in Italian.",
   "blog.all": "Read all posts",
 
-  "contact.title": "Let's make something people watch until the end.",
+  "contact.title": "Let's make something people watch all the way through.",
   "contact.sub": "Looking for a Social Media Manager, someone to edit your videos or set up your live stream? Write to me: I reply fast, it used to be my job.",
-  "contact.copy": "Copy",
-  "contact.copied": "Copied!",
 
   "form.name": "Full name",
   "form.email": "Email",
@@ -108,28 +112,47 @@ window.I18N_EN = {
   "form.send": "Send message",
   "form.sending": "Sending…",
   "form.ok": "Message sent! I'll get back to you soon.",
-  "form.err": "Something went wrong. Write to me at albanoandrea17+smm@gmail.com.",
+  "form.err": "Something went wrong. Please try again shortly, or message me on <a href=\"https://www.linkedin.com/in/andrea-albano-545848116/\" target=\"_blank\" rel=\"noopener\">LinkedIn</a>.",
   "form.check": "Please fill in all fields and tick the consent box.",
   "topic.job": "Job offer",
 
   "footer.privacy": "Privacy",
   "footer.top": "Back to top ↑",
-  "footer.rights": "Photos, videos and texts are mine. All rights reserved."
+  "footer.rights": "Photos, videos and texts are mine. All rights reserved.",
+
+  "aria.home": "Andrea Albano, back to top",
+  "aria.nav": "Main navigation",
+  "aria.menu": "Open the menu",
+  "aria.compare": "Compare before and after",
+  "aria.scroll": "Scroll down",
+  "aria.filters": "Filter the work",
+  "aria.clipPrev": "Previous clip",
+  "aria.clipNext": "Next clip",
+  "aria.playhead": "Timeline playhead",
+  "aria.topics": "Quick topics",
+  "aria.close": "Close",
+  "aria.prev": "Previous",
+  "aria.next": "Next",
+  "aria.pause": "Pause"
 };
 
 /* Testi usati solo dal JavaScript, in italiano */
 window.I18N_IT_JS = {
+  "works.all": "Tutti",
+  "aria.prev": "Precedente",
+  "aria.next": "Successiva",
+  "aria.pause": "Pausa",
   "works.open": "Apri",
   "works.soon": "In montaggio",
   "works.empty": "Ancora niente qui. Sta arrivando.",
+  "works.play": "Guarda il video",
+  "works.ytnote": "Premi play per caricare il video da YouTube.",
   "path.empty": "Spazio vuoto. Sposta la testina su una clip.",
   "path.cert": "Vedi attestato",
   "path.now": "oggi",
-  "contact.copy": "Copia",
-  "contact.copied": "Copiata!",
   "form.sending": "Invio in corso…",
   "form.ok": "Messaggio inviato! Ti rispondo presto.",
-  "form.err": "Qualcosa non ha funzionato. Scrivimi a albanoandrea17+smm@gmail.com.",
+  "form.err": "Qualcosa non ha funzionato. Riprova tra poco, oppure scrivimi su <a href=\"https://www.linkedin.com/in/andrea-albano-545848116/\" target=\"_blank\" rel=\"noopener\">LinkedIn</a>.",
   "form.check": "Compila tutti i campi e spunta il consenso.",
   "topic.job": "Offerta di lavoro"
 };

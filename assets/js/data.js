@@ -5,6 +5,15 @@
   Per aggiungere un lavoro: copia un blocco dentro WORKS e cambia i testi.
   Ogni testo ha la versione italiana (it) e inglese (en).
   Ruoli possibili: "smm", "video", "content", "live", "web".
+
+  VIDEO IN UN LAVORO (facoltativo): aggiungi al blocco una riga "video".
+    Da YouTube:   video: { youtube: "dQw4w9WgXcQ" }          (il codice dopo "v=" o dopo "youtu.be/";
+                  va bene anche il link intero, per esempio "https://youtu.be/dQw4w9WgXcQ")
+    Short o Reel: video: { youtube: "dQw4w9WgXcQ", vertical: true }
+    File nel sito: video: { src: "assets/video/nome.mp4", poster: "assets/img/nome.webp" }
+  La copertina del lavoro resta quella di "cover". Il video di YouTube si carica
+  solo quando il visitatore preme play, dal dominio senza cookie (youtube-nocookie.com).
+  Se c'è un video, la scheda mostra il tasto play e "status" va messo a "live".
 */
 
 window.SITE_DATA = {
@@ -76,6 +85,10 @@ window.SITE_DATA = {
       year: "2026",
       status: "soon",
       cover: { type: "japan", label: "日本" },
+      // Quando il vlog esce su YouTube: togli le due barre qui sotto, metti il codice
+      // (o il link) del video, cambia status da "soon" a "live" e togli "· in montaggio"
+      // / "· in the edit" dal kicker qui sotto.
+      // video: { youtube: "CODICE-DEL-VIDEO" },
       title: { it: "Giappone in famiglia", en: "Japan with the family" },
       kicker: { it: "Vlog di viaggio · in montaggio", en: "Travel vlog · in the edit" },
       summary: {
@@ -94,7 +107,7 @@ window.SITE_DATA = {
       status: "live",
       cover: { type: "live", label: "ON AIR" },
       title: { it: "Setup per le dirette", en: "Live stream setup" },
-      kicker: { it: "Audio, video e regia", en: "Audio, video and switching" },
+      kicker: { it: "Audio, video e regia", en: "Audio, video and live production" },
       summary: {
         it: "Preparo il setup per andare in diretta senza sorprese: camere, audio pulito, OBS, overlay, donazioni e test della connessione. Anni di supporto tecnico mi hanno insegnato a risolvere i problemi prima che li veda il pubblico.",
         en: "I set up everything needed to go live without surprises: cameras, clean audio, OBS, overlays, donations and connection tests. Years of tech support taught me to fix problems before the audience sees them."
@@ -110,7 +123,7 @@ window.SITE_DATA = {
       roles: ["web"],
       year: "2026",
       status: "live",
-      cover: { type: "code", label: "</>" },
+      cover: { type: "image", src: "assets/img/works/portfolio.webp" },
       title: { it: "Questo portfolio", en: "This portfolio" },
       kicker: { it: "HTML, CSS e JavaScript", en: "HTML, CSS and JavaScript" },
       summary: {

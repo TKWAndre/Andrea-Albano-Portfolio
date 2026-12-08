@@ -59,25 +59,25 @@
 
   <!-- Barra superiore -->
   <header class="topbar" id="topbar">
-    <a class="brand" href="#top" aria-label="Andrea Albano, torna su">
+    <a class="brand" href="#top" aria-label="Andrea Albano, torna su" data-i18n-aria="aria.home">
       <img src="assets/img/new/logo-aa.webp" alt="" width="46" height="30">
       <span class="brand__name">Andrea Albano</span>
     </a>
 
-    <nav class="nav" id="nav" aria-label="Navigazione principale">
+    <nav class="nav" id="nav" aria-label="Navigazione principale" data-i18n-aria="aria.nav">
       <a href="#ruoli" data-i18n="nav.roles">Cosa faccio</a>
       <a href="#lavori" data-i18n="nav.works">Lavori</a>
       <a href="#percorso" data-i18n="nav.path">Percorso</a>
       <a href="#setup" data-i18n="nav.setup">Setup</a>
-      <a href="fotografia/" data-i18n="nav.photo">Foto</a>
-      <a href="blog/" data-i18n="nav.blog">Blog</a>
+      <a href="fotografia/" data-i18n="nav.photo" data-spy="fotografia">Foto</a>
+      <a href="blog/" data-i18n="nav.blog" data-spy="blog">Blog</a>
       <a href="#contatti" class="nav__cta" data-i18n="nav.contact">Scrivimi</a>
     </nav>
 
     <div class="topbar__tools">
       <div class="rec" aria-hidden="true"><span class="rec__dot"></span>REC <span class="rec__tc" id="tc">00:00:00:00</span></div>
       <button class="lang" id="lang" type="button" aria-label="Switch to English">EN</button>
-      <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Apri il menu">
+      <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Apri il menu" data-i18n-aria="aria.menu">
         <span></span><span></span>
       </button>
     </div>
@@ -88,14 +88,15 @@
     <!-- HERO -->
     <section class="hero" id="top">
       <div class="hero__text">
-        <p class="eyebrow"><span class="pulse"></span> <span data-i18n="hero.eyebrow">Milano · disponibile per nuovi progetti</span></p>
+        <p class="eyebrow"><span class="pulse"></span> <span class="eyebrow__long" data-i18n="hero.eyebrow">Milano · disponibile per nuovi progetti</span><span class="eyebrow__short" data-i18n="hero.eyebrow.short">Milano · disponibile</span></p>
         <h1 class="hero__title">
           <span class="line">Andrea</span>
           <span class="line line--outline">Albano</span>
         </h1>
+        <p class="hero__roles"><span>Social Media Manager</span> <i>·</i> <span>Video Editor</span> <i>·</i> <span>Content Creator</span> <i>·</i> <span>Live Setup</span></p>
         <p class="hero__role">
           <span data-i18n="hero.iam">Sono il tuo</span>
-          <span class="typer" id="typer" aria-live="polite">Social Media Manager</span>
+          <span class="typer" id="typer">Social Media Manager</span>
         </p>
         <p class="hero__lead" data-i18n="hero.lead">Anni di customer care mi hanno insegnato ad ascoltare le persone. Sui social serve proprio questo: contenuti che parlano a qualcuno, montati bene e pubblicati al momento giusto.</p>
         <div class="hero__cta">
@@ -112,7 +113,7 @@
             <img class="grade__img grade__img--graded" src="assets/img/new/andrea-cover.webp" alt="" width="1356" height="900">
             <div class="grade__tint"></div>
           </div>
-          <div class="grade__handle" id="gradeHandle" role="slider" tabindex="0" aria-label="Confronta prima e dopo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+          <div class="grade__handle" id="gradeHandle" role="slider" tabindex="0" aria-label="Confronta prima e dopo" data-i18n-aria="aria.compare" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
             <span class="grade__knob">⟷</span>
           </div>
           <span class="grade__tag grade__tag--l">RAW</span>
@@ -134,7 +135,7 @@
         </figcaption>
       </figure>
 
-      <a class="scroll-cue" href="#ruoli" aria-label="Scorri"><span></span></a>
+      <a class="scroll-cue" href="#ruoli" aria-label="Scorri" data-i18n-aria="aria.scroll"><span></span></a>
     </section>
 
     <!-- Striscia scorrevole -->
@@ -161,7 +162,9 @@
             <span class="role__name">Social Media Manager</span>
             <span class="role__plus" aria-hidden="true"></span>
           </button>
-          <div class="role__body">
+          <span class="role__vname" aria-hidden="true">Social Media Manager</span>
+          <span class="role__keys" aria-hidden="true" data-i18n="roles.smm.keys">Piano · Copy · Community</span>
+          <div class="role__body"><div class="role__inner">
             <p data-i18n="roles.smm.text">Piano editoriale, copy, community e numeri. Il customer care mi ha insegnato a rispondere alle persone come si deve, anche quando sono arrabbiate.</p>
             <ul>
               <li data-i18n="roles.smm.1">Piano editoriale e calendario</li>
@@ -170,7 +173,7 @@
               <li data-i18n="roles.smm.4">Analisi dei risultati e aggiustamenti</li>
             </ul>
             <button class="link-btn" type="button" data-filter-go="smm" data-i18n="roles.see">Vedi i lavori →</button>
-          </div>
+          </div></div>
         </article>
 
         <article class="role reveal" data-role="video" style="--c: var(--blue)">
@@ -179,7 +182,9 @@
             <span class="role__name">Video Editor</span>
             <span class="role__plus" aria-hidden="true"></span>
           </button>
-          <div class="role__body">
+          <span class="role__vname" aria-hidden="true">Video Editor</span>
+          <span class="role__keys" aria-hidden="true" data-i18n="roles.video.keys">Montaggio · Reels · Color</span>
+          <div class="role__body"><div class="role__inner">
             <p data-i18n="roles.video.text">È la cosa che amo di più. Monto in DaVinci Resolve, dal vlog lungo allo short verticale da 15 secondi.</p>
             <ul>
               <li data-i18n="roles.video.1">Montaggio e ritmo</li>
@@ -188,7 +193,7 @@
               <li data-i18n="roles.video.4">Sottotitoli in italiano e inglese</li>
             </ul>
             <button class="link-btn" type="button" data-filter-go="video" data-i18n="roles.see">Vedi i lavori →</button>
-          </div>
+          </div></div>
         </article>
 
         <article class="role reveal" data-role="content" style="--c: var(--violet)">
@@ -197,7 +202,9 @@
             <span class="role__name">Content Creator</span>
             <span class="role__plus" aria-hidden="true"></span>
           </button>
-          <div class="role__body">
+          <span class="role__vname" aria-hidden="true">Content Creator</span>
+          <span class="role__keys" aria-hidden="true" data-i18n="roles.content.keys">Idee · Riprese · Viaggi</span>
+          <div class="role__body"><div class="role__inner">
             <p data-i18n="roles.content.text">Idee, riprese e racconto. Sto preparando un canale di viaggi per chi sogna di partire ma ha paura di farlo con i figli.</p>
             <ul>
               <li data-i18n="roles.content.1">Idee e format che si possono ripetere</li>
@@ -206,7 +213,7 @@
               <li data-i18n="roles.content.4">Fotografia</li>
             </ul>
             <button class="link-btn" type="button" data-filter-go="content" data-i18n="roles.see">Vedi i lavori →</button>
-          </div>
+          </div></div>
         </article>
 
         <article class="role reveal" data-role="live" style="--c: var(--green)">
@@ -215,7 +222,9 @@
             <span class="role__name">Live Setup</span>
             <span class="role__plus" aria-hidden="true"></span>
           </button>
-          <div class="role__body">
+          <span class="role__vname" aria-hidden="true">Live Setup</span>
+          <span class="role__keys" aria-hidden="true" data-i18n="roles.live.keys">OBS · Overlay · Audio</span>
+          <div class="role__body"><div class="role__inner">
             <p data-i18n="roles.live.text">Per anni ho configurato terminali e risolto guasti in tempo reale. Oggi lo faccio per le dirette: tutto pronto prima di premere "Go live".</p>
             <ul>
               <li data-i18n="roles.live.1">Camere, audio e inquadratura</li>
@@ -224,14 +233,13 @@
               <li data-i18n="roles.live.4">Test e supporto tecnico durante la diretta</li>
             </ul>
             <button class="link-btn" type="button" data-filter-go="live" data-i18n="roles.see">Vedi i lavori →</button>
-          </div>
+          </div></div>
         </article>
       </div>
 
       <div class="stats reveal">
         <div class="stat"><b data-count="8">0</b><span data-i18n="stats.1">anni a contatto con i clienti</span></div>
         <div class="stat"><b data-count="1">0</b><span data-i18n="stats.2">brand fondato da zero</span></div>
-        <div class="stat"><b data-count="4">0</b><span data-i18n="stats.3">ruoli in una persona</span></div>
         <div class="stat"><b data-count="2">0</b><span data-i18n="stats.4">lingue: italiano e inglese</span></div>
       </div>
     </section>
@@ -244,7 +252,7 @@
         <p data-i18n="works.sub">Filtra per ruolo e apri un progetto per i dettagli. Quelli con il bollino rosso sono in montaggio proprio ora.</p>
       </header>
 
-      <div class="filters reveal" id="filters" role="toolbar" aria-label="Filtra i lavori">
+      <div class="filters reveal" id="filters" role="toolbar" aria-label="Filtra i lavori" data-i18n-aria="aria.filters">
         <button type="button" class="chip is-on" data-filter="all" data-i18n="works.all">Tutti</button>
       </div>
 
@@ -266,11 +274,12 @@
             <div class="viewer__clips" id="viewerClips"></div>
           </div>
           <div class="transport">
-            <button type="button" class="tbtn" id="tPrev" aria-label="Clip precedente">⏮</button>
+            <button type="button" class="tbtn" id="tPrev" aria-label="Clip precedente" data-i18n-aria="aria.clipPrev">⏮</button>
             <button type="button" class="tbtn tbtn--play" id="tPlay" aria-label="Play">▶</button>
-            <button type="button" class="tbtn" id="tNext" aria-label="Clip successiva">⏭</button>
+            <button type="button" class="tbtn" id="tNext" aria-label="Clip successiva" data-i18n-aria="aria.clipNext">⏭</button>
             <span class="transport__info" data-i18n="path.keys">Spazio = play · ← → = sposta</span>
           </div>
+          <div class="tl__legend" aria-hidden="true"><span style="--tc: var(--blue)" data-i18n="path.project">Progetti</span><span style="--tc: var(--accent)" data-i18n="path.work">Lavoro</span><span style="--tc: var(--violet)" data-i18n="path.study">Formazione</span></div>
         </div>
 
         <div class="tl" id="tl">
@@ -280,7 +289,7 @@
               <div class="tl__track" data-track="project"><span class="tl__label">V2 · <b data-i18n="path.project">Progetti</b></span></div>
               <div class="tl__track" data-track="work"><span class="tl__label">V1 · <b data-i18n="path.work">Lavoro</b></span></div>
               <div class="tl__track" data-track="study"><span class="tl__label">A1 · <b data-i18n="path.study">Formazione</b></span></div>
-              <div class="tl__playhead" id="playhead" role="slider" tabindex="0" aria-label="Testina della timeline" aria-valuemin="2013" aria-valuemax="2027"><span></span></div>
+              <div class="tl__playhead" id="playhead" role="slider" tabindex="0" aria-label="Testina della timeline" data-i18n-aria="aria.playhead" aria-valuemin="2013" aria-valuemax="2027"><span></span></div>
             </div>
           </div>
         </div>
@@ -331,7 +340,7 @@
       <div class="homefoto__grid reveal">
         {%- assign fotos = site.static_files | where_exp: "f", "f.path contains '/assets/img/fotografia/'" | sort: "path" -%}
         {%- for f in fotos limit: 5 -%}
-        <a class="homefoto__item" href="fotografia/"><img src="{{ f.path | relative_url }}" alt="Fotografia di Andrea Albano, {{ forloop.index }}" loading="lazy"></a>
+        <a class="homefoto__item" href="fotografia/">{%- assign parti = f.basename | split: "-" -%}{%- assign luogo = parti[1] | capitalize -%}{%- assign soggetto = parti | slice: 2, 20 | join: " " -%}<img src="{{ f.path | relative_url }}" alt="{{ luogo }}, {{ soggetto }}" loading="lazy"></a>
         {%- endfor -%}
       </div>
       <a class="btn btn--ghost homeblog__all reveal" href="fotografia/" data-i18n="photo.all">Guarda tutte le foto</a>
@@ -359,12 +368,8 @@
       <div class="contact">
         <div class="contact__left reveal">
           <span class="section__num">{% if site.posts.size > 0 %}07{% else %}06{% endif %}</span>
-          <h2 class="contact__title" data-i18n="contact.title">Facciamo qualcosa che la gente guarda fino alla fine.</h2>
+          <h2 class="contact__title" data-i18n="contact.title">Facciamo qualcosa che la gente guardi fino alla fine.</h2>
           <p data-i18n="contact.sub">Cerchi un Social Media Manager, qualcuno che ti monti i video o che ti prepari la diretta? Scrivimi: rispondo in fretta, è il mio vecchio mestiere.</p>
-          <button class="copy" id="copyMail" type="button" data-mail="albanoandrea17+smm@gmail.com">
-            <span class="copy__mail">albanoandrea17+smm@gmail.com</span>
-            <span class="copy__state" id="copyState" data-i18n="contact.copy">Copia</span>
-          </button>
           <ul class="socials">
             <li><a href="https://www.instagram.com/andrealbano.mp4/" target="_blank" rel="noopener">Instagram ↗</a></li>
             <li><a href="https://www.tiktok.com/@its_andrealba" target="_blank" rel="noopener">TikTok ↗</a></li>
@@ -388,7 +393,7 @@
             <input id="f-subject" name="subject" type="text" placeholder=" " required>
             <label for="f-subject" data-i18n="form.subject">Di cosa hai bisogno?</label>
           </div>
-          <div class="topics" id="topics" aria-label="Argomenti rapidi">
+          <div class="topics" id="topics" role="group" aria-label="Argomenti rapidi" data-i18n-aria="aria.topics">
             <button type="button">Social media</button>
             <button type="button">Video editing</button>
             <button type="button">Content</button>
@@ -418,7 +423,7 @@
 
   <!-- Finestra di dettaglio dei lavori -->
   <dialog class="modal" id="modal" aria-labelledby="modalTitle">
-    <button class="modal__close" type="button" id="modalClose" aria-label="Chiudi">✕</button>
+    <button class="modal__close" type="button" id="modalClose" aria-label="Chiudi" data-i18n-aria="aria.close">✕</button>
     <div class="modal__body" id="modalBody"></div>
   </dialog>
 
