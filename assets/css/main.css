@@ -35,6 +35,7 @@
   --d-enter: 600ms;
   --ease-out: cubic-bezier(.16, 1, .3, 1);
   --ease-inout: cubic-bezier(.65, 0, .35, 1);
+  --ease-in: cubic-bezier(.4, 0, 1, 1);
   color-scheme: dark;
 }
 
@@ -110,6 +111,8 @@ button { font: inherit; color: inherit; }
   min-height: 40px; min-width: 44px;
 }
 .lang:hover { border-color: var(--text); }
+.lang[disabled] { opacity: .45; cursor: not-allowed; }
+.lang[disabled]:hover { border-color: var(--line-2); }
 .burger { display: none; width: 42px; height: 42px; border: 1px solid var(--line-2); border-radius: 10px; background: transparent; cursor: pointer; position: relative; }
 .burger span { position: absolute; left: 11px; right: 11px; height: 2px; background: var(--text); transition: transform .3s var(--ease), top .3s var(--ease); }
 .burger span:first-child { top: 16px; }
@@ -167,9 +170,10 @@ button { font: inherit; color: inherit; }
 .hero__title .line { display: block; }
 .line--outline { color: transparent; -webkit-text-stroke: clamp(1.5px, .22vw, 2.5px) var(--text); paint-order: stroke fill; }
 /* i quattro ruoli, sempre leggibili (la macchina da scrivere sotto è solo un effetto in più) */
-.hero__roles { margin: 22px 0 0; font: 500 clamp(13px, 1.15vw, 15px)/1.5 var(--f-mono); letter-spacing: .02em; color: var(--text); }
-.hero__roles span { white-space: nowrap; }
-.hero__roles i { font-style: normal; color: var(--accent); margin: 0 .2em; }
+.hero__roles { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 22px 0 0; font: 500 12.5px/1.4 var(--f-mono); letter-spacing: 0; color: var(--muted); }
+.hero__roles i { display: none; }
+.hero__roles span { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+.hero__roles span::before { content: ""; width: 5px; height: 5px; border-radius: 1px; background: var(--accent); }
 .eyebrow__short { display: none; }
 .hero__role {
   margin: 14px 0 0; font: 600 clamp(20px, 2.4vw, 28px)/1.25 var(--f-display);
@@ -264,6 +268,7 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius
 
 /* ---------- Ruoli ---------- */
 .roles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.role, .role__head { scroll-margin-top: 84px; }
 .role {
   position: relative; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-2);
   overflow: hidden; transition: border-color var(--d-base), background var(--d-base), transform var(--d-move) var(--ease);
@@ -294,10 +299,18 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius
 .role__body li::before { content: ""; position: absolute; left: 0; top: .62em; width: 7px; height: 7px; border-radius: 2px; background: var(--c); }
 @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } }
 
-/* Desktop: le carte si allargano. Il nome orizzontale e quello verticale sono due elementi
-   diversi che si danno il cambio in dissolvenza, così il titolo non scatta mentre la colonna cresce. */
+/* Desktop: le carte si allargano. Sono assolute in un contenitore ad altezza fissa: ognuna resta
+   a left 0 e si sposta con translate, mentre la larghezza cambia. Larghezza e posizione le scrive
+   il JS nello stesso fotogramma (layoutRoles), così niente layout shift e niente sovrapposizioni.
+   Coreografia: il contenuto vecchio esce subito (150 ms), la larghezza parte subito (450 ms),
+   il nome nuovo entra a 200 ms, il testo a 280 ms; il nome verticale di chi si chiude torna a 300 ms. */
 @media (min-width: 1000px) {
-  .roles { grid-template-columns: var(--cols, 2fr 1fr 1fr 1fr); transition: grid-template-columns 450ms var(--ease-inout); min-height: 380px; }
+  .roles { position: relative; display: block; height: 380px; }
+  .role {
+    position: absolute; top: 0; left: 0; height: 100%; width: var(--w, 25%); translate: var(--x, 0) 0;
+    transition: border-color var(--d-base), background var(--d-base),
+      opacity var(--d-enter) var(--ease-out) calc(var(--i, 0) * 70ms), transform var(--d-enter) var(--ease-out) calc(var(--i, 0) * 70ms);
+  }
   .role__head { align-content: start; }
   .role:not(.is-open) .role__head { height: 100%; }
   .role__name { font-size: 30px; white-space: nowrap; transition: opacity 220ms var(--ease-out) 200ms, transform 220ms var(--ease-out) 200ms; }
@@ -306,19 +319,23 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius
   .role__vname, .role__keys { display: block; position: absolute; left: 20px; pointer-events: none; }
   .role__vname {
     top: 70px; writing-mode: vertical-rl; font: 700 22px/1.1 var(--f-display); letter-spacing: -.015em; white-space: nowrap;
-    transition: opacity 220ms var(--ease-out) 200ms;
+    transition: opacity 200ms var(--ease-out) 300ms;
   }
   .role__keys {
     right: 20px; bottom: 20px; font: 500 12px/1.5 var(--f-mono); color: var(--muted);
-    transition: opacity 220ms var(--ease-out) 200ms;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    transition: opacity 200ms var(--ease-out) 300ms;
   }
   .role.is-open .role__vname, .role.is-open .role__keys { opacity: 0; transition: opacity 120ms; }
-  .role__body { display: block; position: absolute; opacity: 0; pointer-events: none; min-width: 440px; transition: opacity 120ms; }
+  /* il body non entra mai nel flusso: niente salto, e il testo non si riflette mentre la card cresce */
+  .role__body, .role.is-open .role__body { display: block; position: absolute; top: 70px; left: 0; width: var(--w-open, 50%); min-width: 0; }
+  .role__body { opacity: 0; pointer-events: none; transition: opacity 150ms; }
   .role__inner { opacity: 1; padding: 0 20px 22px; overflow: visible; }
-  .role.is-open .role__body { position: static; opacity: 1; pointer-events: auto; transition: opacity .25s var(--ease-out) .18s; }
+  .role.is-open .role__body { opacity: 1; pointer-events: auto; transition: opacity 220ms var(--ease-out) 280ms; }
 }
+@media (min-width: 1000px) and (max-width: 1199px) { .roles { height: 420px; } }
 
-.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; margin-top: 18px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; margin-top: 18px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
 .stat { background: var(--bg-2); padding: 26px 22px; display: grid; gap: 6px; }
 .stat b { font: 800 clamp(40px, 5vw, 64px)/1 var(--f-display); letter-spacing: -.04em; }
 .stat b::after { content: ""; }
@@ -343,6 +360,13 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius
 }
 .work.is-wide { grid-column: span 3; }
 .work.is-hidden { display: none; }
+/* filtri: la pagina non sfuma, le carte che restano scorrono, le altre escono ed entrano */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+::view-transition-group(*) { animation-duration: var(--d-move); animation-timing-function: var(--ease-out); }
+::view-transition-old(*):only-child { animation: 150ms var(--ease-in) both vt-out; }
+::view-transition-new(*):only-child { animation: 280ms 80ms var(--ease-out) both vt-in; }
+@keyframes vt-out { to { opacity: 0; transform: scale(.96); } }
+@keyframes vt-in { from { opacity: 0; transform: scale(.96); } }
 .work.is-leaving { opacity: 0; transition-duration: 150ms; }
 .work__cover { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--bg-3); }
 .work__cover img { width: 100%; height: 100%; object-fit: cover; transition: transform 900ms var(--ease-out); }
@@ -371,13 +395,12 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius
 .art--live b { font: 800 clamp(34px, 4.6vw, 60px)/1 var(--f-display); letter-spacing: .08em; color: var(--green); padding: 10px 22px; border: 3px solid currentColor; border-radius: 14px; animation: onair 2.4s ease-in-out infinite; }
 @keyframes onair { 50% { color: #fff; box-shadow: 0 0 40px rgba(53,212,154,.5); } }
 .art--live.is-paused b, .art--brand.is-paused::before { animation-play-state: paused; }
-.art--code { background: #0d1117; font-family: var(--f-mono); }
-.art--code b { font: 700 clamp(60px, 8vw, 110px)/1 var(--f-mono); color: var(--blue); }
-.art--code pre { position: absolute; left: 18px; top: 14px; margin: 0; font-size: 11px; line-height: 1.6; color: #6e7681; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
 /* ---------- Modal ---------- */
 .modal {
+  /* fisso anche durante l'uscita: chiuso, il dialog perde gli stili di :modal e salterebbe */
+  position: fixed; inset: 0; margin: auto;
   width: min(880px, calc(100vw - 24px)); max-height: calc(100svh - 24px); padding: 0;
   border: 1px solid var(--line-2); border-radius: 22px; background: var(--bg-2); color: var(--text); overflow: auto;
 }
@@ -391,7 +414,7 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius
 .modal[open] { opacity: 1; transform: none; }
 .modal::backdrop { opacity: 0; }
 .modal[open]::backdrop { opacity: 1; }
-.modal:not([open]), .modal:not([open])::backdrop { transition-duration: var(--d-fast); }
+.modal:not([open]), .modal:not([open])::backdrop { transition-duration: var(--d-fast); transition-timing-function: var(--ease-in); }
 @starting-style {
   .modal[open] { opacity: 0; transform: translateY(16px) scale(.985); }
   .modal[open]::backdrop { opacity: 0; }
@@ -432,10 +455,8 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius
 .carousel__track img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; user-select: none; -webkit-user-drag: none; }
 .carousel--contain { background: #fff; }
 .carousel--contain .carousel__track img { object-fit: contain; }
-.carousel--contain .carousel__dots button { background: rgba(0,0,0,.25); }
-.carousel--contain .carousel__dots button[aria-current="true"] { background: #111; }
-.carousel__dots { position: absolute; left: 0; right: 0; bottom: 14px; display: flex; justify-content: center; gap: 6px; }
-.carousel__dots button { width: 8px; height: 8px; padding: 0; border-radius: 50%; border: 0; background: rgba(255,255,255,.45); cursor: pointer; transition: width .3s var(--ease), background .3s; }
+.carousel__dots { position: absolute; left: 50%; translate: -50% 0; bottom: 14px; display: flex; justify-content: center; gap: 6px; padding: 6px 8px; border-radius: 999px; background: rgba(0,0,0,.45); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.carousel__dots button { width: 8px; height: 8px; padding: 0; border-radius: 50%; border: 0; background: rgba(255,255,255,.5); cursor: pointer; transition: width .3s var(--ease), background .3s; }
 .carousel__dots button[aria-current="true"] { width: 22px; border-radius: 4px; background: #fff; }
 .carousel__nav { position: absolute; top: 50%; translate: 0 -50%; width: 42px; height: 42px; border-radius: 50%; border: 0; background: rgba(0,0,0,.55); cursor: pointer; font-size: 18px; }
 .carousel__nav--prev { left: 12px; }
@@ -466,6 +487,11 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius
 .transport__info { margin-left: auto; font: 500 12px/1 var(--f-mono); color: var(--muted); }
 
 .tl { position: relative; }
+.tl__legend { display: none; }
+@media (max-width: 760px) {
+  .tl__legend { display: flex; gap: 14px; padding: 10px 14px; font: 500 11px/1 var(--f-mono); color: var(--muted); border-top: 1px solid var(--line); }
+  .tl__legend span::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 6px; background: var(--tc); }
+}
 .tl__scroll { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: var(--line-2) transparent; }
 .tl__inner { position: relative; min-width: 920px; padding: 0 0 12px; user-select: none; -webkit-user-select: none; }
 .tl__ruler { position: relative; height: 34px; border-bottom: 1px solid var(--line); margin-left: 130px; margin-right: 46px; cursor: pointer; touch-action: none; }
@@ -486,11 +512,13 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius
 /* clip troppo stretta: niente testo dentro, l'etichetta va accanto */
 .clip.is-short { font-size: 0; padding: 0; overflow: visible; }
 .clip.is-short::after {
-  content: attr(data-short); position: absolute; left: calc(100% + 6px); top: 0; right: auto; bottom: auto; width: auto; background: none;
-  font: 600 11px/44px var(--f-mono); color: var(--muted); white-space: nowrap; pointer-events: none;
+  content: attr(data-short); position: absolute; left: calc(100% + 6px); top: 50%; translate: 0 -50%; right: auto; bottom: auto; width: auto;
+  background: var(--bg-2); padding: 0 4px; z-index: 6;
+  font: 600 11px/1.6 var(--f-mono); color: var(--muted); white-space: nowrap; pointer-events: none;
 }
-/* clip ancora aperta (arriva a oggi): l'etichetta va a sinistra, a destra finisce la timeline */
-.clip.is-short.clip--open::after { left: auto; right: calc(100% + 6px); }
+/* se a destra non c'è spazio (fine del righello) l'etichetta sta sopra la clip */
+.clip.is-short.is-short--up::after { left: 50%; top: auto; bottom: calc(100% + 1px); translate: -50% 0; }
+.clip.is-short { z-index: 6; }
 .clip.is-active { background: color-mix(in srgb, var(--tc) 55%, var(--bg-3)); transform: translateY(-2px); }
 .clip--open::after { content: ""; position: absolute; right: 0; top: 0; bottom: 0; width: 30px; background: repeating-linear-gradient(135deg, transparent 0 4px, rgba(255,255,255,.15) 4px 6px); }
 .clip--cut { border-top-left-radius: 0; border-bottom-left-radius: 0; }
@@ -585,7 +613,9 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius
 
 .footer { max-width: calc(var(--maxw) + 2 * var(--gutter)); margin: 0 auto; padding: 28px var(--gutter) 40px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
 .footer p { margin: 0; }
+.footer { align-items: center; }
 .footer a { text-decoration: none; display: inline-block; padding: 12px 4px; }
+.footer__rights a { display: inline; padding: 0; text-decoration: underline; text-underline-offset: 2px; }
 .footer a:hover { color: var(--text); }
 
 /* ---------- Pagina privacy ---------- */
@@ -621,7 +651,9 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius
   }
   .nav a { font: 800 34px/1.1 var(--f-display); color: var(--text); padding: 12px 0; border-radius: 0; background: none !important; border-bottom: 1px solid var(--line); }
   .nav .nav__cta { color: var(--accent); background: none; }
-  .nav.is-open { opacity: 1; pointer-events: auto; transition-duration: 240ms; }
+  .nav.is-open { opacity: 1; pointer-events: auto; transition-duration: 120ms; }
+  .nav a { opacity: 0; transition: opacity 120ms var(--ease-in); }
+  .nav.is-open a { opacity: 1; transition: opacity 200ms var(--ease-out) 80ms; }
   .nav.is-open a.is-active { color: var(--accent); }
   .topbar__tools { margin-left: auto; }
 
@@ -643,12 +675,19 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius
   /* la parola che si scrive sta sempre sulla sua riga: l'altezza non cambia a ogni ciclo */
   .hero__role { min-height: 2.5em; align-content: start; }
   .typer { flex-basis: 100%; }
+  /* due per riga, mai un ruolo da solo */
+  .hero__roles { display: grid; grid-template-columns: auto auto; justify-content: start; }
+  /* il suggerimento sta sotto il pomello, la linea dello slider non lo taglia */
+  .grade__hint { left: 50%; translate: -50% 0; bottom: 64px; z-index: 4; }
 }
 @media (max-width: 600px) {
   body { font-size: 15.5px; }
   .brand__name { display: none; }
   .roles { grid-template-columns: 1fr; }
-  .stats { grid-template-columns: 1fr 1fr; }
+  .stats { grid-template-columns: repeat(3, 1fr); }
+  .stat { padding: 20px 14px; }
+  .stat b { font-size: 40px; }
+  .stat span { font-size: 13px; }
   .works { grid-template-columns: 1fr; }
   .work, .work:nth-child(1) { grid-column: span 1; }
   .extra { grid-template-columns: 1fr; }
