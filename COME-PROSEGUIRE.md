@@ -2,7 +2,7 @@
 
 Questo file basta per riprendere il lavoro da zero, anche con un altro account o un'altra persona (o un'altra sessione di Claude). Leggilo tutto prima di toccare qualcosa.
 
-Ultimo aggiornamento: 8 dicembre 2026.
+Ultimo aggiornamento: 9 dicembre 2026.
 
 ## 1. Dove sta tutto
 
@@ -80,7 +80,7 @@ Sono scelte esplicite di Andrea, non gusti.
 - Niente piani, calendari o liste di riprese se non li chiede lui.
 - Nessun indirizzo email nei file del repository: per i contatti si rimanda al modulo del sito.
 
-## 5. Stato al 8 dicembre 2026
+## 5. Stato al 9 dicembre 2026
 
 Online e funzionante:
 
@@ -107,6 +107,15 @@ Cambiato dopo (questo giro):
 - anteprime per la condivisione firmate; la pagina Fotografia ha un'anteprima sua (l'acero rosso);
 - nell'elenco del percorso ogni voce dice se è lavoro, formazione o progetto; in inglese le sedi dicono "Milan".
 
+Pull request #17 e #18 (8 e 9 dicembre), audit, collaudo e un settimo giro di revisione:
+
+- menu del telefono rifatto, scelta EN che resta anche nel blog, pagina 404 in italiano e inglese; axe 0 violazioni su tutte le pagine, Lighthouse home 97/100/96/100;
+- in fondo a ogni post i link a tutti i post e alle foto; nel visore delle foto la pagina sotto resta ferma e Indietro chiude il visore;
+- i contatori della home hanno il numero finale già nell'HTML (il conteggio è solo animazione);
+- schermi molto larghi (da 1900 px) con contenuti più ampi e menu allineato; telefono in orizzontale più arioso.
+
+Il sito è rifinito: i prossimi passi utili dipendono dal materiale e dalle risposte di Andrea (sezione 6). Per i giri di revisione: revisori su un modello leggero, solo quando c'è qualcosa di nuovo da controllare.
+
 ## 6. Cosa resta da fare
 
 In ordine di utilità per chi cerca lavoro:
@@ -115,7 +124,7 @@ In ordine di utilità per chi cerca lavoro:
 2. **YouTube**: il canale giusto è @AndreAlbano.mp4 ma non ha ancora video. Si collega al sito il giorno in cui esce il primo.
 3. **Contenuti migliori con un numero vero**: chiedere ad Andrea i due o tre post o video di cui è più fiero, da mettere nei Lavori con il risultato (per esempio le visualizzazioni su TikTok).
 4. **Setup live**: uno screenshot di una diretta con overlay e avvisi ben visibili, per la scheda del setup.
-5. **Copertine dei tre racconti** del blog: servono gli originali ad alta risoluzione.
+5. **Copertine dei tre racconti** del blog: servono gli originali ad alta risoluzione. Oggi tre carte del blog ("Il posto vuoto", "La lavatrice", "Il signore dei manga") mostrano solo il nome del luogo e sembrano incomplete.
 6. **Domande aperte su Nara**: cos'è la colonna dorata, se sono entrati nel Todai-ji, se hanno dato i biscotti ai cervi.
 7. **Gestione dei social**: Andrea vuole che Claude scriva e pubblichi per lui. Serve collegare i suoi profili personali a Metricool come nuovo brand (oggi c'è solo il negozio). Le bio non si possono cambiare dall'esterno: si scrivono e le incolla lui. Da riprendere a Milano.
 8. Le versioni non firmate delle foto restano nella cronologia pubblica di GitHub: per toglierle bisognerebbe riscriverla, cosa da decidere con Andrea.
