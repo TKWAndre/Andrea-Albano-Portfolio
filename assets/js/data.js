@@ -43,8 +43,8 @@ window.SITE_DATA = {
       title: { it: "GaiaCoords", en: "GaiaCoords" },
       kicker: { it: "Caso studio · un brand costruito da zero", en: "Case study · a brand built from scratch" },
       summary: {
-        it: "Nel 2026 ho costruito da solo un brand streetwear online: nome, identità, sito, SEO, social e campagne su Meta. Le vendite sono rimaste sotto le attese, e lo dico chiaramente. In 9 mesi: 18.652 visite al sito e 29 ordini. Dai social sono arrivate 12.290 visite, ma solo 2 ordini. È il progetto che mi ha insegnato di più.",
-        en: "In 2026 I built an online streetwear brand on my own: name, identity, website, SEO, social media and Meta campaigns. Sales stayed below expectations, and I say so plainly. In 9 months: 18,652 website visits and 29 orders. Social media brought 12,290 visits, but only 2 orders. It is the project that taught me the most."
+        it: "Nel 2026 ho costruito da solo un brand streetwear online: nome, identità, sito, SEO, social e campagne su Meta. Le vendite sono rimaste sotto le attese, e lo dico chiaramente. In 9 mesi: 18.652 visite al sito e 29 ordini. Dai social sono arrivate 12.290 visite, ma solo 2 ordini. È il progetto che mi ha insegnato di più. L'ho chiuso a dicembre 2026.",
+        en: "In 2026 I built an online streetwear brand on my own: name, identity, website, SEO, social media and Meta campaigns. Sales stayed below expectations, and I say so plainly. In 9 months: 18,652 website visits and 29 orders. Social media brought 12,290 visits, but only 2 orders. It is the project that taught me the most. I closed it in December 2026."
       },
       lesson: {
         it: "<b>Cosa ho imparato.</b> Ho creato il brand senza prima fare una strategia e un'analisi di mercato, dando troppo spazio alla fantasia e all'entusiasmo. Anche le campagne Meta, per la maggior parte del tempo, erano impostate male. L'ho capito a mie spese, e poi con un corso: avevo sbagliato il metodo.",
@@ -54,7 +54,6 @@ window.SITE_DATA = {
         it: ["Brand identity e logo", "Sito creato da zero, con SEO", "Contenuti e gestione dei social", "Campagne Meta Ads", "Ordini, clienti e assistenza"],
         en: ["Brand identity and logo", "Website built from scratch, with SEO", "Content and social media management", "Meta Ads campaigns", "Orders, customers and support"]
       },
-      link: { href: "https://www.gaiacoords.com", it: "Visita il sito", en: "Visit the website" }
     },
     {
       id: "personal-brand",
@@ -206,14 +205,14 @@ window.SITE_DATA = {
       }
     },
     {
-      track: "project", start: 2026.17, end: null,
+      track: "project", start: 2026.17, end: 2026.93,
       short: "GaiaCoords",
       title: { it: "Fondatore di GaiaCoords", en: "Founder of GaiaCoords" },
       org: { it: "Progetto personale", en: "Personal project" },
-      when: { it: "mar 2026 – oggi", en: "Mar 2026 – today" },
+      when: { it: "mar – dic 2026", en: "Mar – Dec 2026" },
       text: {
-        it: "Brand e-commerce di abbigliamento: sito, brand identity, SEO, social e clienti. Tutto fatto da me.",
-        en: "E-commerce clothing brand: website, brand identity, SEO, social media and customers. All done by me."
+        it: "Brand e-commerce di abbigliamento: sito, brand identity, SEO, social e clienti. Tutto fatto da me. Chiuso a dicembre 2026.",
+        en: "E-commerce clothing brand: website, brand identity, SEO, social media and customers. All done by me. Closed in December 2026."
       }
     },
     {
