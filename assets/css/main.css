@@ -773,13 +773,13 @@ html.vt-lang::view-transition-new(root) { animation: 200ms var(--ease-out) both 
   .nav a { font-size: 22px; padding: 7px 0; }
 }
 @media (max-height: 500px) and (orientation: landscape) {
-  .hero { padding-top: 64px; min-height: auto; }
+  .hero { padding-top: 84px; min-height: auto; }
   .eyebrow { margin-bottom: 10px; padding: 6px 12px; }
   .eyebrow__long { display: none; }
   .eyebrow__short { display: inline; }
   .hero__title { font-size: min(13vh, 10.5vw); }
   .hero__roles { margin-top: 12px; }
-  .hero .hero__lead { margin-top: 8px; max-width: 80ch; font-size: 15.5px; line-height: 1.5; }
+  .hero .hero__lead { margin-top: 8px; max-width: 62ch; font-size: 15.5px; line-height: 1.5; }
   .hero__cta { margin-top: 16px; }
   .hero__cta .btn { padding: 12px 20px; }
   /* finestra dei lavori: la foto non occupa tutta l'altezza, il testo si vede subito */
@@ -819,3 +819,11 @@ img, video { -webkit-user-drag: none; user-drag: none; -webkit-touch-callout: no
   transform: scale(.97); transition-duration: var(--d-press);
 }
 .clip.is-active:active { transform: translateY(-2px) scale(.97); }
+
+/* testo solo per i lettori di schermo */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* Schermi molto larghi: contenuti un po' più ampi e menu allineato ai contenuti,
+   così la barra in alto non scappa ai bordi mentre la hero resta al centro */
+@media (min-width: 1900px) { :root { --maxw: 1440px; } }
+@media (min-width: 1400px) { .topbar { padding-inline: max(var(--gutter), calc((100% - var(--maxw)) / 2)); } }

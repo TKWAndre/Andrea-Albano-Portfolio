@@ -218,6 +218,13 @@
     const f = (n) => { const p = clamp((n - s) / dur, 0, 1); el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(f); };
     reduced ? (el.textContent = target) : requestAnimationFrame(f);
   };
+  // nell'HTML c'è già il numero finale (per chi legge senza JS o con lo screen reader):
+  // il conteggio è solo un'animazione, quindi il numero animato è nascosto ai lettori di schermo
+  if (!reduced) $$("[data-count]").forEach(el => {
+    const sr = document.createElement("span");
+    sr.className = "sr-only"; sr.textContent = el.dataset.count;
+    el.before(sr); el.setAttribute("aria-hidden", "true"); el.textContent = "0";
+  });
   const rev = new IntersectionObserver(entries => {
     entries.forEach(en => {
       if (!en.isIntersecting) return;
@@ -480,7 +487,7 @@
   };
   modal.addEventListener("close", cleanModal);
   // chiusa con ✕, Esc o clic fuori: si toglie anche la voce aggiunta alla cronologia
-  modal.addEventListener("close", () => { if (history.state && history.state.modal) history.back(); });
+  modal.addEventListener("close", () => { if (!modal.open && history.state && history.state.modal) history.back(); });
   addEventListener("popstate", () => {
     if (modal.open) closeModal();
     if ("scrollRestoration" in history) setTimeout(() => { history.scrollRestoration = "auto"; }, 0);
@@ -907,12 +914,13 @@
   form.addEventListener("submit", async e => {
     e.preventDefault();
     form.classList.add("was-checked");
-    msg.className = "form__msg";
+    msg.className = "form__msg"; msg.setAttribute("role", "status");
     const fields = [["f-name", "miss.name"], ["f-email", "miss.email"], ["f-subject", "miss.subject"], ["f-message", "miss.message"], ["f-consent", "miss.consent"]];
     fields.forEach(([id]) => { const el = $("#" + id); el.setAttribute("aria-invalid", String(!el.validity.valid)); el.setAttribute("aria-describedby", "formMsg"); });
     if (!form.checkValidity()) {
       const bad = fields.filter(([id]) => !$("#" + id).validity.valid);
       const names = bad.map(([id, k]) => id === "f-email" && $("#" + id).value ? t("miss.emailBad") : t(k));
+      msg.setAttribute("role", "alert");
       msg.textContent = `${t("form.missing")} ${names.join(", ")}.`;
       msg.classList.add("err");
       $("#" + bad[0][0]).focus();
@@ -929,6 +937,7 @@
       $$("[aria-invalid]", form).forEach(x => x.removeAttribute("aria-invalid"));
     } catch (err) {
       console.error(err);
+      msg.setAttribute("role", "alert");
       msg.innerHTML = t("form.err"); msg.classList.add("err");
     } finally {
       sendBtn.disabled = false;
