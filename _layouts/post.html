@@ -26,7 +26,7 @@ layout: blog-base
   <div class="post__slate">
     <dl class="slate">
       <div><dt data-t="s.date">Data</dt><dd><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%d.%m.%Y' }}</time></dd></div>
-      <div><dt data-t="s.topic">Tema</dt><dd>{{ site.categorie[page.categoria] | default: page.categoria }}</dd></div>
+      <div><dt data-t="s.topic">Tema</dt><dd data-t="cat.{{ page.categoria }}">{{ site.categorie[page.categoria] | default: page.categoria }}</dd></div>
       {%- if page.luogo -%}<div><dt data-t="s.place">Luogo</dt><dd>{{ page.luogo }}</dd></div>{%- endif -%}
       {%- if page.coordinate -%}<div><dt data-t="s.coords">Coordinate</dt><dd>{{ page.coordinate }}</dd></div>{%- endif -%}
       {%- if page.attrezzatura -%}<div><dt data-t="s.gear">Scattato con</dt><dd>{{ page.attrezzatura }}</dd></div>{%- endif -%}
@@ -56,3 +56,7 @@ layout: blog-base
   </div>
 </section>
 {%- endif -%}
+<nav class="more__links" aria-label="Altre pagine" data-t-aria="morenav">
+  <a class="more__link" href="{{ '/blog/' | relative_url }}" data-t="back">Tutti i post</a>
+  <a class="more__link" href="{{ '/fotografia/' | relative_url }}" data-t="nf.photo">Guarda le foto</a>
+</nav>

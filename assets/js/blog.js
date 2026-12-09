@@ -15,7 +15,7 @@
     "footer.top": "Back to top ↑",
     "lb": "Full-screen photo", "close": "Close", "prev": "Previous photo", "next": "Next photo",
     "back": "All posts", "s.date": "Date", "s.topic": "Topic", "s.place": "Place", "s.coords": "Coordinates",
-    "s.gear": "Shot on", "s.read": "Reading", "cta": "Let's work together", "more": "More posts",
+    "s.gear": "Shot on", "s.read": "Reading", "cta": "Let's work together", "more": "More posts", "city": "Milan", "morenav": "Other pages",
     "blog.lead": "My Japan diary and travel stories, with photos and footage I shot myself.",
     "filters": "Filter posts", "all": "All", "cat.viaggi": "Travel", "cat.video": "Video editing", "cat.social": "Social media",
     "empty": "No posts in this category yet.", "rss": "Follow the blog via RSS",
@@ -197,7 +197,12 @@
     lbCap.textContent = s.cap;
     lbCount.textContent = `${cur + 1} / ${shots.length}`;
     lb.classList.toggle("is-single", shots.length < 2);
-    if (!lb.open) { opener = document.activeElement; lb.showModal(); }
+    if (!lb.open) {
+      opener = document.activeElement; lb.showModal();
+      // la pagina sotto resta ferma (swipe verticali, rotellina, spazio) e Indietro chiude il visore
+      document.documentElement.classList.add("lb-open");
+      if (!(history.state && history.state.lb)) { try { history.pushState({ lb: 1 }, ""); } catch (_) {} }
+    }
     // si precaricano entrambe le vicine, così avanti e indietro sono pronte
     if (shots.length > 1) [cur + 1, cur - 1].forEach(k => { new Image().src = shots[(k + shots.length) % shots.length].src; });
   }
@@ -207,7 +212,7 @@
     const lbSpin = document.createElement("span");
     lbSpin.className = "lb__spin"; lbSpin.setAttribute("aria-hidden", "true");
     lbImg.after(lbSpin);
-    const clearDrag = () => { lbImg.style.translate = ""; lbImg.style.opacity = ""; };
+    const clearDrag = () => { lbImg.style.translate = ""; lbImg.style.opacity = ""; lbImg.style.transition = ""; };
     // cambio foto: quella vecchia esce dal lato verso cui si va, la nuova entra dall'altro
     // tocchi rapidi mentre una foto sta cambiando: non si perdono, si mettono in coda
     let busy = false, queued = 0;
@@ -220,7 +225,7 @@
       const next = (cur + dir + shots.length) % shots.length;
       const loaded = ready(thumbOf(shots[next]) || shots[next].src);
       const out = lbImg.animate(
-        [{ translate: `${fromX}px 0`, opacity: lbImg.style.opacity || 1 }, { translate: `${-dir * 60}px 0`, opacity: 0 }],
+        [{ translate: `${fromX}px 0`, opacity: lbImg.style.opacity || 1 }, { translate: `${fromX - dir * 60}px 0`, opacity: 0 }],
         { duration: 140, easing: "cubic-bezier(.4,0,1,1)", fill: "forwards" });
       await out.finished.catch(() => {});
       clearDrag();
@@ -243,10 +248,13 @@
     lb.addEventListener("click", e => { if (e.target === lb || e.target.classList.contains("lb__fig")) lb.close(); });
     // la foto resta durante la dissolvenza di chiusura; si toglie solo dopo
     lb.addEventListener("close", () => {
+      document.documentElement.classList.remove("lb-open");
+      if (history.state && history.state.lb) history.back();
       opener?.focus?.();
       queued = 0; clearTimeout(waitT); lb.classList.remove("is-waiting");
       setTimeout(() => { if (!lb.open) lbImg.src = PLACEHOLDER; }, 220);
     });
+    addEventListener("popstate", () => { if (lb.open && !(history.state && history.state.lb)) lb.close(); });
     lb.addEventListener("keydown", e => {
       if (e.key === "ArrowRight") step(1);
       if (e.key === "ArrowLeft") step(-1);
@@ -259,6 +267,7 @@
       if (e.target !== lbImg || shots.length < 2 || busy) return;
       e.preventDefault();
       x0 = e.clientX; dx = 0; hist = [[performance.now(), e.clientX]];
+      lbImg.style.transition = "none"; // durante il trascinamento la sfumatura segue il dito, senza ritardo
       lbImg.setPointerCapture(e.pointerId);
     });
     lb.addEventListener("pointermove", e => {

@@ -16,7 +16,7 @@
     <div class="card__text">
     <div class="card__slate">
       <span><time datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: '%d.%m.%Y' }}</time></span>
-      <span>{{ site.categorie[p.categoria] | default: p.categoria }}</span>
+      <span data-t="cat.{{ p.categoria }}">{{ site.categorie[p.categoria] | default: p.categoria }}</span>
       {%- comment -%} Dentro un post il contenuto degli altri post può non essere ancora elaborato e il conto verrebbe diverso: lì i minuti non si mostrano. {%- endcomment -%}
       {%- unless include.senza_minuti -%}<span>{{ mins }} min</span>{%- endunless %}
     </div>

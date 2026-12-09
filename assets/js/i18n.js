@@ -103,7 +103,7 @@ window.I18N_EN = {
   "blog.all": "Read all posts",
 
   "contact.title": "Let's make something people watch all the way through.",
-  "contact.sub": "Looking for a Social Media Manager, someone to edit your videos or set up your live stream? Write to me: I reply fast, it used to be my job.",
+  "contact.sub": "Looking for a Social Media Manager, someone to edit your videos or set up your live stream? Write to me: I reply fast; it used to be my job.",
 
   "form.name": "Full name",
   "form.email": "Email",
@@ -118,6 +118,7 @@ window.I18N_EN = {
   "topic.job": "Job offer",
 
   "footer.privacy": "Privacy",
+  "footer.city": "Milan",
   "footer.top": "Back to top ↑",
   "footer.rights": "Photos, videos and texts are mine. All rights reserved.",
 
@@ -129,7 +130,7 @@ window.I18N_EN = {
   "aria.modes": "Mode",
   "works.n": "projects", "works.n1": "project",
   "form.missing": "Missing:",
-  "miss.name": "name", "miss.email": "email", "miss.subject": "subject", "miss.message": "message", "miss.consent": "consent",
+  "miss.name": "name", "miss.email": "email", "miss.subject": "what you need", "miss.message": "message", "miss.consent": "consent",
   "miss.emailBad": "a valid email",
   "aria.compare": "Compare before and after",
   "aria.scroll": "Scroll down",
@@ -152,7 +153,7 @@ window.I18N_IT_JS = {
   "aria.slide": "Immagine {i} di {n}",
   "works.n": "lavori", "works.n1": "lavoro",
   "form.missing": "Manca:",
-  "miss.name": "nome", "miss.email": "email", "miss.subject": "oggetto", "miss.message": "messaggio", "miss.consent": "consenso",
+  "miss.name": "nome", "miss.email": "email", "miss.subject": "di cosa hai bisogno", "miss.message": "messaggio", "miss.consent": "consenso",
   "miss.emailBad": "un'email valida",
   "works.all": "Tutti",
   "aria.prev": "Precedente",
